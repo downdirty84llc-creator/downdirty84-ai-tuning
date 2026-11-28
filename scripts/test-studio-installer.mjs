@@ -67,6 +67,7 @@ try {
   await fs.mkdir(path.dirname(sentinel));await fs.writeFile(sentinel,saved);await fs.writeFile(outside,saved);
   // Exercise the complete packaged app via its installed location.
   await exec(process.execPath,['scripts/test-native-studio.mjs',exe],{windowsHide:true,timeout:120000,env:{...process.env,DD84_NATIVE_OUTPUT:output}});
+  await exec(process.execPath,['scripts/test-native-learning.mjs',exe],{windowsHide:true,timeout:120000,env:{...process.env,DD84_NATIVE_OUTPUT:output}});
   const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
   app=await _electron.launch({executablePath:exe,args:['--user-data-dir='+path.join(output,'running-profile')],env});
   const page=await app.firstWindow();await page.locator('#nav-open').click();await page.locator('#new').click();
@@ -90,7 +91,7 @@ try {
   assert(!(await fs.stat(shortcut).catch(()=>null)));assert(await absentRegistry(key));assert(await absentRegistry(locationKey));
   const proof={checkedAt:new Date().toISOString(),windows:os.release(),version:manifest.version,installerSha256:artifact.sha256,
     portableZipSha256:zip.sha256,portableZipFilesVerified:manifest.files.length,publicSignaturesVerified:!!signatures,
-    installedFilesVerified:manifest.files.length,installedAppNativeHarnessPassed:true,startMenuCreatedAndRemoved:true,startMenuTargetAndIconVerified:true,
+    installedFilesVerified:manifest.files.length,installedAppNativeHarnessPassed:true,installedLearningHarnessPassed:true,startMenuCreatedAndRemoved:true,startMenuTargetAndIconVerified:true,
     runningInstallAndUninstallBlocked:true,unsavedEditorSurvived:true,sameVersionReinstallPassed:true,
     syntheticDowngradeGuardPassed:true,deleteAppDataSwitchRejected:true,unknownSavedFilesPreserved:true,
     registrationRemoved:true,cleanMachineAcceptance:false,realCrossVersionMigrationTested:false,hardwareAccessed:false,customerFilesAccessed:false};

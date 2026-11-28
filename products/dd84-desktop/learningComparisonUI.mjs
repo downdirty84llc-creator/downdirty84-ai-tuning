@@ -194,5 +194,5 @@ export function setupLearningComparison({getCase,getReceipts}) {
     }catch(error){if(request===revision)status(error.message+' Current comparison retained.');}
   };
   window.addEventListener('beforeunload',e=>{if(dirty||setupDirty||sensorDirty){e.preventDefault();e.returnValue='';}});
-  return {invalidate};
+  return {invalidate,hasUnsavedChanges:()=>dirty||setupDirty||sensorDirty};
 }

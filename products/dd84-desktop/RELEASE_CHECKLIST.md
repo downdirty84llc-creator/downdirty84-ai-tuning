@@ -1,6 +1,8 @@
 # Windows preview release acceptance
 
-Current implementation: **0.37.0**. Updated: **2026-11-16**. Status: **development preview; comprehensive release acceptance incomplete**.
+Current implementation: **0.37.1**. Updated: **2026-11-28**. Status: **development preview; comprehensive release acceptance incomplete**.
+
+0.37.1 clears the learning-case unsaved warning only after a verified save with no newer edits or pending attachment note. Unsaved comparison notes and setup evidence remain protected when replacing a case. Exact-candidate Windows acceptance is recorded separately.
 
 0.37.0 adds opt-in local calibration project recovery and separate saved-work tracking for project values, review notes and comparison notes. Windows persists a validated, flushed and verified copy to a fixed application-data file; browser previews use a strict IndexedDB transaction. Restore is explicit and resets undo/source verification. The last stored copy is not a guarantee against power loss or drive failure; normal backups are still required. Native HPT/Holley writing, HPL decoding, autonomous learning and vehicle flashing remain unavailable. Windows packaging and native acceptance are recorded separately for the exact built candidate; earlier native checks do not automatically certify the latest release.
 
