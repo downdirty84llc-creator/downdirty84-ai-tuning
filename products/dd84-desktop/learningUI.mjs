@@ -77,9 +77,19 @@ $('learning-measurement-add').onclick=async()=>{
   }catch(error){if(request===generation)status(error.message);}
 };
 $('learning-check').onclick=()=>{try{const r=learningReadiness(input(),receipts);$('learning-readiness').textContent=[...r.missing,...measurements.map(m=>`${m.role}\n${coverageText(m)}`),...r.areas.map(a=>`${a.area}: ${a.needs}`),r.next].join('\n\n');status('Evidence checklist updated. Learning remains blocked pending validated measurements and controller definitions.');}catch(e){status(e.message);}};
-$('learning-save').onclick=()=>{try{saveJson(makeLearningCase(input()),'DD84-learning-case.json',status);}catch(e){status(e.message);}};
+$('learning-save').onclick=async()=>{
+  const savedGeneration=generation;
+  try{
+    const result=await saveJson(makeLearningCase(input()),'DD84-learning-case.json',status);
+    // Only the captured case is saved. A pending attachment note is not part of
+    // that record, and edits during the native save still need their own save.
+    if(result.status==='saved'&&savedGeneration===generation&&!$('learning-measurement-note').value)dirty=false;
+  }catch(e){status(e.message);}
+};
 $('learning-open').onchange=async e=>{
-  const file=e.target.files[0];e.target.value='';if(!file||dirty&&!confirm('Replace this unsaved learning case?'))return;
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const unsavedComparison=comparison.hasUnsavedChanges();
+  if((dirty||unsavedComparison)&&!confirm(unsavedComparison?'Replace this learning case and its unsaved comparison work?':'Replace this unsaved learning case?'))return;
   const request=++generation;
   try{
     if(file.size>MAX_LEARNING_CASE_BYTES)throw Error('Learning case exceeds 256 KB.');

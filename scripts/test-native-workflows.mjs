@@ -62,7 +62,7 @@ export async function testNativeWorkflows({app,page,output,saveTo}){
   await page.locator('#learning-role').selectOption('ORIGINAL');await page.locator('#learning-file').setInputFiles(originalFile);await page.locator('#learning-files').filter({hasText:original.sha256}).waitFor();
   await page.locator('#learning-role').selectOption('FINAL');await page.locator('#learning-file').setInputFiles(finalFile);await page.locator('#learning-files').filter({hasText:final.sha256}).waitFor();
   const learningFile=await saved('native-workflow-learning.json','#learning-save',learning);
-  accept();await page.locator('#learning-open').setInputFiles(learningFile);await page.locator('#learning-status').filter({hasText:'Case opened'}).waitFor();
+  await page.locator('#learning-open').setInputFiles(learningFile);await page.locator('#learning-status').filter({hasText:'Case opened'}).waitFor();
   await saved('native-workflow-learning-reopened.json','#learning-save',learning);
   await page.locator('#learning-check').click();await page.locator('#learning-status').filter({hasText:'Learning remains blocked'}).waitFor();
 
