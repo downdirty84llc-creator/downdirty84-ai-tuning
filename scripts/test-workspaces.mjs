@@ -49,6 +49,13 @@ try{
   await page.locator('#undo').click();assert.equal(Number(await cell.inputValue()),value);
   const d1=page.waitForEvent('download');await page.locator('#save').click();const downloaded=await d1;const saved=JSON.parse(await fs.readFile(await downloaded.path(),'utf8'));assert.deepEqual(saved,{...original,name:'Synthetic workspace regression'});ok('project edit, navigation, undo and complete saved-project comparison');
   for(const workspace of ['comparisons','learning','device','help']){await page.locator(`#workspace-navigation [data-page=${workspace}]`).click();assert.equal(await page.locator('[data-workspace]:visible').count(),1);}
+  await page.locator('#workspace-navigation [data-page=learning]').click();await page.locator('#learning-vehicle').fill('Synthetic browser learning case');
+  const learningDownload=page.waitForEvent('download');await page.locator('#learning-save').click();const learningBytes=await fs.readFile(await (await learningDownload).path());
+  await text(page.locator('#learning-status'),/cannot confirm completion/);
+  let learningPrompt='';page.once('dialog',async dialog=>{learningPrompt=dialog.message();await dialog.dismiss();});
+  await page.locator('#learning-open').setInputFiles({name:'synthetic-learning.json',mimeType:'application/json',buffer:learningBytes});
+  assert.equal(learningPrompt,'Replace this unsaved learning case?');assert.equal(await page.locator('#learning-vehicle').inputValue(),'Synthetic browser learning case');
+  ok('unconfirmed browser learning download retains unsaved-work protection');
   await page.locator('#workspace-navigation [data-page=troubleshoot]').click();await page.locator('#trouble-issue').selectOption('fuel');await page.locator('#trouble-vehicle').fill('Synthetic 408 bench case');await page.locator('#trouble-symptom').fill('Pressure reading changes; no real vehicle test.');await page.locator('#trouble-relationship').selectOption('mismatch');await page.locator('#trouble-check-fuel-supply').selectOption('issue');await page.locator('#trouble-note-fuel-supply').fill('Synthetic concern for workflow validation.');
   await text(page.locator('.trouble-status'),/Concerns recorded/);const expected=blankCase();expected.issueId='fuel';expected.context.vehicle='Synthetic 408 bench case';expected.context.symptom='Pressure reading changes; no real vehicle test.';expected.relationship='mismatch';expected.checks['fuel-supply']={status:'issue',note:'Synthetic concern for workflow validation.'};
   const d2=page.waitForEvent('download');await page.getByRole('button',{name:'Save troubleshooting case',exact:true}).click();const record=JSON.parse(await fs.readFile(await (await d2).path(),'utf8'));assert.deepEqual(record,caseReport(expected));

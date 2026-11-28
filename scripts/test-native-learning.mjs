@@ -105,7 +105,7 @@ try{
     await page.getByText(label+' channel check',{exact:true}).click();
     if(side==='before')await page.getByLabel('Earlier check: Check method and conditions',{exact:true}).fill(options.sensorChecks.before.method);
     else await page.getByLabel('Later check: Observed reading and units',{exact:true}).fill(options.sensorChecks.after.observed);
-    await page.getByLabel(label+' check: Reported outcome',{exact:true}).selectOption(options.sensorChecks[side].outcome);
+    await page.getByLabel(label+' check: Reported outcome').selectOption(options.sensorChecks[side].outcome);
   }
   await page.locator('#learning-compare-note').fill(options.note);await page.locator('#learning-compare-build').click();await page.locator('#learning-compare-save:enabled').waitFor();
   const comparison=await compareLearningWindows(expected,receipts,options);
@@ -121,6 +121,18 @@ try{
   await page.locator('#learning-compare-note').fill(options.note);await page.locator('#learning-compare-build').click();
   await page.locator('#learning-compare-save:enabled').waitFor();
   await saved('learning-window-comparison-again.json','#learning-compare-save',comparison);dialogs.length=0;
+  for(const [name,label,value] of [
+    ['setup','Later run: Fuel type and measured ethanol content',options.runSetup.after.fuel],
+    ['sensor','Earlier check: Check method and conditions',options.sensorChecks.before.method]
+  ]){
+    const field=page.getByLabel(label,{exact:true});await field.fill('Unsaved '+name+' evidence');
+    await page.locator('#learning-open').setInputFiles(caseFile);
+    assert.deepEqual(dialogs,['Replace this learning case and its unsaved comparison work?']);
+    assert.equal(await field.inputValue(),'Unsaved '+name+' evidence');
+    await field.fill(value);await page.locator('#learning-compare-note').fill(options.note);
+    await page.locator('#learning-compare-build').click();await page.locator('#learning-compare-save:enabled').waitFor();
+    await saved('learning-window-'+name+'-restored.json','#learning-compare-save',comparison);dialogs.length=0;
+  }
   await page.locator('#learning-open').setInputFiles(caseFile);await page.locator('#learning-status').filter({hasText:'Case opened'}).waitFor();
   assert.deepEqual(dialogs,[]);assert.match(await page.locator('#learning-measurements').innerText(),/Source recheck required/);
   await page.locator('#learning-compare-open').setInputFiles(comparisonFile);await page.locator('#learning-compare-status').filter({hasText:'Recheck both source CSVs'}).waitFor();assert(await page.locator('#learning-compare-save').isDisabled());
@@ -130,13 +142,13 @@ try{
   await page.locator('#learning-compare-open').setInputFiles(comparisonFile);await page.locator('#learning-compare-status').filter({hasText:'Comparison reopened'}).waitFor();
   await saved('learning-window-reopened.json','#learning-compare-save',comparison);
   assert.equal(await page.getByLabel('Later run: Fuel type and measured ethanol content',{exact:true}).inputValue(),'Synthetic fuel B');
-  assert.equal(await page.getByLabel('Earlier check: Reported outcome',{exact:true}).inputValue(),'INCONCLUSIVE_REPORTED');
+  assert.equal(await page.getByLabel('Earlier check: Reported outcome').inputValue(),'INCONCLUSIVE_REPORTED');
   await page.locator('#learning-compare-before-end').fill('1');assert(await page.locator('#learning-compare-save').isDisabled());assert.equal(await page.locator('#learning-compare-note').inputValue(),'');
   assert.deepEqual(errors,[]);assert.equal(hash(await fs.readFile(asar)),asarSha256);
   for(const source of sources)assert.equal(await fs.readFile(source.file,'utf8'),source.raw);
   const proof={checkedAt:new Date().toISOString(),version:await app.evaluate(({app})=>app.getVersion()),windows:os.release(),asarSha256,
     savedCaseReopenedWithoutDiscardPrompt:true,canceledAndFailedSaveRetainDirty:true,editsDuringSaveRetainDirty:true,unattachedNoteRetainsDirty:true,
-    comparisonNotesProtectedFromCaseReplacement:true,completeMeasuredCaseSaved:true,sourceRechecksRequired:true,wrongCsvRejected:true,
+    comparisonNotesProtectedFromCaseReplacement:true,setupAndSensorEditsProtected:true,completeMeasuredCaseSaved:true,sourceRechecksRequired:true,wrongCsvRejected:true,
     comparisonReopenByteEquivalent:true,runSetupAndSensorNotesRestored:true,changedRangeInvalidatesComparison:true,
     missingTextZeroAndDuplicateReadingsPreserved:true,originalSourcesUnchanged:true,learningDisabled:true,
     nativeDestinationSelectionControlled:true,manualSystemDialogAcceptance:false,cleanMachineAcceptance:false,hardwareAccessed:false,customerFilesAccessed:false,pageErrors:errors,files};
