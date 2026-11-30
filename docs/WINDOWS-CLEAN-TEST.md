@@ -10,6 +10,14 @@ while processor virtualization/SLAT properties returned false. Those conflicting
 indicators do not establish guest boot support. No VirtualBox/VMware installation
 or ISO was found in the checked locations.
 
+Read-only host recheck November 30: Windows 11 Home 10.0.26300, about 31.5 GiB
+RAM and 744 GiB free disk. The same conflicting hypervisor/processor indicators
+remain. VirtualBox, VMware Workstation and Windows Sandbox executables were
+absent from their checked default paths; no ISO was present at the top level of
+Downloads. No guest, driver or hypervisor was installed and no reboot or security
+setting change was performed. These development-PC checks do not close clean
+Windows acceptance.
+
 ## Environment to prepare
 
 Use Oracle VirtualBox's GPLv3 **Platform Package**, with a new Windows 11

@@ -3,8 +3,9 @@
 Studio 0.37.1 is the current unsigned installer and portable ZIP candidate.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case
 warning fix, comparison-note protection, exact hashes and expanded automated
-Windows checks. Manual keyboard acceptance was blocked by the desktop control
-helper; clean Windows and public signing remain pending.
+Windows checks. November 30 [native keyboard, learning-case and upgrade
+acceptance](STUDIO-0.37.1-UPGRADE-ACCEPTANCE.md) passed on the exact candidate.
+Clean Windows and public signing remain pending.
 
 The following native-dialog evidence belongs to **0.37.0**, which remains
 available separately. It does not automatically qualify the 0.37.1 candidate.
@@ -31,8 +32,8 @@ the recorded manual pass; broader supported-OS claims remain pending.
 
 1. Transfer the Setup executable or portable ZIP and its companion `.sha256`.
    Match the exact filename and hash in the candidate's acceptance document.
-   Preserve the earlier qualified ZIP separately; the new ZIP has identical
-   program bytes but a new archive layout/hash and omits a diagnostic log.
+   Preserve earlier candidates separately; do not substitute a newly built ZIP
+   merely because its version label matches.
 2. For Setup, close Studio, install for the current account and launch from the
    **DD84 Calibration Studio** Start menu shortcut. For ZIP, use **Extract All**
    to a new folder, keep companion files together and open
@@ -67,11 +68,11 @@ do not upload customer tunes or logs automatically.
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
 | Clean-machine first launch and workflow | Not completed | Separate Windows environment, no development dependency installation, recorded extraction/launch/save/reopen results |
-| Accessibility and display coverage | Scoped keyboard sample editing and native save/reopen at 200% OS scale, plus automated app zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
-| Every workspace on the final candidate | Expanded automated checks include learning measurements, comparison reopening and independent unsaved-work protection in 0.37.1 | Remaining human native-dialog workflows, including learning measurements, and clean-environment checks |
+| Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
+| Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case save/reopen passed | Remaining native-dialog paths, including CSV rechecks/comparison export, and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
-| Installer lifecycle | Installed bytes, Start menu, launch, running-app refusal, same-version reinstall and removal passed locally | Repeat interactive installation/removal in clean Windows; test a real cross-version migration when a newer runtime exists |
-| Updating | Manual installer updates; no automatic updater | Version-to-version migration and recovery acceptance before promising unattended updates |
+| Installer lifecycle | Installed bytes, Start menu, launch, running-app refusal, same-version reinstall and removal passed locally; real 0.37.0 to 0.37.1 upgrade, recovery and downgrade refusal passed | Repeat interactive installation/removal in clean Windows; qualify each subsequent version pair |
+| Updating | Manual installer updates; no automatic updater; saved synthetic project/review and opt-in recovery survived 0.37.0 to 0.37.1 | Other supported record types and version pairs; no unattended-update promise |
 | Controller support | Only defined simulation and supported exported-value drafts are editable | Validated controller/OS definitions, authorized format access, full round-trip/checksum tests and original preservation |
 | Physical vehicle writes | Unavailable | Controller-specific bench communication plus interrupted-write/recovery validation before vehicle use |
 

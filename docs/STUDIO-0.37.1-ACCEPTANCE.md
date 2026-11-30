@@ -81,8 +81,12 @@ reported `failed to activate captured window` twice, including after refreshing
 the target. No keyboard-only pass is claimed. The 0.37.1 branded window was
 observed, but prior 0.37.0 native-dialog evidence does not qualify this candidate.
 
-Clean Windows installation/workflow, remaining manual-dialog and full keyboard
-acceptance, cross-version migration, broader OS/display coverage, and public
-signing remain open in the [release handoff](WINDOWS-RELEASE-HANDOFF.md). No signing
+At the November 28 checkpoint, clean Windows installation/workflow, remaining
+manual-dialog and full keyboard acceptance, cross-version migration, broader
+OS/display coverage, and public signing remained open. The [November 30
+follow-up](STUDIO-0.37.1-UPGRADE-ACCEPTANCE.md) records new keyboard, learning-case
+native-dialog and real cross-version results; it supersedes those specific open
+items without changing this candidate. See the current
+[release handoff](WINDOWS-RELEASE-HANDOFF.md). No signing
 account, subscription, certificate or paid resource was created. Native HPT/Holley
 writing, automatic learning and vehicle flashing remain unavailable.
