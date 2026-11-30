@@ -5,6 +5,8 @@ Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the save
 warning fix, comparison-note protection, exact hashes and expanded automated
 Windows checks. November 30 [native keyboard, learning-case and upgrade
 acceptance](STUDIO-0.37.1-UPGRADE-ACCEPTANCE.md) passed on the exact candidate.
+The native CSV recheck, comparison export and source-recomputed reopen also
+passed later that day on the development PC.
 Clean Windows and public signing remain pending.
 
 The following native-dialog evidence belongs to **0.37.0**, which remains
@@ -24,8 +26,10 @@ sample edit with real save/reopen dialogs at 200% Windows display scale:
 ## Next test: a clean Windows 11 x64 environment
 
 Use a computer or new Windows guest that has not run Studio and has no development
-tools. The owner has no second PC; the prepared
-[one-computer VM route](WINDOWS-CLEAN-TEST.md) has not been installed or run.
+tools. The owner has no second PC; the
+[one-computer VM route](WINDOWS-CLEAN-TEST.md) now has VirtualBox installed and
+the verified Windows installer booted. Guest setup is at Microsoft's license
+agreement; Windows installation and guest Studio acceptance remain pending.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.
@@ -69,7 +73,7 @@ do not upload customer tunes or logs automatically.
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
 | Clean-machine first launch and workflow | Not completed | Separate Windows environment, no development dependency installation, recorded extraction/launch/save/reopen results |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
-| Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case save/reopen passed | Remaining native-dialog paths, including CSV rechecks/comparison export, and clean-environment checks |
+| Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
 | Installer lifecycle | Installed bytes, Start menu, launch, running-app refusal, same-version reinstall and removal passed locally; real 0.37.0 to 0.37.1 upgrade, recovery and downgrade refusal passed | Repeat interactive installation/removal in clean Windows; qualify each subsequent version pair |
 | Updating | Manual installer updates; no automatic updater; saved synthetic project/review and opt-in recovery survived 0.37.0 to 0.37.1 | Other supported record types and version pairs; no unattended-update promise |

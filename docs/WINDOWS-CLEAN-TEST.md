@@ -1,22 +1,42 @@
 # Clean Windows acceptance on one computer
 
-Prepared November 21, 2026. The owner has one Windows 11 Home PC. No clean
-Windows guest has been installed or tested. This is a prepared test route.
+Updated November 30, 2026. The owner has one Windows 11 Home PC. Oracle
+VirtualBox is now installed and a new isolated VM has booted the verified
+Microsoft Windows installer. Windows installation and clean-guest Studio
+acceptance are not complete.
 
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
-The host has about 31.5 GiB RAM and 737 GiB free disk. `HypervisorPresent` is true,
-while processor virtualization/SLAT properties returned false. Those conflicting
-indicators do not establish guest boot support. No VirtualBox/VMware installation
-or ISO was found in the checked locations.
+The host is Windows 11 Home 10.0.26300 with about 31.5 GiB RAM. Earlier host
+queries returned conflicting virtualization indicators. Actual VM boot now
+establishes that the installed VirtualBox native-API execution engine works on
+this host; it does not establish Studio acceptance in the guest.
 
-Read-only host recheck November 30: Windows 11 Home 10.0.26300, about 31.5 GiB
-RAM and 744 GiB free disk. The same conflicting hypervisor/processor indicators
-remain. VirtualBox, VMware Workstation and Windows Sandbox executables were
-absent from their checked default paths; no ISO was present at the top level of
-Downloads. No guest, driver or hypervisor was installed and no reboot or security
-setting change was performed. These development-PC checks do not close clean
-Windows acceptance.
+## Executed preparation, November 30
+
+- Installed Oracle VirtualBox 7.2.22 r175245 after owner authorization and UAC
+  approval. The official installer checksum and Oracle Authenticode signature
+  were verified. MSI completed with exit 0 and did not request a restart.
+- Installed only the base application. No Extension Pack, host USB capture
+  driver, bridged/host-only network driver or Python integration was installed.
+- Created **DD84 Studio Clean Windows 11**: four CPUs, 8 GiB RAM, a new 80 GiB
+  dynamic disk, EFI Secure Boot and TPM 2.0. NAT has no port forwards; shared
+  clipboard, drag-and-drop and host shared folders remain disabled.
+- Enabled an emulated USB tablet/OHCI controller for accurate guest pointing.
+  There are no host USB filters or attached physical USB devices. No vehicle
+  interface, board or customer data was transferred.
+- Downloaded Microsoft's English x64 Windows 11 Enterprise evaluation ISO
+  (26H2 media, build 26300.9457). Its 8,225,329,152 bytes have SHA-256
+  `bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38`,
+  matching Microsoft's published checksum. Attached the exact unsigned Studio
+  candidate and checksums on separate read-only virtual optical media.
+- Booted Windows Setup and reached **Applicable notices and license terms**.
+  Owner approval of Microsoft's agreement is pending. The guest OS has not been
+  installed, a clean snapshot has not been taken, and Studio has not run there.
+
+No host reboot or security-protection change was performed. Local preparation
+proof, installer log, ISO checksum proof and VM configuration are retained under
+`c/outputs/studio-release-2026-11-30/clean-windows-prep/`.
 
 ## Environment to prepare
 
@@ -31,7 +51,8 @@ UEFI/TPM 2.0 and NAT networking. Verify guest boot support against the installed
 hypervisor version. Install Windows into a new virtual disk, never over the host
 OS. Schedule any administrator installation/reboot before installing host drivers.
 Do not disable Windows protections or change firmware to force the test to pass.
-No driver, hypervisor, guest OS or evaluation license was installed in this step.
+The base hypervisor installation and guest installer boot are complete as
+recorded above; the evaluation guest itself is still pending.
 
 ## Test sequence
 
@@ -75,3 +96,7 @@ Fill only after execution; every row is currently **not run**.
 - [Oracle Windows host support and installation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/installation.html)
 - [Platform Package licensing and optional Extension Pack](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/Introduction.html)
 - [Microsoft Windows 11 Enterprise evaluation](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise)
+
+November 30 ISO verification used Microsoft's
+[evaluation download](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise)
+and [published evaluation ISO checksums](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/09/verify-the-authenticity-of-a-windows-11-enterprise-evaluation-iso-file).
