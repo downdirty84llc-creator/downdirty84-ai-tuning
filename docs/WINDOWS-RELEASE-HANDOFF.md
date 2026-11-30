@@ -28,8 +28,10 @@ sample edit with real save/reopen dialogs at 200% Windows display scale:
 Use a computer or new Windows guest that has not run Studio and has no development
 tools. The owner has no second PC; the
 [one-computer VM route](WINDOWS-CLEAN-TEST.md) now has VirtualBox installed and
-the verified Windows installer booted. Guest setup is at Microsoft's license
-agreement; Windows installation and guest Studio acceptance remain pending.
+the verified Windows installer booted. The owner approved Microsoft's evaluation
+license, and Windows is installed at first-run account setup. The owner must
+complete the account/password and privacy screens. A clean acceptance snapshot
+and guest Studio acceptance remain pending.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.

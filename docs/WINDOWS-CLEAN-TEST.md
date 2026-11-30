@@ -2,8 +2,8 @@
 
 Updated November 30, 2026. The owner has one Windows 11 Home PC. Oracle
 VirtualBox is now installed and a new isolated VM has booted the verified
-Microsoft Windows installer. Windows installation and clean-guest Studio
-acceptance are not complete.
+Microsoft Windows installer. Windows is installed and awaits owner-completed
+account/password and privacy setup. Clean-guest Studio acceptance is not complete.
 
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
@@ -30,9 +30,15 @@ this host; it does not establish Studio acceptance in the guest.
   `bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38`,
   matching Microsoft's published checksum. Attached the exact unsigned Studio
   candidate and checksums on separate read-only virtual optical media.
-- Booted Windows Setup and reached **Applicable notices and license terms**.
-  Owner approval of Microsoft's agreement is pending. The guest OS has not been
-  installed, a clean snapshot has not been taken, and Studio has not run there.
+- Accepted Microsoft's displayed evaluation license after the owner's
+  action-time approval and installed onto the new empty virtual disk. Windows
+  completed region/keyboard selection and reached the work-or-school sign-in
+  screen. The owner must complete account/password and privacy setup. No clean
+  acceptance snapshot has been created, and Studio has not run there.
+- Preserved a recovery snapshot when installation stalled at 42 percent.
+  Snapshot completion resumed activity; a later first-start stall recovered
+  after one VM pause/resume and Windows' recovery-update flow. This snapshot
+  is not a clean acceptance baseline. CPU count remains four.
 
 No host reboot or security-protection change was performed. Local preparation
 proof, installer log, ISO checksum proof and VM configuration are retained under
@@ -51,8 +57,8 @@ UEFI/TPM 2.0 and NAT networking. Verify guest boot support against the installed
 hypervisor version. Install Windows into a new virtual disk, never over the host
 OS. Schedule any administrator installation/reboot before installing host drivers.
 Do not disable Windows protections or change firmware to force the test to pass.
-The base hypervisor installation and guest installer boot are complete as
-recorded above; the evaluation guest itself is still pending.
+The base hypervisor and Windows installation are complete as recorded above;
+the evaluation guest's account/privacy setup and acceptance baseline are pending.
 
 ## Test sequence
 
