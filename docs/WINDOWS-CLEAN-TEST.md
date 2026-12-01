@@ -1,9 +1,18 @@
 # Clean Windows acceptance on one computer
 
-Updated November 30, 2026. The owner has one Windows 11 Home PC. Oracle
+Updated December 1, 2026. The owner has one Windows 11 Home PC. Oracle
 VirtualBox is now installed and a new isolated VM has booted the verified
 Microsoft Windows installer. Windows is installed and awaits owner-completed
 account/password and privacy setup. Clean-guest Studio acceptance is not complete.
+
+December 1 verification found a running guest with a black display after the
+owner reported desktop readiness. Wake input, guest Ctrl+Alt+Delete, one
+pause/resume and an ACPI shutdown request did not restore a visible Windows
+screen. A separate recovery snapshot preserved the current state before one
+guest-only reset. Windows then visibly returned to the Microsoft work-or-school
+account setup screen. The VM was left open and maximized for the owner. No host
+restart, protection change or Studio guest installation occurred. Do not mark
+desktop readiness or clean-machine tests passed from the owner's earlier reply.
 
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
@@ -39,6 +48,11 @@ this host; it does not establish Studio acceptance in the guest.
   Snapshot completion resumed activity; a later first-start stall recovered
   after one VM pause/resume and Windows' recovery-update flow. This snapshot
   is not a clean acceptance baseline. CPU count remains four.
+
+The additional December 1 recovery snapshot is named
+`Before-guest-black-screen-recovery-2026-12-01`. It preserves the stalled guest,
+not a clean acceptance baseline. Exact local checkpoint and recovery details are
+recorded in `checkpoint-2026-12-01.json` alongside the preparation evidence.
 
 No host reboot or security-protection change was performed. Local preparation
 proof, installer log, ISO checksum proof and VM configuration are retained under

@@ -9,6 +9,11 @@ The native CSV recheck, comparison export and source-recomputed reopen also
 passed later that day on the development PC.
 Clean Windows and public signing remain pending.
 
+December 1 preserved and recovered a stalled Windows guest by a guest-only
+restart. The observed result was the Microsoft work-or-school setup screen,
+not a completed desktop. Owner setup, clean-baseline creation and Studio guest
+testing remain pending. The exact installer and ZIP candidate remain unchanged.
+
 The following native-dialog evidence belongs to **0.37.0**, which remains
 available separately. It does not automatically qualify the 0.37.1 candidate.
 The [installer acceptance](STUDIO-0.37-INSTALLER-ACCEPTANCE.md) records exact
@@ -66,6 +71,25 @@ the recorded manual pass; broader supported-OS claims remain pending.
 Only use synthetic files for acceptance. Keep this test's folder separate from
 customer files. A support report needs the exact error, workspace and file type;
 do not upload customer tunes or logs automatically.
+
+## Measured CSV import boundary
+
+The current reader accepts up to 32 MiB, 100,000 data rows, 512 columns and
+eight million total CSV cells. A file can be within the byte/row limits and still
+exceed the cell limit. December 1 private review exercised this limit with a
+97,655-row, 89-channel originating-software export. The full export was rejected
+at the cell guard; it was retained unchanged and split locally into contiguous
+parts of 40,000, 40,000 and 17,655 rows for review. Reconstructing the original
+header once plus every data block matched the full export byte-for-byte. Each
+part passed the production parser and measurement summarizer. Original offsets,
+blank cells and channel definitions were retained without interpolation.
+
+This is development-PC source-reader validation, not packaged native-dialog or
+clean-guest acceptance. Splitting is currently an external preparation step,
+not an integrated Studio feature. Preserve parent and part fingerprints and
+explicit row/time ranges; do not label different parts as before/after tunes.
+Private source files, build details and measurement reports remain outside the
+repository. No larger-file support or automatic calibration is implied.
 
 ## Remaining release work
 
