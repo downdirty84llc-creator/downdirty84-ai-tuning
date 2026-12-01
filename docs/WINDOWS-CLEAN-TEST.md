@@ -14,6 +14,17 @@ account setup screen. The VM was left open and maximized for the owner. No host
 restart, protection change or Studio guest installation occurred. Do not mark
 desktop readiness or clean-machine tests passed from the owner's earlier reply.
 
+In a later December 1 attempt, the owner reported having no work/school account.
+The setup screen did not advance through automated mouse or keyboard input.
+Another recovery snapshot, `Before-3CPU-setup-recovery-2026-12-01`, was retained
+before a guest-only power cycle and a reversible change from four to three
+virtual CPUs. Windows returned to region selection, but automated confirmation
+still did not advance it. A manual one-click input check is pending to distinguish
+guest unresponsiveness from an automation/input issue. The local-account path
+has not yet been verified in this evaluation image. The VM is currently running
+with three CPUs; no host or guest security protections were changed, and no
+Studio guest acceptance check has passed.
+
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
 The host is Windows 11 Home 10.0.26300 with about 31.5 GiB RAM. Earlier host

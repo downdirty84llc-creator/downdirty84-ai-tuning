@@ -93,6 +93,14 @@ repository. No larger-file support or automatic calibration is implied.
 
 ## Remaining release work
 
+December 1 distribution review found no published GitHub release in this
+repository. The Windows workflow uploads preview build artifacts with 14-day
+retention; these are test artifacts, not a durable customer download channel.
+No customer download/install acceptance is established by a successful workflow
+upload. Final distribution needs a stable delivery URL for the approved signed
+installer, portable ZIP and matching checksums, followed by a fresh download test
+of those exact bytes. No release was published during this review.
+
 | Gate | Current position | Evidence required to close it |
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
@@ -101,6 +109,7 @@ repository. No larger-file support or automatic calibration is implied.
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
+| Customer download delivery | Local candidates and expiring CI preview artifacts; no published GitHub release | Stable approved delivery URL, exact artifact/checksum parity, fresh download and install acceptance |
 | Installer lifecycle | Installed bytes, Start menu, launch, running-app refusal, same-version reinstall and removal passed locally; real 0.37.0 to 0.37.1 upgrade, recovery and downgrade refusal passed | Repeat interactive installation/removal in clean Windows; qualify each subsequent version pair |
 | Updating | Manual installer updates; no automatic updater; saved synthetic project/review and opt-in recovery survived 0.37.0 to 0.37.1 | Other supported record types and version pairs; no unattended-update promise |
 | Controller support | Only defined simulation and supported exported-value drafts are editable | Validated controller/OS definitions, authorized format access, full round-trip/checksum tests and original preservation |

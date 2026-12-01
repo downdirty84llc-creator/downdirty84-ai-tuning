@@ -24,7 +24,21 @@ Preview 0.30 adds **Recheck earlier/later source** inside saved measured reviews
 
 Preview 0.29 adds **Troubleshooting → Compare measured differences and record the outcome**. Select earlier/later HP Tuners or Holley CSV exports, choose time windows and optional channel filters, fingerprint the corresponding tunes, and document the changes and reported result. Build the review, then save the troubleshooting case. The same JSON opens on the web and can be attached to its matching job. See [the measured-review guide](../../docs/MEASURED-REVIEWS.md) for supported exports, calculations and limitations.
 
-Extract the entire `DD84-Calibration-Studio-win32-x64` folder and run `DD84-Calibration-Studio.exe` inside it. Keep supporting files together. Node is not required on the target computer. This is an unsigned portable development preview, not a signed installer; do not bypass Windows security warnings.
+The Windows preview is prepared in two forms: an installer and a portable ZIP.
+
+- **Installer:** use the verified `DD84-Calibration-Studio-0.37.1-Windows-x64-preview-Setup.exe`, install for your current Windows account, then open **DD84 Calibration Studio** from the Start menu.
+- **Portable ZIP:** extract `DD84-Calibration-Studio-0.37.1-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
+
+Check the filename and SHA-256 against the supplied distribution manifest before
+launching. Neither form requires Node on the target computer. Both are **unsigned
+development previews**; if Windows blocks one, record the message and stop rather
+than bypassing the warning. Clean-Windows acceptance and public signing are still
+pending. Use the [Windows release handoff](../../docs/WINDOWS-RELEASE-HANDOFF.md)
+for the exact candidate and remaining tests.
+
+Keep saved projects, reports and original tune/log files in a separate documents
+folder. Installer updates are manual: close Studio before installing an approved
+new version. The app does not automatically download or install updates.
 
 Use the workflow below that matches your task. Each panel stores a separate kind of record; saving one panel does not save the others. Retain source HPT, HPL and CSV files separately. Evidence reports contain fingerprints and notes, not backups of those source files.
 
