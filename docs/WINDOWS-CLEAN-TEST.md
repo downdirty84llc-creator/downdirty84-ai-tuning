@@ -19,11 +19,16 @@ The setup screen did not advance through automated mouse or keyboard input.
 Another recovery snapshot, `Before-3CPU-setup-recovery-2026-12-01`, was retained
 before a guest-only power cycle and a reversible change from four to three
 virtual CPUs. Windows returned to region selection, but automated confirmation
-still did not advance it. A manual one-click input check is pending to distinguish
-guest unresponsiveness from an automation/input issue. The local-account path
-has not yet been verified in this evaluation image. The VM is currently running
-with three CPUs; no host or guest security protections were changed, and no
-Studio guest acceptance check has passed.
+still did not advance it. Subsequent inspection found work-or-school sign-in.
+The built-in `Sign-in options > Domain join instead` path was then verified
+to open local-account setup in this evaluation image. The username `DD84Test`
+was entered and verified using VirtualBox's Soft Keyboard. Windows now awaits
+owner-entered password confirmation and recovery answers; account completion
+and desktop readiness have not been verified. Short input batches worked after
+two computer-control connection resets. This does not establish a cause or fix
+for the earlier guest/input stalls. The VM is currently running with three CPUs;
+no host or guest security protections were changed, and no Studio guest
+acceptance check has passed.
 
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
@@ -58,7 +63,8 @@ this host; it does not establish Studio acceptance in the guest.
 - Preserved a recovery snapshot when installation stalled at 42 percent.
   Snapshot completion resumed activity; a later first-start stall recovered
   after one VM pause/resume and Windows' recovery-update flow. This snapshot
-  is not a clean acceptance baseline. CPU count remains four.
+  is not a clean acceptance baseline. CPU count was four at that checkpoint;
+  the later December 1 recovery attempt uses three as recorded above.
 
 The additional December 1 recovery snapshot is named
 `Before-guest-black-screen-recovery-2026-12-01`. It preserves the stalled guest,
