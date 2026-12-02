@@ -23,6 +23,13 @@ Model year alone does not determine controller family or security architecture. 
 - Its [Global B overview](https://www.hptuners.com/gmglobalb/) describes controller upgrades and individual licensing within its own interface/software ecosystem. Other current controller services are listed in the [service catalog](https://www.hptuners.com/product-category/services/upgrade/).
 - Its [module requirements](https://support.hptuners.com/support/solutions/articles/153000064251-does-my-vehicle-modules-require-tcm-pcm-service-) distinguish ECM services from T87A/T93 transmission services.
 
+Targeted follow-up for the owner's 2020 Silverado LT found newer provider guidance:
+supported non-Global B [T93 stock modules](https://www.hptuners.com/product/gm-t93-tcm-services/)
+have an OBD-based upgrade route, and the [T87A update](https://www.hptuners.com/articles/hp-tuners-updates-support-for-gm-t87a-tcm/)
+replaces older send-in guidance. Studio 0.38.1 uses these specific references.
+Provider equipment/licensing still applies; neither enables DD84 vehicle access.
+See the [first target scope](GM-2020-SILVERADO-53-TARGET.md) for unresolved identities.
+
 Vendor pages differ in their references to interface generations. The intake deliberately does not hardcode a universal MPVI-generation requirement or quote. The exact current product page and provider confirmation must settle hardware, software, fees, part-number support and service conditions for the actual vehicle before purchase.
 
 These are external provider routes, not an interoperability agreement, a public unlock API or evidence that an upgraded controller will work with DD84. No documented provider API/license enabling DD84 hardware to perform those unlocks was established in this review. No provider credentials, algorithms, keys, proprietary definitions or firmware were copied.

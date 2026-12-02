@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {blankIntake,assessIntake,intakeReport,readIntake,supportSummary,controllers,checkLabels,MAX_INTAKE_BYTES,boardFailureHelp} from './vehicleReadiness.mjs';
+import {blankIntake,silverado2020Intake,transmissions,assessIntake,intakeReport,readIntake,supportSummary,controllers,checkLabels,MAX_INTAKE_BYTES,boardFailureHelp} from './vehicleReadiness.mjs';
 import saving from './saveFile.cjs';
 
 test('year never implies a controller, security platform or unlock',()=>{
@@ -20,12 +20,48 @@ test('E90 routes distinguish Global A and B and reject module conflicts',()=>{
   assert.equal(assessIntake({...c,platform:'GLOBAL_B',module:'TCM'}).route,null);
 });
 test('all controller/platform combinations remain unable to read, unlock or write',()=>{
-  for(const controller of controllers)for(const platform of ['UNKNOWN','GLOBAL_A','GLOBAL_B'])for(const module of ['UNKNOWN','ECM','TCM']){
-    const c={...blankIntake(),year:'2026',model:'Reported model',engine:'Reported engine',partNumber:'123',softwareId:'456',controller,platform,module,service:'REPORTED_DONE',
+  for(const controller of controllers)for(const platform of ['UNKNOWN','GLOBAL_A','GLOBAL_B'])for(const module of ['UNKNOWN','ECM','TCM'])for(const transmission of transmissions){
+    const c={...blankIntake(),year:'2026',model:'Reported model',engine:'Reported engine',partNumber:'123',softwareId:'456',controller,platform,module,transmission,service:'REPORTED_DONE',
       checks:Object.fromEntries(Object.keys(checkLabels).map(k=>[k,'REPORTED']))};
     const a=assessIntake(c);assert.equal(a.vehicleRead,false);assert.equal(a.vehicleWrite,false);assert.equal(a.vehicleUnlock,false);
     assert.equal(a.status,'DD84_VEHICLE_ACCESS_UNAVAILABLE');
   }
+});
+
+test('Silverado presets separate modules without inferring installed identities',()=>{
+  const engine=silverado2020Intake('ECM'),trans=silverado2020Intake('TCM');
+  assert.equal(engine.year,'2020');assert.equal(engine.engine,'5.3L');
+  for(const c of [engine,trans]){
+    assert.equal(c.controller,'UNKNOWN');assert.equal(c.platform,'UNKNOWN');assert.equal(c.transmission,'UNKNOWN');
+    assert.equal(assessIntake(c).route,null);assert(assessIntake(c).vehicleGuidance.some(v=>v.includes('L82 or L84')));
+  }
+  engine.checks.identity='REPORTED';assert.equal(trans.checks.identity,'UNKNOWN');
+  assert.throws(()=>silverado2020Intake('BOTH'));
+});
+
+test('old V1 intakes reopen with unknown transmission and reject invented transmissions',()=>{
+  const old=blankIntake();delete old.transmission;
+  assert.equal(readIntake(JSON.stringify(old)).transmission,'UNKNOWN');
+  for(const transmission of [null,'MANUAL_99',{},true])assert.throws(()=>readIntake(JSON.stringify({...old,transmission})));
+});
+
+test('T93 six-speed mismatch withholds provider route and matching selections remain unverified',()=>{
+  const c={...silverado2020Intake('TCM'),controller:'T93',platform:'GLOBAL_A'};
+  const mismatch=assessIntake({...c,transmission:'AUTO_6'});
+  assert.equal(mismatch.route,null);assert(mismatch.missing.some(v=>v.includes('6-speed conflicts')));
+  for(const transmission of ['AUTO_8','AUTO_10']){
+    const a=assessIntake({...c,transmission});assert.match(a.route.note,/free OBD-based/);
+    assert.equal(a.vehicleUnlock,false);assert.equal(a.route.status,'PROVIDER_REVIEW_REQUIRED');
+    const saved=readIntake(JSON.stringify(intakeReport({...c,transmission})));assert.equal(saved.transmission,transmission);
+  }
+});
+
+test('T87A and T93 current provider guidance does not imply a required send-in purchase',()=>{
+  const c={...blankIntake(),module:'TCM',platform:'GLOBAL_A'};
+  const a=assessIntake({...c,controller:'T87A'}),b=assessIntake({...c,controller:'T93'});
+  assert.match(a.route.url,/updates-support-for-gm-t87a/);assert.match(a.route.note,/instead of a send-in/);
+  assert.match(b.route.url,/gm-t93-tcm-services/);assert.match(b.route.note,/replacement TCM is optional/);
+  assert(!assessIntake({...c,controller:'T93',platform:'GLOBAL_B'}).route.note.includes('free OBD-based'));
 });
 test('imported permissions and external URLs cannot override recomputed decisions',()=>{
   const value={...intakeReport(blankIntake()),vehicleUnlock:true,assessment:{vehicleWrite:true,route:{url:'javascript:alert(1)'}},vin:'private'};
