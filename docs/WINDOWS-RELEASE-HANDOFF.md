@@ -3,11 +3,13 @@
 Studio 0.38.1 is the latest unsigned Windows preview. It adds separate Silverado
 engine/transmission intake starters and current provider guidance. Its
 [acceptance record](STUDIO-0.38.1-ACCEPTANCE.md) records the exact artifacts and
-automated checks. Native acceptance of this new version is pending. It does not
+automated checks. Interactive upgrade from 0.37.1 and Start menu launch passed
+in the Windows guest; full native acceptance is still pending. It does not
 unlock or tune a real vehicle. The earlier
 [0.38.0 evidence](STUDIO-0.38.0-ACCEPTANCE.md) remains specific to that version.
 
-Studio 0.37.1 remains the candidate currently being tested in the clean VM.
+Studio 0.38.1 is now installed in the test VM. Earlier Studio 0.37.1 evidence is
+retained separately.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case
 warning fix, comparison-note protection, exact hashes and expanded automated
 Windows checks. November 30 [native keyboard, learning-case and upgrade
@@ -33,6 +35,12 @@ Direct guest build/update verification and remaining native workflows remain
 pending. The exact 0.37.1 installer and ZIP remain unchanged. See the
 [clean Windows record](WINDOWS-CLEAN-TEST.md) for the recovery evidence.
 
+The later 0.38.1 per-user upgrade completed, and the Start shortcut displayed
+PREVIEW 0.38.1. Its native Open picker reopened the pre-upgrade synthetic project;
+the individual original/working values still need rechecking. Native intake
+save/reopen, independent portable first launch, reinstall/removal and display
+scale checks remain open. Guest mouse testing stopped on concurrent owner input.
+
 The following native-dialog evidence belongs to **0.37.0**, which remains
 available separately. It does not automatically qualify the 0.37.1 candidate.
 The [installer acceptance](STUDIO-0.37-INSTALLER-ACCEPTANCE.md) records exact
@@ -47,7 +55,7 @@ November 21 expanded installed-app workflow checks and verified a keyboard
 sample edit with real save/reopen dialogs at 200% Windows display scale:
 [workflow acceptance](STUDIO-0.37-WORKFLOW-ACCEPTANCE.md).
 
-## Next test: a clean Windows 11 x64 environment
+## Remaining Windows 11 x64 acceptance
 
 Use a computer or new Windows guest that has not run Studio and has no development
 tools. The owner has no second PC; the
@@ -55,9 +63,10 @@ tools. The owner has no second PC; the
 Windows installed. The owner approved Microsoft's evaluation license and
 completed local-account setup; the desktop was verified December 2. The recovery
 restart was followed by owner sign-in. A powered-off pre-installation baseline
-is saved; 0.37.1 installation/first launch passed. Direct guest build/update
-verification and remaining workflow acceptance are pending. Repeat affected
-checks on 0.38.1; do not carry forward an older artifact's pass.
+is saved; 0.37.1 installation/first launch and the later 0.38.1 upgrade/launch
+passed. Direct guest build/update verification and remaining workflow acceptance
+are pending. Repeat affected checks on 0.38.1; do not carry forward an older
+artifact's pass.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.
@@ -73,7 +82,7 @@ the recorded manual pass; broader supported-OS claims remain pending.
 3. If Windows blocks launch, stop and record the exact message. Do not disable
    protections or bypass a warning to mark the launch test as passed. Signing is
    a separate unresolved distribution gate.
-4. Confirm the DD84 logo, green theme and preview version 0.37.1. Open
+4. Confirm the DD84 logo, green theme and preview version 0.38.1. Open
    **Calibration projects → New sample project**. Change the first MAF value
    from 10 to 12, then Tab away; verify the original remains 10.
 5. Choose **Save → Save project copy**, select a new disposable filename, then

@@ -14,11 +14,16 @@ the project open; a subsequent save reported verified file contents. Reopening
 and disabled Undo. Saving toward that existing filename displayed Windows'
 replacement confirmation; choosing No returned to the picker, then Cancel
 returned to Studio with an explicit no-write result. Full clean-guest acceptance is
-not complete. Studio 0.38.0 was built separately and has not run in this guest.
+not complete. A later interactive per-user upgrade to **0.38.1** completed and
+the Start menu shortcut launched the branded home showing PREVIEW 0.38.1.
+The native picker reopened the pre-upgrade `DD84-project.json` sample; individual
+values remain to be checked. See [0.38.1 evidence](STUDIO-0.38.1-ACCEPTANCE.md).
 
 The offline baseline `Pre-Studio-post-update-2026-12-02`
 (`1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`) completed successfully. Read-only virtual
-DVDs contain the exact Studio 0.37.1 preview and separate synthetic fixtures.
+DVDs initially contained the exact Studio 0.37.1 preview and separate synthetic
+fixtures. The installer DVD now contains exact host-hash-verified 0.38.1 artifacts;
+the earlier media and 0.37.1 records remain separately preserved.
 The Windows installation ISO was replaced in the virtual drive, not deleted.
 The guest restarted successfully and the owner signed in. Its installed
 edition/build and post-login update status still require direct verification;
@@ -161,7 +166,9 @@ and Studio guest tests remain pending.
 
 ## Acceptance record
 
-Record only observed results. The current guest contains **0.37.1**, not 0.38.0.
+Record only observed results. The current guest contains **0.38.1** following an
+interactive upgrade from 0.37.1. The earlier sample workflow result below remains
+specific to 0.37.1. Mouse testing stopped when concurrent owner input was detected.
 VirtualBox has intermittent input/display delay and its log records guest-clock
 catch-up failures. A normal pause/resume completed during this test; no host
 security settings changed. This is an environment observation, not a diagnosed
@@ -173,6 +180,9 @@ Studio defect. Do not treat delayed or unobserved interactions as passes.
 | Setup/ZIP filenames and SHA-256, runtime ASAR hash | Not run |
 | Signature, publisher, first-download warning | Not run |
 | Interactive install and Start menu launch | Passed for exact unsigned 0.37.1 preview; DD84 home rendered |
+| 0.37.1 to 0.38.1 upgrade and Start menu launch | Passed; Setup completion and PREVIEW 0.38.1 home observed |
+| Reopen pre-upgrade sample in 0.38.1 | File opened and SIM-ECM-01 project loaded; individual original/working values not yet rechecked |
+| 0.38.1 native ECM/TCM intake save/reopen | Not run |
 | Edit/cancel/save/overwrite/reopen, originals preserved | Passed for synthetic sample: working 12 and original 10 preserved, Undo disabled after reopen; overwrite warning appeared and No/Cancel returned without writing. Actual replacement was not performed. |
 | Review export, keep-editing on close | Not run |
 | Reinstall, Settings removal, saved-file preservation | Not run |

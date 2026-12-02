@@ -28,12 +28,24 @@ See [target scope and sources](GM-2020-SILVERADO-53-TARGET.md).
 - **7/7 payload/signing tests passed**, including rejection of the actual unsigned
   executable by signed-release verification.
 - Installer and ZIP builds completed; original/staged application bytes matched.
+- **Interactive upgrade from 0.37.1 completed** in the isolated Windows guest.
+  The exact host-verified Setup was mounted on a read-only DVD, installed for
+  `DD84Test`, and displayed its completion page. Launching Studio through Windows
+  Start displayed the green DD84 home with **PREVIEW 0.38.1**. This did not require
+  Node, Git, Python or Guest Additions in the guest. Guest-side artifact hashes,
+  signed-download reputation and full workspace acceptance remain unverified.
+- The native Open picker found the synthetic `Documents/DD84-project.json`
+  saved with 0.37.1. Studio 0.38.1 reported it opened and displayed the loaded
+  `SIM-ECM-01` sample. The individual working/original values have **not** yet
+  been rechecked after this upgrade. Mouse testing stopped when concurrent owner
+  input was detected; the open project remains in the guest. Local observations
+  are retained in `guest-acceptance-0.38.1.json` beside the VM preparation record.
 
 ## Not qualified by this evidence
 
-No 0.38.1 interactive installation, upgrade from an earlier version, independent
-portable first launch, native intake dialog or clean-VM acceptance was performed.
-The older 0.37.1 VM sample checks remain separate. No remote CI pass, publisher
+Independent portable first launch, native intake dialogs and complete clean-VM
+acceptance remain pending. The older 0.37.1 VM sample checks remain separate.
+No remote CI pass, publisher
 signature, stable public distribution, physical CAN qualification, controller
 unlock, native tune writing or vehicle flashing is established here.
 

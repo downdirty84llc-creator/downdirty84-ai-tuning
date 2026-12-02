@@ -6,6 +6,13 @@ vehicle details. Engine RPO, transmission RPO, ECM/TCM family, service numbers a
 software/OS IDs have not been captured. No VIN or customer files belong in this
 public implementation record.
 
+The owner reports no existing HPT read or controller-information report and is
+open to any of the proposed interface types. No specific MPVI or scanner model
+has been identified. This preference does not establish hardware ownership,
+compatibility, or authorization to purchase a device. Select a supported
+identification workflow once an exact interface is known; keep the NXP prototype
+on its qualified USB bench workflow.
+
 ## Identification before implementation
 
 Chevrolet's [2020 Silverado brochure](https://cdn.dealereprocess.org/cdn/brochures/chevrolet/2020-silverado1500.pdf)
