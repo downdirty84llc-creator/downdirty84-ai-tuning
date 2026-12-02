@@ -1,9 +1,11 @@
 # Windows release handoff
 
-Studio 0.38.0 is the latest unsigned installer and portable ZIP preview.
-Its [acceptance record](STUDIO-0.38.0-ACCEPTANCE.md) records guided vehicle intake,
-connection support, automated tests and exact artifact hashes. Native acceptance
-of this new version is pending. It does not unlock or tune a real vehicle.
+Studio 0.38.1 is the latest unsigned Windows preview. It adds separate Silverado
+engine/transmission intake starters and current provider guidance. Its
+[acceptance record](STUDIO-0.38.1-ACCEPTANCE.md) records the exact artifacts and
+automated checks. Native acceptance of this new version is pending. It does not
+unlock or tune a real vehicle. The earlier
+[0.38.0 evidence](STUDIO-0.38.0-ACCEPTANCE.md) remains specific to that version.
 
 Studio 0.37.1 remains the candidate currently being tested in the clean VM.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case
@@ -55,7 +57,7 @@ completed local-account setup; the desktop was verified December 2. The recovery
 restart was followed by owner sign-in. A powered-off pre-installation baseline
 is saved; 0.37.1 installation/first launch passed. Direct guest build/update
 verification and remaining workflow acceptance are pending. Repeat affected
-checks on 0.38.0; do not carry forward an older artifact's pass.
+checks on 0.38.1; do not carry forward an older artifact's pass.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.
@@ -124,7 +126,7 @@ of those exact bytes. No release was published during this review.
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
-| Clean-machine first launch and workflow | 0.37.1 interactive installation, Start launch and sample opening passed; full workflow incomplete; 0.38.0 not tested there | Separate Windows environment, no development dependency installation, recorded extraction/launch/save/reopen results for exact final artifacts |
+| Clean-machine first launch and workflow | 0.37.1 installation/launch and sample edit/cancel/save/reopen/overwrite-refusal passed; full workflow incomplete; 0.38.1 not tested there | Separate Windows environment, no development dependency installation, recorded extraction/launch/save/reopen results for exact final artifacts |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
