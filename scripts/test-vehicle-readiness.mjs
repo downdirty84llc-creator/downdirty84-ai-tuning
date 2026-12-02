@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {blankIntake,readIntake} from '../products/dd84-desktop/vehicleReadiness.mjs';
+
+export async function testVehicleReadiness(page,ok){
+  await page.locator('#workspace-navigation [data-page=device]').click();
+  const panel=page.locator('#vehicle-readiness');
+  await panel.getByRole('heading',{name:'Plan your GM vehicle support'}).waitFor();
+  await page.locator('#vehicle-year').fill('2022');
+  await page.locator('#vehicle-model').fill('Synthetic Silverado');
+  await page.locator('#vehicle-engine').fill('Synthetic L84');
+  assert.match(await page.locator('#vehicle-assessment').innerText(),/not identified/);
+  await page.locator('#vehicle-module').selectOption('ECM');
+  await page.locator('#vehicle-controller').selectOption('E90');
+  await page.locator('#vehicle-platform').selectOption('GLOBAL_A');
+  const reference=page.locator('#vehicle-assessment input[readonly]');
+  const globalA=await reference.inputValue();
+  await page.locator('#vehicle-platform').selectOption('GLOBAL_B');
+  assert.notEqual(await reference.inputValue(),globalA);
+  await page.locator('#vehicle-service').selectOption('REPORTED_DONE');
+  await page.locator('#vehicle-symptom').selectOption('VEHICLE_ACCESS');
+  for(const select of await page.locator('#vehicle-checks select').all())await select.selectOption('REPORTED');
+  assert.match(await page.locator('#vehicle-assessment').innerText(),/None are machine-verified/);
+  assert.match(await page.locator('#vehicle-assessment').innerText(),/cannot unlock, read or flash/);
+  await page.locator('#workspace-navigation [data-page=home]').click();
+  await page.locator('#workspace-navigation [data-page=device]').click();
+  assert.equal(await page.locator('#vehicle-model').inputValue(),'Synthetic Silverado');
+  const download=page.waitForEvent('download');await page.locator('#vehicle-save').click();
+  const bytes=await fs.readFile(await (await download).path());
+  const saved=JSON.parse(bytes);assert.equal(saved.assessment.vehicleWrite,false);assert.equal(readIntake(bytes.toString()).controller,'E90');
+  const privateDownload=page.waitForEvent('download');await page.locator('#vehicle-support').click();
+  const privateText=await fs.readFile(await (await privateDownload).path(),'utf8');
+  assert(!privateText.includes('Synthetic'));assert.equal(JSON.parse(privateText).vehicleUnlock,false);
+  ok('vehicle intake separates security platforms, preserves navigation and exports an allowlisted support summary');
+  const forged={...blankIntake(),model:'replacement',assessment:{vehicleWrite:true,route:{url:'javascript:alert(1)'}}};
+  const open=()=>page.locator('#vehicle-open').setInputFiles({name:'intake.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(forged))});
+  await open();await page.locator('#vehicle-keep').click();
+  assert.equal(await page.locator('#vehicle-model').inputValue(),'Synthetic Silverado');
+  await open();await page.locator('#vehicle-replace-confirm').click();
+  assert.equal(await page.locator('#vehicle-model').inputValue(),'replacement');
+  assert.equal(await reference.count(),0);
+  await page.locator('#vehicle-open').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+  assert.match(await page.locator('#vehicle-status').innerText(),/Current details kept/);
+  assert.equal(await page.locator('#vehicle-model').inputValue(),'replacement');
+  ok('intake reopen recalculates support, rejects forged permissions and preserves work on cancel or invalid input');
+}

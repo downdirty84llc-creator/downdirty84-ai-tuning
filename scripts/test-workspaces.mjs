@@ -1,5 +1,6 @@
 // Headless, local-only regression checks. API requests are synthetic route mocks.
 import assert from 'node:assert/strict';
+import {testVehicleReadiness} from './test-vehicle-readiness.mjs';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -65,6 +66,7 @@ try{
   await page.locator('#trouble-open').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"format":"unknown"}')});await text(page.locator('.troubleshooting [role=status]'),/Could not open/);assert.equal(await page.locator('#trouble-vehicle').inputValue(),expected.context.vehicle);ok('troubleshooting save/reopen, mismatch, replacement cancellation and invalid-file preservation');
   await page.locator('#trouble-open').setInputFiles({name:'forged.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...blankCase(),assessment:{status:'READY_FOR_HUMAN_REVIEW'},sources:[{url:'javascript:alert(1)'}]}))});await text(page.locator('.trouble-status'),/More evidence needed/);assert.equal(await page.locator('.troubleshooting a[href^="javascript"]').count(),0);ok('saved claims cannot replace the recalculated evidence assessment');
   await page.setViewportSize({width:700,height:550});await noOverflow(page);await page.locator('#workspace-navigation [data-page=home]').click();await page.screenshot({path:path.join(output,'studio-small.png'),fullPage:true});assert.deepEqual(errors,[]);ok('desktop minimum window and all workspace modules load without runtime errors');
+  await testVehicleReadiness(page,ok);
   await page.close();
 
   const web=await browser.newPage({viewport:{width:1280,height:900}}),webErrors=[];web.on('pageerror',e=>webErrors.push(e.message));

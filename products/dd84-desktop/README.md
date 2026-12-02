@@ -1,8 +1,12 @@
-# DD84 Calibration Studio — Windows preview 0.37.1
+# DD84 Calibration Studio — Windows preview 0.38.0
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
+
+Preview 0.38 adds **Device & vehicle setup**. Prepare a separate GM intake for each engine or transmission controller, identify Global A/Global B and the exact part/software IDs, and see a candidate external service reference. Model year, a reported service or completed checklist never enables DD84 vehicle access. Save/reopen the intake locally, or save a support summary containing only fixed selections (no typed text, identifiers or source files). Imported claims are recalculated. USB board failures now show scoped troubleshooting steps. See the [research and hardware release plan](../../docs/DEVICE-CUSTOMER-RESEARCH-2026-12-02.md).
+
+The new source needs its own packaged/native acceptance. The separate 0.37.1 clean-machine campaign does not qualify this revision. Real GM unlocking, native HPT/Holley writing and ECU flashing remain unavailable.
 
 Preview 0.37 adds **Calibration project recovery** above the workspaces. Enable it on a suitable computer to keep one local copy of committed project values and the project review note. After reopening, choose **Restore recovered project** or **Discard stored recovery copy**; current work is never replaced automatically. Restored projects require normal saving and source rechecks. Recovery is off by default, is not uploaded and does not include native source files, other workspaces, comparison notes, undo history or uncommitted cell text. The Windows app flushes and verifies the copy in its own application data folder. A failed update stays visible; the previous valid copy is retained. Use **Turn off recovery and delete its copy** to clear those stored contents. Keep ordinary project and review files as backups.
 
