@@ -14,8 +14,12 @@ Windows Update required a restart. A live-snapshot failure then left VirtualBox
 in a suspended internal state; after stopping only the stuck test VM process,
 an offline disk recovery snapshot completed and the guest returned to the
 existing account's sign-in screen. The disk and account were preserved.
-Update completion, a completed clean baseline and Studio guest testing remain
-pending. The exact installer and ZIP candidate remain unchanged. See the
+Later, both Windows update stages returned to sign-in. After the owner shut down
+the guest and `poweroff` was verified, the offline pre-installation baseline
+`Pre-Studio-post-update-2026-12-02` was saved successfully. The guest restarted
+with the exact candidate and separate synthetic fixtures mounted read-only.
+Owner sign-in, direct guest build/update verification and Studio guest testing
+remain pending. The exact installer and ZIP candidate remain unchanged. See the
 [clean Windows record](WINDOWS-CLEAN-TEST.md) for the recovery evidence.
 
 The following native-dialog evidence belongs to **0.37.0**, which remains
@@ -39,8 +43,9 @@ tools. The owner has no second PC; the
 [one-computer VM route](WINDOWS-CLEAN-TEST.md) now has VirtualBox installed and
 Windows installed. The owner approved Microsoft's evaluation license and
 completed local-account setup; the desktop was verified December 2. The recovery
-restart requires owner sign-in again. Update completion, a clean acceptance
-baseline and guest Studio acceptance remain pending.
+restart requires owner sign-in again. A powered-off pre-installation baseline
+is now saved; direct guest build/update verification and Studio acceptance
+remain pending.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.

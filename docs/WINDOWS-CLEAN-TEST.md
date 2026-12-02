@@ -3,8 +3,19 @@
 Updated December 2, 2026. The owner has one Windows 11 Home PC. Oracle
 VirtualBox is installed, and the isolated Windows guest reached its desktop
 after the owner signed in. Settings verified `DD84Test` as a local account.
-Windows Update reported a required restart. Studio has not yet run in the
-guest, and clean-guest acceptance is not complete.
+Windows Update reported a required restart; both update stages subsequently
+returned to sign-in. The owner shut down the guest, and its `poweroff` state
+was verified before saving a pre-installation baseline. Studio has not yet run
+in the guest, and clean-guest acceptance is not complete.
+
+The offline baseline `Pre-Studio-post-update-2026-12-02`
+(`1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`) completed successfully. Read-only virtual
+DVDs contain the exact Studio 0.37.1 preview and separate synthetic fixtures.
+The Windows installation ISO was replaced in the virtual drive, not deleted.
+The guest restarted successfully and awaits owner sign-in. Its installed
+edition/build and post-login update status still require direct verification;
+the snapshot is not evidence that any Studio acceptance check passed. Local
+proof is in `pre-studio-baseline-2026-12-02.json`.
 
 The December 2 live snapshot attempt failed with
 `VERR_VM_UNEXPECTED_UNSTABLE_STATE`. The guest remained in an internal suspended
@@ -12,13 +23,19 @@ state; normal resume and power-off also failed. Only the identified test VM
 process was stopped. An offline disk snapshot,
 `Desktop-disk-recovery-2026-12-02`
 (`9414a0eb-a6c8-4a0d-9ec3-530f2a4e58cd`), then completed successfully, and the
-guest restarted to the existing `DD84Test` password screen. Owner sign-in is
+guest restarted to the existing `DD84Test` password screen. Owner sign-in was
 required again. The disk was preserved rather than rolled back to first-run
 setup. The snapshot is a recovery point, not a completed clean acceptance
 baseline. The guest build, update completion and Studio tests remain unverified.
 Use a powered-off snapshot for the next baseline; do not repeat the failed
 live-snapshot operation on this VM. Local failure logs and the December 2
-checkpoint are retained alongside the preparation evidence.
+checkpoint are retained alongside the preparation evidence. A later ordinary
+Windows update restart stalled at 27 percent, then resumed after one successful
+VM pause/resume cycle. The log records a guest-initiated reset, and both update
+stages returned to sign-in. No forced reset or power-off was used in that update
+attempt. This observation does not establish the cause of the stall or prove
+that Windows is fully up to date. The later offline baseline above supersedes
+this recovery point for forthcoming first-installation tests.
 
 December 1 verification found a running guest with a black display after the
 owner reported desktop readiness. Wake input, guest Ctrl+Alt+Delete, one
@@ -76,8 +93,8 @@ this host; it does not establish Studio acceptance in the guest.
   action-time approval and installed onto the new empty virtual disk. Windows
   completed region/keyboard selection and reached the work-or-school sign-in
   screen. The owner later completed local-account setup; the desktop was
-  directly verified December 2. No completed clean acceptance baseline has
-  been created, and Studio has not run there.
+  directly verified December 2. A later offline pre-installation baseline was
+  saved as described above; Studio has not run there.
 - Preserved a recovery snapshot when installation stalled at 42 percent.
   Snapshot completion resumed activity; a later first-start stall recovered
   after one VM pause/resume and Windows' recovery-update flow. This snapshot
@@ -107,8 +124,9 @@ hypervisor version. Install Windows into a new virtual disk, never over the host
 OS. Schedule any administrator installation/reboot before installing host drivers.
 Do not disable Windows protections or change firmware to force the test to pass.
 The base hypervisor and Windows installation are complete as recorded above;
-the evaluation guest's account setup and desktop have been verified. Update
-completion, the acceptance baseline and Studio guest tests remain pending.
+the evaluation guest's account setup and desktop have been verified, and an
+offline pre-installation baseline is saved. Post-login update/build verification
+and Studio guest tests remain pending.
 
 ## Test sequence
 
