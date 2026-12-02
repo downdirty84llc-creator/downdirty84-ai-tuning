@@ -9,10 +9,14 @@ The native CSV recheck, comparison export and source-recomputed reopen also
 passed later that day on the development PC.
 Clean Windows and public signing remain pending.
 
-December 1 preserved and recovered a stalled Windows guest by a guest-only
-restart. The observed result was the Microsoft work-or-school setup screen,
-not a completed desktop. Owner setup, clean-baseline creation and Studio guest
-testing remain pending. The exact installer and ZIP candidate remain unchanged.
+December 2 directly verified the guest desktop and `DD84Test` local account.
+Windows Update required a restart. A live-snapshot failure then left VirtualBox
+in a suspended internal state; after stopping only the stuck test VM process,
+an offline disk recovery snapshot completed and the guest returned to the
+existing account's sign-in screen. The disk and account were preserved.
+Update completion, a completed clean baseline and Studio guest testing remain
+pending. The exact installer and ZIP candidate remain unchanged. See the
+[clean Windows record](WINDOWS-CLEAN-TEST.md) for the recovery evidence.
 
 The following native-dialog evidence belongs to **0.37.0**, which remains
 available separately. It does not automatically qualify the 0.37.1 candidate.
@@ -33,10 +37,10 @@ sample edit with real save/reopen dialogs at 200% Windows display scale:
 Use a computer or new Windows guest that has not run Studio and has no development
 tools. The owner has no second PC; the
 [one-computer VM route](WINDOWS-CLEAN-TEST.md) now has VirtualBox installed and
-the verified Windows installer booted. The owner approved Microsoft's evaluation
-license, and Windows is installed at first-run account setup. The owner must
-complete the account/password and privacy screens. A clean acceptance snapshot
-and guest Studio acceptance remain pending.
+Windows installed. The owner approved Microsoft's evaluation license and
+completed local-account setup; the desktop was verified December 2. The recovery
+restart requires owner sign-in again. Update completion, a clean acceptance
+baseline and guest Studio acceptance remain pending.
 Do not install Node or other development tools to make the test pass.
 The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
 the recorded manual pass; broader supported-OS claims remain pending.

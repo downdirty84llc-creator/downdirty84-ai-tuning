@@ -1,9 +1,24 @@
 # Clean Windows acceptance on one computer
 
-Updated December 1, 2026. The owner has one Windows 11 Home PC. Oracle
-VirtualBox is now installed and a new isolated VM has booted the verified
-Microsoft Windows installer. Windows is installed and awaits owner-completed
-account/password and privacy setup. Clean-guest Studio acceptance is not complete.
+Updated December 2, 2026. The owner has one Windows 11 Home PC. Oracle
+VirtualBox is installed, and the isolated Windows guest reached its desktop
+after the owner signed in. Settings verified `DD84Test` as a local account.
+Windows Update reported a required restart. Studio has not yet run in the
+guest, and clean-guest acceptance is not complete.
+
+The December 2 live snapshot attempt failed with
+`VERR_VM_UNEXPECTED_UNSTABLE_STATE`. The guest remained in an internal suspended
+state; normal resume and power-off also failed. Only the identified test VM
+process was stopped. An offline disk snapshot,
+`Desktop-disk-recovery-2026-12-02`
+(`9414a0eb-a6c8-4a0d-9ec3-530f2a4e58cd`), then completed successfully, and the
+guest restarted to the existing `DD84Test` password screen. Owner sign-in is
+required again. The disk was preserved rather than rolled back to first-run
+setup. The snapshot is a recovery point, not a completed clean acceptance
+baseline. The guest build, update completion and Studio tests remain unverified.
+Use a powered-off snapshot for the next baseline; do not repeat the failed
+live-snapshot operation on this VM. Local failure logs and the December 2
+checkpoint are retained alongside the preparation evidence.
 
 December 1 verification found a running guest with a black display after the
 owner reported desktop readiness. Wake input, guest Ctrl+Alt+Delete, one
@@ -22,10 +37,10 @@ virtual CPUs. Windows returned to region selection, but automated confirmation
 still did not advance it. Subsequent inspection found work-or-school sign-in.
 The built-in `Sign-in options > Domain join instead` path was then verified
 to open local-account setup in this evaluation image. The username `DD84Test`
-was entered and verified using VirtualBox's Soft Keyboard. Windows now awaits
-owner-entered password confirmation and recovery answers; account completion
-and desktop readiness have not been verified. Short input batches worked after
-two computer-control connection resets. This does not establish a cause or fix
+was entered and verified using VirtualBox's Soft Keyboard. At that checkpoint,
+Windows awaited owner-entered password confirmation and recovery answers;
+account completion and desktop readiness had not been verified. Short input
+batches worked after two computer-control connection resets. This does not establish a cause or fix
 for the earlier guest/input stalls. The VM is currently running with three CPUs;
 no host or guest security protections were changed, and no Studio guest
 acceptance check has passed.
@@ -50,16 +65,19 @@ this host; it does not establish Studio acceptance in the guest.
 - Enabled an emulated USB tablet/OHCI controller for accurate guest pointing.
   There are no host USB filters or attached physical USB devices. No vehicle
   interface, board or customer data was transferred.
-- Downloaded Microsoft's English x64 Windows 11 Enterprise evaluation ISO
-  (26H2 media, build 26300.9457). Its 8,225,329,152 bytes have SHA-256
+- Downloaded Microsoft's English x64 Windows 11 Enterprise evaluation ISO.
+  The original download record labels the media 26H2/build 26300.9457; the
+  installed guest's edition/build still needs direct verification. Its
+  8,225,329,152 bytes have SHA-256
   `bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38`,
   matching Microsoft's published checksum. Attached the exact unsigned Studio
   candidate and checksums on separate read-only virtual optical media.
 - Accepted Microsoft's displayed evaluation license after the owner's
   action-time approval and installed onto the new empty virtual disk. Windows
   completed region/keyboard selection and reached the work-or-school sign-in
-  screen. The owner must complete account/password and privacy setup. No clean
-  acceptance snapshot has been created, and Studio has not run there.
+  screen. The owner later completed local-account setup; the desktop was
+  directly verified December 2. No completed clean acceptance baseline has
+  been created, and Studio has not run there.
 - Preserved a recovery snapshot when installation stalled at 42 percent.
   Snapshot completion resumed activity; a later first-start stall recovered
   after one VM pause/resume and Windows' recovery-update flow. This snapshot
@@ -89,13 +107,16 @@ hypervisor version. Install Windows into a new virtual disk, never over the host
 OS. Schedule any administrator installation/reboot before installing host drivers.
 Do not disable Windows protections or change firmware to force the test to pass.
 The base hypervisor and Windows installation are complete as recorded above;
-the evaluation guest's account/privacy setup and acceptance baseline are pending.
+the evaluation guest's account setup and desktop have been verified. Update
+completion, the acceptance baseline and Studio guest tests remain pending.
 
 ## Test sequence
 
 1. Complete normal guest setup/updates. Record Windows edition/build and security
    settings. Do not install Node, Git, Python, developer dependencies or a
-   preconfigured Windows development image. Take a clean snapshot.
+   preconfigured Windows development image. Shut the guest down normally and
+   take an offline clean snapshot. A recovery snapshot from an interrupted
+   session does not establish a completed acceptance baseline.
 2. Transfer only the exact candidate Setup, ZIP, checksum files and manifest.
    Compare SHA-256 using `Get-FileHash -Algorithm SHA256 -LiteralPath <filename>`.
    For the signed candidate, download inside the guest through the intended
