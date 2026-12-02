@@ -8,7 +8,12 @@ returned to sign-in. The owner shut down the guest, and its `poweroff` state
 was verified before saving a pre-installation baseline. After the owner's next
 sign-in, Studio 0.37.1 installed interactively and launched from its Start menu
 shortcut. The green DD84 home and six-parameter synthetic sample were observed;
-a working-value edit from 10 to 12 was accepted. Full clean-guest acceptance is
+a working-value edit from 10 to 12 was accepted. Canceling the native save kept
+the project open; a subsequent save reported verified file contents. Reopening
+`Documents/DD84-project.json` showed working 12, original 10, change +2 (20%)
+and disabled Undo. Saving toward that existing filename displayed Windows'
+replacement confirmation; choosing No returned to the picker, then Cancel
+returned to Studio with an explicit no-write result. Full clean-guest acceptance is
 not complete. Studio 0.38.0 was built separately and has not run in this guest.
 
 The offline baseline `Pre-Studio-post-update-2026-12-02`
@@ -168,7 +173,7 @@ Studio defect. Do not treat delayed or unobserved interactions as passes.
 | Setup/ZIP filenames and SHA-256, runtime ASAR hash | Not run |
 | Signature, publisher, first-download warning | Not run |
 | Interactive install and Start menu launch | Passed for exact unsigned 0.37.1 preview; DD84 home rendered |
-| Edit/cancel/save/overwrite/reopen, originals preserved | Partial: synthetic sample opened and working 10 to 12 edit accepted; remaining native file checks pending |
+| Edit/cancel/save/overwrite/reopen, originals preserved | Passed for synthetic sample: working 12 and original 10 preserved, Undo disabled after reopen; overwrite warning appeared and No/Cancel returned without writing. Actual replacement was not performed. |
 | Review export, keep-editing on close | Not run |
 | Reinstall, Settings removal, saved-file preservation | Not run |
 | Portable first launch from clean snapshot | Not run |

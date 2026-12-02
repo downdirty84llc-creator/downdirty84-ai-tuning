@@ -24,7 +24,9 @@ the guest and `poweroff` was verified, the offline pre-installation baseline
 `Pre-Studio-post-update-2026-12-02` was saved successfully. The guest restarted
 with the exact candidate and separate synthetic fixtures mounted read-only.
 The owner signed in; interactive installation, Start menu launch and synthetic
-sample opening passed for 0.37.1. The first working-value edit was accepted.
+sample opening passed for 0.37.1. Native sample edit/cancel/save/reopen also
+passed: working 12, original 10 and disabled Undo after reopening. Existing-file
+replacement was declined through the native warning and canceled without a write.
 Direct guest build/update verification and remaining native workflows remain
 pending. The exact 0.37.1 installer and ZIP remain unchanged. See the
 [clean Windows record](WINDOWS-CLEAN-TEST.md) for the recovery evidence.

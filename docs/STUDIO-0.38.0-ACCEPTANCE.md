@@ -38,7 +38,9 @@ physical protocol compatibility.
 ## Release limits
 
 Studio 0.37.1 installed and launched from Start in the isolated Windows VM on
-December 2. Its sample opened and accepted a synthetic edit. The separate
+December 2. Its sample edit/cancel/save/reopen passed: working 12 and original
+10 remained, with Undo disabled after reopening. The existing-file replacement
+warning and No/Cancel path also passed. The separate
 [clean Windows record](WINDOWS-CLEAN-TEST.md) tracks only the exact checks observed
 there. That older binary does not include this intake and cannot qualify 0.38.0.
 
