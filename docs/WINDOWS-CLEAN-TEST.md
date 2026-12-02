@@ -5,14 +5,17 @@ VirtualBox is installed, and the isolated Windows guest reached its desktop
 after the owner signed in. Settings verified `DD84Test` as a local account.
 Windows Update reported a required restart; both update stages subsequently
 returned to sign-in. The owner shut down the guest, and its `poweroff` state
-was verified before saving a pre-installation baseline. Studio has not yet run
-in the guest, and clean-guest acceptance is not complete.
+was verified before saving a pre-installation baseline. After the owner's next
+sign-in, Studio 0.37.1 installed interactively and launched from its Start menu
+shortcut. The green DD84 home and six-parameter synthetic sample were observed;
+a working-value edit from 10 to 12 was accepted. Full clean-guest acceptance is
+not complete. Studio 0.38.0 was built separately and has not run in this guest.
 
 The offline baseline `Pre-Studio-post-update-2026-12-02`
 (`1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`) completed successfully. Read-only virtual
 DVDs contain the exact Studio 0.37.1 preview and separate synthetic fixtures.
 The Windows installation ISO was replaced in the virtual drive, not deleted.
-The guest restarted successfully and awaits owner sign-in. Its installed
+The guest restarted successfully and the owner signed in. Its installed
 edition/build and post-login update status still require direct verification;
 the snapshot is not evidence that any Studio acceptance check passed. Local
 proof is in `pre-studio-baseline-2026-12-02.json`.
@@ -59,8 +62,8 @@ Windows awaited owner-entered password confirmation and recovery answers;
 account completion and desktop readiness had not been verified. Short input
 batches worked after two computer-control connection resets. This does not establish a cause or fix
 for the earlier guest/input stalls. The VM is currently running with three CPUs;
-no host or guest security protections were changed, and no Studio guest
-acceptance check has passed.
+no host or guest security protections were changed. At that earlier checkpoint,
+no Studio guest acceptance check had passed.
 
 A new Windows 11 x64 guest can test first installation and missing dependencies.
 It cannot qualify different physical hardware, USB/CAN or every display/GPU.
@@ -94,7 +97,8 @@ this host; it does not establish Studio acceptance in the guest.
   completed region/keyboard selection and reached the work-or-school sign-in
   screen. The owner later completed local-account setup; the desktop was
   directly verified December 2. A later offline pre-installation baseline was
-  saved as described above; Studio has not run there.
+  saved as described above. The subsequent Studio installation and first launch
+  passed as recorded at the top of this document.
 - Preserved a recovery snapshot when installation stalled at 42 percent.
   Snapshot completion resumed activity; a later first-start stall recovered
   after one VM pause/resume and Windows' recovery-update flow. This snapshot
@@ -152,15 +156,19 @@ and Studio guest tests remain pending.
 
 ## Acceptance record
 
-Fill only after execution; every row is currently **not run**.
+Record only observed results. The current guest contains **0.37.1**, not 0.38.0.
+VirtualBox has intermittent input/display delay and its log records guest-clock
+catch-up failures. A normal pause/resume completed during this test; no host
+security settings changed. This is an environment observation, not a diagnosed
+Studio defect. Do not treat delayed or unobserved interactions as passes.
 
 | Record | Result |
 |---|---|
 | Date/tester, guest edition/build, VM version, clean snapshot | Not run |
 | Setup/ZIP filenames and SHA-256, runtime ASAR hash | Not run |
 | Signature, publisher, first-download warning | Not run |
-| Interactive install and Start menu launch | Not run |
-| Edit/cancel/save/overwrite/reopen, originals preserved | Not run |
+| Interactive install and Start menu launch | Passed for exact unsigned 0.37.1 preview; DD84 home rendered |
+| Edit/cancel/save/overwrite/reopen, originals preserved | Partial: synthetic sample opened and working 10 to 12 edit accepted; remaining native file checks pending |
 | Review export, keep-editing on close | Not run |
 | Reinstall, Settings removal, saved-file preservation | Not run |
 | Portable first launch from clean snapshot | Not run |
