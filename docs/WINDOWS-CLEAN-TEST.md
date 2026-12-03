@@ -1,6 +1,6 @@
 # Clean Windows acceptance on one computer
 
-Updated December 2, 2026. The owner has one Windows 11 Home PC. Oracle
+Updated December 3, 2026. The owner has one Windows 11 Home PC. Oracle
 VirtualBox is installed, and the isolated Windows guest reached its desktop
 after the owner signed in. Settings verified `DD84Test` as a local account.
 Windows Update reported a required restart; both update stages subsequently
@@ -16,8 +16,16 @@ replacement confirmation; choosing No returned to the picker, then Cancel
 returned to Studio with an explicit no-write result. Full clean-guest acceptance is
 not complete. A later interactive per-user upgrade to **0.38.1** completed and
 the Start menu shortcut launched the branded home showing PREVIEW 0.38.1.
-The native picker reopened the pre-upgrade `DD84-project.json` sample; individual
-values remain to be checked. See [0.38.1 evidence](STUDIO-0.38.1-ACCEPTANCE.md).
+The pre-upgrade project values were rechecked December 3: original 10, working
+12, difference +2 (20%) at 2000 Hz. Native ECM intake cancel/save/reopen, review
+note protection/export, same-version reinstall, and Settings removal passed.
+All three saved files remained in Documents after removal. Windows Extract All
+unpacked the portable ZIP into a new local folder and its executable launched
+PREVIEW 0.38.1. It reopened the retained project and ECM intake. A separate TCM
+starter saved and reopened with its module and unknown identities retained.
+Independent portable first launch from the clean baseline and
+full workspace/keyboard/scaling coverage remain open. See
+[0.38.1 evidence](STUDIO-0.38.1-ACCEPTANCE.md).
 
 The offline baseline `Pre-Studio-post-update-2026-12-02`
 (`1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`) completed successfully. Read-only virtual
@@ -26,8 +34,10 @@ fixtures. The installer DVD now contains exact host-hash-verified 0.38.1 artifac
 the earlier media and 0.37.1 records remain separately preserved.
 The Windows installation ISO was replaced in the virtual drive, not deleted.
 The guest restarted successfully and the owner signed in. Its installed
-edition/build and post-login update status still require direct verification;
-the snapshot is not evidence that any Studio acceptance check passed. Local
+edition/build was verified December 3 in Settings: Windows 11 Enterprise
+Evaluation 26H2, build 26300.9974, x64. Post-login update completion remains
+unverified; Settings Home showed No internet. The snapshot itself is not evidence
+that any Studio acceptance check passed. Local
 proof is in `pre-studio-baseline-2026-12-02.json`.
 
 The December 2 live snapshot attempt failed with
@@ -39,7 +49,8 @@ process was stopped. An offline disk snapshot,
 guest restarted to the existing `DD84Test` password screen. Owner sign-in was
 required again. The disk was preserved rather than rolled back to first-run
 setup. The snapshot is a recovery point, not a completed clean acceptance
-baseline. The guest build, update completion and Studio tests remain unverified.
+baseline. Guest build, update completion and Studio tests were unverified at
+that recovery checkpoint; later observations are recorded above.
 Use a powered-off snapshot for the next baseline; do not repeat the failed
 live-snapshot operation on this VM. Local failure logs and the December 2
 checkpoint are retained alongside the preparation evidence. A later ordinary
@@ -97,7 +108,7 @@ this host; it does not establish Studio acceptance in the guest.
   interface, board or customer data was transferred.
 - Downloaded Microsoft's English x64 Windows 11 Enterprise evaluation ISO.
   The original download record labels the media 26H2/build 26300.9457; the
-  installed guest's edition/build still needs direct verification. Its
+  serviced guest build was subsequently verified as 26300.9974. Its
   8,225,329,152 bytes have SHA-256
   `bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38`,
   matching Microsoft's published checksum. Attached the exact unsigned Studio
@@ -139,8 +150,9 @@ OS. Schedule any administrator installation/reboot before installing host driver
 Do not disable Windows protections or change firmware to force the test to pass.
 The base hypervisor and Windows installation are complete as recorded above;
 the evaluation guest's account setup and desktop have been verified, and an
-offline pre-installation baseline is saved. Post-login update/build verification
-and Studio guest tests remain pending.
+offline pre-installation baseline is saved. The installed guest build and scoped
+Studio workflows are verified above; update completion and full acceptance remain
+pending.
 
 ## Test sequence
 
@@ -166,9 +178,11 @@ and Studio guest tests remain pending.
 
 ## Acceptance record
 
-Record only observed results. The current guest contains **0.38.1** following an
-interactive upgrade from 0.37.1. The earlier sample workflow result below remains
-specific to 0.37.1. Mouse testing stopped when concurrent owner input was detected.
+Record only observed results. The guest's installed **0.38.1** was removed through
+Settings after upgrade/reinstall testing. The same version's extracted portable
+copy now launches from `C:\Users\DD84Test\Downloads\New folder`. The earlier
+sample edit/overwrite-refusal result below remains specific to 0.37.1. December 2
+mouse testing stopped on concurrent owner input; December 3 testing resumed.
 VirtualBox has intermittent input/display delay and its log records guest-clock
 catch-up failures. A normal pause/resume completed during this test; no host
 security settings changed. This is an environment observation, not a diagnosed
@@ -176,19 +190,20 @@ Studio defect. Do not treat delayed or unobserved interactions as passes.
 
 | Record | Result |
 |---|---|
-| Date/tester, guest edition/build, VM version, clean snapshot | Not run |
-| Setup/ZIP filenames and SHA-256, runtime ASAR hash | Not run |
+| Date/tester, guest edition/build, VM version, clean snapshot | December 3, Codex via native UI; Enterprise Evaluation 26H2, 26300.9974 x64; VirtualBox 7.2.22; offline pre-Studio baseline above |
+| Setup/ZIP filenames and SHA-256, runtime ASAR hash | Exact 0.38.1 host hashes rechecked against acceptance record; guest-side hashes pending |
 | Signature, publisher, first-download warning | Not run |
 | Interactive install and Start menu launch | Passed for exact unsigned 0.37.1 preview; DD84 home rendered |
 | 0.37.1 to 0.38.1 upgrade and Start menu launch | Passed; Setup completion and PREVIEW 0.38.1 home observed |
-| Reopen pre-upgrade sample in 0.38.1 | File opened and SIM-ECM-01 project loaded; individual original/working values not yet rechecked |
-| 0.38.1 native ECM/TCM intake save/reopen | Not run |
+| Reopen pre-upgrade sample in 0.38.1 | Passed: original 10, working 12, +2 (20%) at 2000 Hz; visible other MAF rows unchanged |
+| 0.38.1 native ECM/TCM intake save/reopen | ECM passed: Keep editing, cancel without write, save and native reopen. Portable TCM starter/Keep current/save/reopen also passed. Separate filenames and reported fields/unknown identities retained |
 | Edit/cancel/save/overwrite/reopen, originals preserved | Passed for synthetic sample: working 12 and original 10 preserved, Undo disabled after reopen; overwrite warning appeared and No/Cancel returned without writing. Actual replacement was not performed. |
-| Review export, keep-editing on close | Not run |
-| Reinstall, Settings removal, saved-file preservation | Not run |
+| 0.38.1 review export, keep-editing on close | Passed: synthetic note vm test retained; export reported verified contents; clean close; independent review inspection pending |
+| 0.38.1 reinstall, Settings removal, saved-file preservation | Reinstall/Start launch/project reopening passed; Settings removal completed; three Documents files retained. Start shortcut removal pending |
+| Portable extraction/launch after uninstall | Passed: Extract All into fresh Downloads/New folder; companion files present; PREVIEW 0.38.1 home rendered; retained project reopened with one MAF 2000 Hz change, 10 to 12 g/s and originals preserved; retained ECM intake reopened |
 | Portable first launch from clean snapshot | Not run |
 | Keyboard-only use and each Windows display scale | Not run |
-| Exact failures, saved filenames and output hashes | Not run |
+| Exact failures, saved filenames and output hashes | Intermittent VM input/display delay; no Studio regression established in completed paths. Documents/DD84-project.json, DD84-review-draft.json, DD84-vehicle-intake-ECM.json retained; separate DD84-vehicle-intake-TCM.json saved; output hashes pending |
 
 ## Primary references checked November 21
 

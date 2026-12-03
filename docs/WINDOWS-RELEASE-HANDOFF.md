@@ -3,13 +3,15 @@
 Studio 0.38.1 is the latest unsigned Windows preview. It adds separate Silverado
 engine/transmission intake starters and current provider guidance. Its
 [acceptance record](STUDIO-0.38.1-ACCEPTANCE.md) records the exact artifacts and
-automated checks. Interactive upgrade from 0.37.1 and Start menu launch passed
-in the Windows guest; full native acceptance is still pending. It does not
-unlock or tune a real vehicle. The earlier
+automated checks. Upgrade, preserved project values, native ECM/TCM intake save/reopen,
+review protection/export, same-version reinstall, normal removal and portable
+launch after removal passed in the Windows guest. Full native acceptance is still
+pending. It does not unlock or tune a real vehicle. The earlier
 [0.38.0 evidence](STUDIO-0.38.0-ACCEPTANCE.md) remains specific to that version.
 
-Studio 0.38.1 is now installed in the test VM. Earlier Studio 0.37.1 evidence is
-retained separately.
+Studio 0.38.1 was uninstalled as part of lifecycle acceptance; its extracted
+portable copy now runs in the test VM. Earlier Studio 0.37.1 evidence is retained
+separately.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case
 warning fix, comparison-note protection, exact hashes and expanded automated
 Windows checks. November 30 [native keyboard, learning-case and upgrade
@@ -31,15 +33,27 @@ The owner signed in; interactive installation, Start menu launch and synthetic
 sample opening passed for 0.37.1. Native sample edit/cancel/save/reopen also
 passed: working 12, original 10 and disabled Undo after reopening. Existing-file
 replacement was declined through the native warning and canceled without a write.
-Direct guest build/update verification and remaining native workflows remain
-pending. The exact 0.37.1 installer and ZIP remain unchanged. See the
+Guest Settings subsequently verified Windows 11 Enterprise Evaluation 26H2,
+26300.9974 x64. Update completion and remaining native workflows are pending.
+The exact 0.37.1 installer and ZIP remain unchanged. See the
 [clean Windows record](WINDOWS-CLEAN-TEST.md) for the recovery evidence.
 
 The later 0.38.1 per-user upgrade completed, and the Start shortcut displayed
-PREVIEW 0.38.1. Its native Open picker reopened the pre-upgrade synthetic project;
-the individual original/working values still need rechecking. Native intake
-save/reopen, independent portable first launch, reinstall/removal and display
-scale checks remain open. Guest mouse testing stopped on concurrent owner input.
+PREVIEW 0.38.1. December 3 rechecked the saved synthetic project: MAF 2000 Hz
+original 10, working 12 and +2 (20%). Native ECM intake cancel/save/reopen retained
+reported values and unknown controller/platform identities. A synthetic review
+note survived Keep editing and exported successfully. Same-version reinstall,
+Start launch and saved-project reopening passed, then normal Settings removal
+completed. The project, review and intake remained in Documents. Windows Extract
+All unpacked the portable ZIP into a new Downloads folder; its executable launched
+PREVIEW 0.38.1 and reopened the retained project with its MAF 10 to 12 g/s change.
+The retained ECM intake also reopened. A separate TCM starter saved and reopened
+through native dialogs with the correct module and unknown identities preserved.
+Both module files remain separately listed in Documents.
+Independent portable first launch from the pre-Studio baseline, full workspaces,
+keyboard/scales, guest hashes, independent review inspection and Start shortcut
+removal remain open. See the exact candidate
+record for scoped observations; no customer data was used.
 
 The following native-dialog evidence belongs to **0.37.0**, which remains
 available separately. It does not automatically qualify the 0.37.1 candidate.
@@ -64,12 +78,14 @@ Windows installed. The owner approved Microsoft's evaluation license and
 completed local-account setup; the desktop was verified December 2. The recovery
 restart was followed by owner sign-in. A powered-off pre-installation baseline
 is saved; 0.37.1 installation/first launch and the later 0.38.1 upgrade/launch
-passed. Direct guest build/update verification and remaining workflow acceptance
-are pending. Repeat affected checks on 0.38.1; do not carry forward an older
+passed. Guest edition/build and additional 0.38.1 lifecycle/workflow checks are
+recorded above; update completion and remaining workflow acceptance are pending.
+Repeat affected checks on 0.38.1; do not carry forward an older
 artifact's pass.
 Do not install Node or other development tools to make the test pass.
-The existing PC's Windows 11 Home build 26300 is the only OS/build qualified by
-the recorded manual pass; broader supported-OS claims remain pending.
+Manual observations now cover the development PC's Windows 11 Home build 26300
+and the isolated Enterprise Evaluation 26H2 build 26300.9974 guest, within their
+recorded workflows. Broader supported-OS claims remain pending.
 
 1. Transfer the Setup executable or portable ZIP and its companion `.sha256`.
    Match the exact filename and hash in the candidate's acceptance document.
@@ -135,13 +151,13 @@ of those exact bytes. No release was published during this review.
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
-| Clean-machine first launch and workflow | 0.37.1 installation/launch and sample edit/cancel/save/reopen/overwrite-refusal passed; full workflow incomplete; 0.38.1 not tested there | Separate Windows environment, no development dependency installation, recorded extraction/launch/save/reopen results for exact final artifacts |
+| Clean-machine first launch and workflow | 0.37.1 initial install/sample passed; 0.38.1 upgrade, values, ECM/TCM intake, review export, reinstall/removal and portable project/intake reopening after removal passed in the same isolated guest | Independent portable first launch from baseline, remaining native workspaces, exact signed artifacts, guest hashes and full recorded acceptance |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
 | Customer download delivery | Local candidates and expiring CI preview artifacts; no published GitHub release | Stable approved delivery URL, exact artifact/checksum parity, fresh download and install acceptance |
-| Installer lifecycle | Installed bytes, Start menu, launch, running-app refusal, same-version reinstall and removal passed locally; real 0.37.0 to 0.37.1 upgrade, recovery and downgrade refusal passed | Repeat interactive installation/removal in clean Windows; qualify each subsequent version pair |
-| Updating | Manual installer updates; no automatic updater; saved synthetic project/review and opt-in recovery survived 0.37.0 to 0.37.1 | Other supported record types and version pairs; no unattended-update promise |
+| Installer lifecycle | Development-PC checks retained; guest 0.37.1 to 0.38.1 upgrade, same-version reinstall, Start launch, Settings removal, Documents preservation and portable project/intake reopening passed | Start shortcut removal, independent review-file inspection, signed-candidate lifecycle and each subsequent version pair |
+| Updating | Manual installer updates; no automatic updater; prior 0.37.0 to 0.37.1 record retained; 0.37.1 to 0.38.1 sample original/working values verified in guest | Other supported record types and version pairs; no unattended-update promise |
 | Controller support | Only defined simulation and supported exported-value drafts are editable | Validated controller/OS definitions, authorized format access, full round-trip/checksum tests and original preservation |
 | Physical vehicle writes | Unavailable | Controller-specific bench communication plus interrupted-write/recovery validation before vehicle use |
 
