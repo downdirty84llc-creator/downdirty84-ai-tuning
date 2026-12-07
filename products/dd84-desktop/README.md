@@ -1,10 +1,12 @@
-# DD84 Calibration Studio — Windows preview 0.38.1
+# DD84 Calibration Studio — Windows preview 0.38.2
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
 
-Preview 0.38.1 adds separate engine/transmission intake shortcuts for the first 2020 Silverado 1500 5.3L development target, an optional reported transmission field, and distinct ECM/TCM save filenames. Shortcuts never infer the installed controllers or platform. Existing V1 intakes remain readable. Current non-Global B T93 and T87A provider references explain OBD-based support without implying that a replacement or send-in purchase is required. A reported 6-speed/T93 mismatch withholds that route. See [target scope and identification gaps](../../docs/GM-2020-SILVERADO-53-TARGET.md).
+Preview 0.38.2 refreshes the Windows packaging dependencies and retains the separate engine/transmission intake shortcuts introduced in 0.38.1. The isolated distribution tools install only the dependencies used by the NSIS/ZIP build; the unused Squirrel peer target is omitted. Earlier artifact hashes and manual acceptance remain specific to 0.38.1.
+
+The first development target remains a reported 2020 Silverado 1500 5.3L. An optional reported transmission field and distinct ECM/TCM save filenames keep each module separate. Shortcuts never infer the installed controllers or platform. Existing V1 intakes remain readable. Current non-Global B T93 and T87A provider references explain OBD-based support without implying that a replacement or send-in purchase is required. A reported 6-speed/T93 mismatch withholds that route. See [target scope and identification gaps](../../docs/GM-2020-SILVERADO-53-TARGET.md).
 
 Preview 0.38 adds **Device & vehicle setup**. Prepare a separate GM intake for each engine or transmission controller, identify Global A/Global B and the exact part/software IDs, and see a candidate external service reference. Model year, a reported service or completed checklist never enables DD84 vehicle access. Save/reopen the intake locally, or save a support summary containing only fixed selections (no typed text, identifiers or source files). Imported claims are recalculated. USB board failures now show scoped troubleshooting steps. See the [research and hardware release plan](../../docs/DEVICE-CUSTOMER-RESEARCH-2026-12-02.md).
 

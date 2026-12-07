@@ -1,6 +1,6 @@
 {
   "name": "dd84-calibration-studio",
-  "version": "0.38.1",
+  "version": "0.38.2",
   "private": true,
   "description": "DD84 Windows distribution build tools",
   "author": "Down Dirty 84 LLC",
@@ -10,6 +10,8 @@
     "electron-builder": "26.18.0"
   },
   "overrides": {
-    "minimatch@>=7 <11": "11.0.4"
+    "@electron/asar": "4.3.4",
+    "minimatch@>=7 <12": "11.0.10",
+    "tar": "8.1.4"
   }
 }

@@ -59,6 +59,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Install isolated Windows distribution tools
+        # tools/studio-installer/.npmrc omits unused peer targets (Squirrel).
+        # The next audit uses that same scope; all installed tools are audited.
         run: npm ci --ignore-scripts
         working-directory: tools/studio-installer
       - name: Audit Windows distribution tools
