@@ -1,6 +1,13 @@
 # Windows release handoff
 
-Studio 0.38.1 is the latest unsigned Windows preview. It adds separate Silverado
+Studio 0.38.2 is the latest unsigned Windows preview. Its
+[acceptance record](STUDIO-0.38.2-ACCEPTANCE.md) records the dependency audit fixes,
+exact installer/ZIP hashes, passing local and GitHub tests, installer lifecycle
+checks, and observed VM installation, Start launch and retained-project reopening.
+It is not a final customer release. Signing, independent portable clean-baseline
+acceptance and the remaining manual guest checks are still open.
+
+Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its
 [acceptance record](STUDIO-0.38.1-ACCEPTANCE.md) records the exact artifacts and
 automated checks. Upgrade, preserved project values, native ECM/TCM intake save/reopen,
@@ -10,7 +17,8 @@ pending. It does not unlock or tune a real vehicle. The earlier
 [0.38.0 evidence](STUDIO-0.38.0-ACCEPTANCE.md) remains specific to that version.
 
 Studio 0.38.1 was uninstalled as part of lifecycle acceptance; its extracted
-portable copy now runs in the test VM. Earlier Studio 0.37.1 evidence is retained
+portable copy is retained in the test VM. Studio 0.38.2 is now installed there.
+Earlier Studio 0.37.1 evidence is retained
 separately.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case
 warning fix, comparison-note protection, exact hashes and expanded automated
@@ -80,7 +88,7 @@ restart was followed by owner sign-in. A powered-off pre-installation baseline
 is saved; 0.37.1 installation/first launch and the later 0.38.1 upgrade/launch
 passed. Guest edition/build and additional 0.38.1 lifecycle/workflow checks are
 recorded above; update completion and remaining workflow acceptance are pending.
-Repeat affected checks on 0.38.1; do not carry forward an older
+Repeat affected checks on 0.38.2; do not carry forward an older
 artifact's pass.
 Do not install Node or other development tools to make the test pass.
 Manual observations now cover the development PC's Windows 11 Home build 26300
@@ -98,7 +106,7 @@ recorded workflows. Broader supported-OS claims remain pending.
 3. If Windows blocks launch, stop and record the exact message. Do not disable
    protections or bypass a warning to mark the launch test as passed. Signing is
    a separate unresolved distribution gate.
-4. Confirm the DD84 logo, green theme and preview version 0.38.1. Open
+4. Confirm the DD84 logo, green theme and preview version 0.38.2. Open
    **Calibration projects → New sample project**. Change the first MAF value
    from 10 to 12, then Tab away; verify the original remains 10.
 5. Choose **Save → Save project copy**, select a new disposable filename, then

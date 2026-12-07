@@ -1,6 +1,13 @@
 # Clean Windows acceptance on one computer
 
-Updated December 3, 2026. The owner has one Windows 11 Home PC. Oracle
+Updated December 7, 2026. The exact 0.38.2 candidate is now installed for
+`DD84Test`; its Start shortcut launched the branded 0.38.2 home and the native
+picker reopened the retained synthetic project with MAF 2000 Hz 10 to 12 g/s.
+The read-only installer media is now `DD84_STUDIO_0382`. This was an existing
+test environment, not a restored clean baseline. Full acceptance remains open;
+see [0.38.2 evidence](STUDIO-0.38.2-ACCEPTANCE.md). Earlier observations follow.
+
+The owner has one Windows 11 Home PC. Oracle
 VirtualBox is installed, and the isolated Windows guest reached its desktop
 after the owner signed in. Settings verified `DD84Test` as a local account.
 Windows Update reported a required restart; both update stages subsequently
