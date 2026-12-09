@@ -4,8 +4,12 @@ Studio 0.38.2 is the latest unsigned Windows preview. Its
 [acceptance record](STUDIO-0.38.2-ACCEPTANCE.md) records the dependency audit fixes,
 exact installer/ZIP hashes, passing local and GitHub tests, installer lifecycle
 checks, and observed VM installation, Start launch and retained-project reopening.
-It is not a final customer release. Signing, independent portable clean-baseline
-acceptance and the remaining manual guest checks are still open.
+December 9 independently passed portable first launch from the pre-Studio
+baseline, synthetic edit/cancel/save/reopen, empty reopened Undo, review-note
+protection, review export/Notepad inspection and normal exit. It is not a final
+customer release. Signing, independent clean-baseline installer acceptance,
+guest hashes/updates, full workspace and Windows-scale coverage, and remaining
+manual lifecycle checks are still open.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its

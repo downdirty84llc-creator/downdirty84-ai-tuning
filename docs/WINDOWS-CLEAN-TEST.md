@@ -1,6 +1,16 @@
 # Clean Windows acceptance on one computer
 
-Updated December 7, 2026. The exact 0.38.2 candidate is now installed for
+Updated December 9, 2026. Independent portable **0.38.2** first launch passed in
+a full clone of the pre-Studio baseline, with no prior Studio installation or
+development tools added to that clone. Native synthetic edit, canceled save,
+save/reopen, empty Undo after reopening, review-note close protection, review
+export and normal exit passed. Notepad independently displayed the new review's
+synthetic 10-to-12 g/s change and `vm` note. Settings verified Enterprise Evaluation
+26H2, build 26300.9974, x64. Guest hashes, updates, Windows scales, broader
+workspaces and exact-candidate manual installer lifecycle checks remain open.
+See the [December 9 evidence](STUDIO-0.38.2-ACCEPTANCE.md#independent-portable-baseline-checks-december-9).
+
+December 7 installed-guest record: the exact 0.38.2 candidate is installed for
 `DD84Test`; its Start shortcut launched the branded 0.38.2 home and the native
 picker reopened the retained synthetic project with MAF 2000 Hz 10 to 12 g/s.
 The read-only installer media is now `DD84_STUDIO_0382`. This was an existing

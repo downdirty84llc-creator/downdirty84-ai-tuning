@@ -1,6 +1,6 @@
 # Studio 0.38.2 preview evidence
 
-Updated December 7, 2026. This is an unsigned Windows preview, not a final
+Updated December 9, 2026. This is an unsigned Windows preview, not a final
 customer release. It retains the Silverado ECM/TCM intake and existing local
 workflows while refreshing affected frontend and Windows packaging dependencies.
 
@@ -28,7 +28,7 @@ peer-only targets, including unused Squirrel and its legacy installer tree.
 installed tree; the NSIS and ZIP builds are exercised below. No audit severity
 threshold was relaxed. Node 22 CI independently exercised the newer build tools.
 
-- All three local dependency audits reported **zero vulnerabilities** on this date.
+- All three local dependency audits reported **zero vulnerabilities** on December 7.
 - **282/282 Studio tests passed**, including actual ASAR traversal, unpacking,
   link/path handling and byte-preservation compatibility tests.
 - Frontend production build and **73/73 workspace checks** passed in Edge.
@@ -65,7 +65,7 @@ Local logs and native proof JSON are under the workspace parent
 controlled native save destinations. They do not replace manual dialog or clean
 guest acceptance.
 
-## Observed Windows guest checks
+## Observed installed Windows guest checks, December 7
 
 The existing isolated Windows guest was restored to view. The previous portable
 Studio process closed normally. Host hashes of the new Setup and ZIP were verified
@@ -88,10 +88,62 @@ after earlier version removal; it was not an independent clean-baseline install.
 The guest clock differs from the client date, so observations use December 7,
 2026 and do not treat guest timestamps as reliable chronology.
 
+## Independent portable baseline checks, December 9
+
+A full clone of the powered-off pre-Studio snapshot
+`Pre-Studio-post-update-2026-12-02`
+(`1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`) was created as
+`DD84 Studio Portable Baseline 2026-12-09`
+(`6a5dd5fa-b7ba-4935-be67-20410c49bf12`). The original installed guest and its
+saved files were preserved. After the owner signed in, the clone's desktop was
+directly observed. No Studio installer, development tools or Guest Additions
+were run in this clone before portable first launch.
+
+The exact host-verified ZIP was opened from the read-only `DD84_STUDIO_0382`
+DVD. Windows Explorer's **Extract All** copied it into the newly created
+`C:\Users\DD84Test\Downloads\New folder`; the executable and companion files
+were visible after extraction. Opening that executable displayed the DD84 logo,
+green home and **PREVIEW 0.38.2**. No blocking security warning was observed on
+this local-media path. This does not test an internet download's reputation.
+
+The following checks passed through the native guest UI using synthetic data:
+
+- Created the six-parameter sample; changed MAF 2000 Hz from 10 to 12 g/s.
+  Studio showed original 10, working 12 and +2 (20.00%).
+- Canceled the first native project save. Studio explicitly reported no file
+  written and retained the open work. Retried and saved
+  `Documents\DD84-project.json`; Studio reported verified file contents.
+- Reopened that file through the native picker. The 10/12 values and one-change
+  review persisted, other visible MAF rows were unchanged, and Undo was disabled.
+- Entered the synthetic note `vm`. Closing displayed **Close with unsaved work?**;
+  **Keep editing** returned to the project and retained the note.
+- Exported `Documents\DD84-review-draft.json` through the native save dialog.
+  Studio reported verified contents and then closed normally without an unsaved
+  warning. Both saved files remained visible in Documents.
+- Opened the new review in Notepad independently. Visible fields included
+  `DD84_STUDIO_REVIEW_V2`, `SIMULATION_ONLY`, `LOCAL_DRAFT_NOT_RELEASED`,
+  `SIM-ECM-01`, note `vm`, `Airflow.MAF.Curve`, index 0, coordinate 2000,
+  before 10, after 12, unit g/s and delta 2. This is visual field inspection,
+  not a full file/hash validation.
+
+Settings > System > About independently confirmed Windows 11 Enterprise
+Evaluation **26H2, build 26300.9974**, with a 64-bit OS and x64 processor.
+The desktop watermark's base build string was not used as the full OS build.
+The guest clock/export timestamp differs from the client date; chronology here
+uses December 9, 2026. Update completion and Windows display scale were not
+verified. Keyboard input used VirtualBox's Soft Keyboard, including Tab/Shift+Tab,
+Enter and Alt+F4; this is scoped keyboard coverage, not all-workspace acceptance.
+
+Intermittent VirtualBox input/display delay and one computer-control connection
+reset required fresh observations and short input batches. No Studio regression
+was established in these completed paths. Local preparation and observation JSON
+are retained under `outputs/studio-release-2026-12-09/` in the workspace parent;
+the completion record is `portable-baseline-acceptance-0.38.2.json`.
+
 ## Remaining release gates
 
-Full clean-guest workflow, keyboard and Windows-scale coverage; independent
-portable first launch from the pre-Studio baseline; guest artifact/output hashes;
+Full clean-guest workspace, keyboard and Windows-scale coverage; independent
+clean-baseline installer acceptance for this candidate; guest artifact/output hashes;
 confirmed guest update completion; and manual lifecycle checks for this exact
 candidate remain open. Earlier version-specific checks are retained separately.
 
