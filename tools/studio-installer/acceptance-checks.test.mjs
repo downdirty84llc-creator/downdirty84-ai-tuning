@@ -5,6 +5,7 @@ import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname,basename} from 'node:path';
 import {Script} from 'node:vm';
+import {pathToFileURL} from 'node:url';
 import {acceptanceSpec,checkSelectedArtifacts} from './acceptance-checks.mjs';
 import {prepareAcceptanceChecker} from './prepare-acceptance-checker.mjs';
 const hash=data=>createHash('sha256').update(data).digest('hex');
@@ -62,6 +63,28 @@ test('generator verifies real bytes, refuses overwrite and pins an offline scrip
     await assert.rejects(prepareAcceptanceChecker(source,out),{code:'EEXIST'});
     await writeFile(join(dir,names[0]),'best');
     await assert.rejects(prepareAcceptanceChecker(source,join(dir,'tampered.html')),/does not match/);
+  } finally {
+    assert.equal(dirname(resolve(dir)),resolve(tmpdir()));
+    assert(basename(dir).startsWith('dd84-checker-'));
+    await rm(dir,{recursive:true,force:true});
+  }
+});
+
+test('Windows CRLF source checkouts retain browser-valid CSP hashes',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'dd84-checker-'));
+  try {
+    for(const name of ['acceptance-checks.mjs','prepare-acceptance-checker.mjs']){
+      const source=await readFile(new URL(name,import.meta.url),'utf8');
+      await writeFile(join(dir,name),source.replace(/\r\n?/g,'\n').replaceAll('\n','\r\n'));
+    }
+    const windowsModule=await import(pathToFileURL(join(dir,'prepare-acceptance-checker.mjs')).href);
+    const source=join(dir,'manifest.json'),out=join(dir,'windows.html');
+    await writeFile(source,JSON.stringify(manifest));for(const name of names)await writeFile(join(dir,name),'test');
+    await windowsModule.prepareAcceptanceChecker(source,out);
+    const html=await readFile(out,'utf8'),script=html.match(/<script>([\s\S]*)<\/script>/)[1];
+    assert(!script.includes('\r'));
+    const browserHash=createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64');
+    assert(html.includes("script-src 'sha256-"+browserHash+"'"));
   } finally {
     assert.equal(dirname(resolve(dir)),resolve(tmpdir()));
     assert(basename(dir).startsWith('dd84-checker-'));

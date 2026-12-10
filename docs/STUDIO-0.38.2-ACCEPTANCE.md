@@ -176,8 +176,9 @@ established in the completed workflows.
 The standalone checker in `tools/studio-installer/` compares locally selected
 Setup/ZIP bytes with an embedded distribution manifest and exports a scoped JSON
 report. Its generator verifies both actual host artifacts and refuses overwrite.
-Eight tests cover altered bytes, missing/duplicate/extra files, unreadable data,
-digest failure, manifest validation, CSP pinning and generation from actual files.
+Nine tests cover altered bytes, missing/duplicate/extra files, unreadable data,
+digest failure, manifest validation, CSP pinning, Windows CRLF script handling
+and generation from actual files.
 The three payload tests and four signing tests also passed; Windows rejected the
 actual unsigned candidate in the signature test.
 

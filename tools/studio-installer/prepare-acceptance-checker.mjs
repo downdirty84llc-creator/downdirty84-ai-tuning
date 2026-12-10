@@ -38,7 +38,7 @@ save.addEventListener('click',()=>{
   if(!report)return;
   const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\\n'],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download='DD84-release-file-check-'+spec.version+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-});`;
+});`.replace(/\r\n?/g,'\n'); // HTML parsing normalizes CRLF before CSP hashes scripts.
   const scriptHash=createHash('sha256').update(script).digest('base64');
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
