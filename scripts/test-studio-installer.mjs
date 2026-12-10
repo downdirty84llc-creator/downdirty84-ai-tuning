@@ -68,6 +68,7 @@ try {
   // Exercise the complete packaged app via its installed location.
   await exec(process.execPath,['scripts/test-native-studio.mjs',exe],{windowsHide:true,timeout:120000,env:{...process.env,DD84_NATIVE_OUTPUT:output}});
   await exec(process.execPath,['scripts/test-native-learning.mjs',exe],{windowsHide:true,timeout:120000,env:{...process.env,DD84_NATIVE_OUTPUT:output}});
+  await exec(process.execPath,['scripts/test-native-save-state.mjs',exe],{windowsHide:true,timeout:120000,env:{...process.env,DD84_NATIVE_OUTPUT:output}});
   const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
   app=await _electron.launch({executablePath:exe,args:['--user-data-dir='+path.join(output,'running-profile')],env});
   const page=await app.firstWindow();await page.locator('#nav-open').click();await page.locator('#new').click();

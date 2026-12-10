@@ -1,7 +1,7 @@
 import {saveJson} from './saveFileUI.mjs';
 import {fingerprint,makeCase,parseCase,matchFile} from './filePair.mjs';
 const $=id=>document.getElementById(id);
-let original=null,final=null,saved=null,dirty=false;
+let original=null,final=null,saved=null,dirty=false,generation=0;
 const requests={original:0,final:0,case:0};
 const status=text=>$('pair-status').textContent=text;
 function render(){
@@ -14,7 +14,7 @@ function render(){
 }
 for(const role of ['original','final'])$(role+'-file').onchange=async event=>{
   const file=event.target.files[0];event.target.value='';if(!file)return;
-  const id=++requests[role];requests.case++;
+  const id=++requests[role];requests.case++;generation++;
   if(role==='original')original=null;else final=null;render();status(`Reading ${role} file…`);
   try{
     const result=await fingerprint(file);if(id!==requests[role])return;
@@ -24,14 +24,16 @@ for(const role of ['original','final'])$(role+'-file').onchange=async event=>{
 };
 $('pair-open').onchange=async event=>{
   const file=event.target.files[0];event.target.value='';if(!file||dirty&&!confirm('Replace this unsaved file-pair case?'))return;
-  const id=++requests.case;requests.original++;requests.final++;
+  const id=++requests.case;requests.original++;requests.final++;generation++;
   try{if(file.size>16384)throw Error('Case record exceeds 16 KB.');const c=parseCase(await file.text());if(id!==requests.case)return;saved=c;original=null;final=null;dirty=false;$('pair-vehicle').value=c.vehicle;$('pair-build').value=c.build;render();status('Case opened. Reselect both HPT files to verify their fingerprints before exporting. The case contains references, not file backups.');}catch(e){if(id===requests.case)status(e.message);}
 };
-$('pair-clear').onclick=()=>{if(dirty&&!confirm('Clear the unsaved file-pair case?'))return;requests.case++;requests.original++;requests.final++;original=final=saved=null;dirty=false;$('pair-vehicle').value='';$('pair-build').value='';render();status('Case cleared. Source files remain unchanged.');};
-for(const name of ['pair-vehicle','pair-build'])$(name).addEventListener('input',()=>{requests.case++;dirty=true;});
-$('pair-save').onclick=()=>{try{
+$('pair-clear').onclick=()=>{if(dirty&&!confirm('Clear the unsaved file-pair case?'))return;requests.case++;requests.original++;requests.final++;generation++;original=final=saved=null;dirty=false;$('pair-vehicle').value='';$('pair-build').value='';render();status('Case cleared. Source files remain unchanged.');};
+for(const name of ['pair-vehicle','pair-build'])$(name).addEventListener('input',()=>{requests.case++;generation++;dirty=true;});
+$('pair-save').onclick=async()=>{try{
+  const revision=generation;
   const c=makeCase($('pair-vehicle').value,$('pair-build').value,original,final);
-  saveJson(c,'DD84-file-pair.json',status);
+  const result=await saveJson(c,'DD84-file-pair.json',status);
+  if(result.status==='saved'&&revision===generation)dirty=false;
 }catch(e){status(e.message);}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 render();

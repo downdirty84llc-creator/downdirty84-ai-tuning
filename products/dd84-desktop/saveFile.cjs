@@ -4,6 +4,7 @@ const {randomUUID, createHash} = require('node:crypto');
 
 const MAX_SAVE_BYTES = 32 * 1024 * 1024;
 const FORMATS = new Set([
+  'DD84_VEHICLE_INTAKE_V1', 'DD84_DEVICE_SUPPORT_V1',
   'DD84_TROUBLESHOOTING_CASE_V1',
   'DD84_TROUBLESHOOTING_CASE_V2',
   'DD84_CASE_COMPARISON_V1',

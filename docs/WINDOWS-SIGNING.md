@@ -1,5 +1,10 @@
 # Studio Windows signing preparation
 
+**Owner decision, December 10, 2026:** keep the unsigned preview for now.
+Do not provision paid signing, create a subscription or submit identity on this
+authorization. The optional signing integration remains prepared for a later
+explicit decision; unsigned builds must continue to identify themselves as previews.
+
 Prepared November 21, 2026. **No signing account was provisioned, subscription
 purchased, certificate issued, identity submitted or Studio binary signed.**
 No signing certificate, Azure signing environment or signing CLI was configured
@@ -28,6 +33,15 @@ using an **organization Public Trust** profile for the verified legal business.
 Microsoft publishes **USD 9.99/month including 5,000 signatures**, then USD 0.005
 per additional signature. Confirm the actual Azure offer, tax and billing terms
 before creating the paid resource. This plan has not been approved or purchased.
+
+December 10 read-only recheck of Microsoft's [service and pricing](https://azure.microsoft.com/en-us/products/artifact-signing)
+and [setup prerequisites](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart)
+confirmed the same Basic price and US organization Public Trust availability.
+Setup requires an Azure subscription and Microsoft Entra tenant. Organization
+identity validation is completed in the Azure portal with the legal business
+identity and a monitored individual business-domain email address; Microsoft
+lists a typical 1-to-30-business-day validation period, potentially longer.
+No new resource, purchase, account or identity submission was made in this recheck.
 
 An Azure subscription/tenant and identity validation are required. The owner
 should enter business/identity documents directly into Microsoft's portal, not

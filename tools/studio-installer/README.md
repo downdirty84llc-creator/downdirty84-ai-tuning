@@ -45,6 +45,58 @@ changing the older function-style API used by legacy build dependencies.
 
 ## Acceptance scope
 
+### Offline file integrity check
+
+Generate a standalone HTML checker from an exact distribution manifest:
+
+```powershell
+node --test tools/studio-installer/acceptance-checks.test.mjs
+node tools/studio-installer/prepare-acceptance-checker.mjs products/dd84-desktop/dist/distribution/distribution-manifest.json products/dd84-desktop/dist/distribution/DD84-release-file-checker.html
+```
+
+The generator checks both host artifacts before writing a new file. Take this
+checker into the guest with that candidate's Setup and ZIP. Open the HTML in a
+browser supporting local Web Crypto, select both files together and save the JSON
+report. Hashing stays local; network connections are blocked by its content
+security policy. The script is pinned by a CSP hash. No runtime or development
+tools need installing in the guest. Missing, extra, duplicate, unreadable or
+changed files prevent a match. Changing the file selection clears the old result.
+
+This verifies only the selected artifact bytes against the embedded manifest.
+The checker and manifest must come through a trusted release-test channel; an
+attacker could replace both. It does not validate Authenticode, publisher identity,
+installed files, outputs or release acceptance. A signed-preview label is manifest
+metadata, not an independent signature check. CI includes a checker specific to
+its own artifact hashes; do not substitute it for a local candidate's checker.
+
+### Saved-file preservation check
+
+Generate the standalone guest checker without modifying Studio's packaged bytes:
+
+```powershell
+node --test tools/studio-installer/saved-file-checks.test.mjs
+node tools/studio-installer/prepare-saved-file-checker.mjs <new-output-folder>/DD84-saved-file-checker.html
+```
+
+Before reinstall/removal, open it in a browser supporting local Web Crypto and
+select the disposable synthetic JSON/CSV files. Leave the previous baseline empty,
+check the files and save the baseline report separately. After the lifecycle
+operation, select that baseline and the same files, check again and save the
+comparison report. Missing, changed, renamed, unexpected, duplicate or unreadable
+files prevent an unchanged result. A failed or comparison report cannot become a
+baseline. Selections clear stale results, and controls are disabled during hashing.
+
+Reports include only filenames, sizes and SHA-256 fingerprints, not file contents
+or full paths. The page blocks network access and pins its script with CSP. It
+accepts 1–16 JSON/CSV files, up to 32 MiB each and 128 MiB total. Baseline reports
+are limited to 64 KiB. Preserve the trusted baseline and record the observation
+date independently if the guest clock is wrong. Recording a baseline alone is not
+a validation pass; comparing equal bytes does not validate calibration semantics
+or establish publisher identity or release readiness. CI ships this checker next
+to its release-file checker; neither requires installing guest development tools.
+
+### Installer lifecycle
+
 The integration test refuses an existing Studio registration or shortcut. It
 uses a uniquely created test directory, verifies that the extracted ZIP and
 installed bytes match the same manifest, launches the
