@@ -1,6 +1,16 @@
 # Clean Windows acceptance on one computer
 
-Updated December 9, 2026. Independent portable **0.38.2** first launch passed in
+Updated December 10, 2026. The exact **0.38.2** candidate passed manual same-version
+reinstall, registered Start launch, retained-project reopening and normal removal
+in the original guest. All four synthetic Documents files remained visible after
+removal. That guest is now uninstalled; the independent portable clone remains
+saved. Guest hashes, updates, Windows scales, broader workspaces, Start shortcut
+removal and independent clean-baseline installer acceptance remain open. The
+offline artifact checker is prepared on `DD84_CHECK_0382`; running it awaits the
+owner's Edge first-run privacy choices. See the
+[December 10 evidence](STUDIO-0.38.2-ACCEPTANCE.md#manual-reinstall-and-removal-december-10).
+
+December 9: independent portable **0.38.2** first launch passed in
 a full clone of the pre-Studio baseline, with no prior Studio installation or
 development tools added to that clone. Native synthetic edit, canceled save,
 save/reopen, empty Undo after reopening, review-note close protection, review
@@ -179,7 +189,10 @@ pending.
    take an offline clean snapshot. A recovery snapshot from an interrupted
    session does not establish a completed acceptance baseline.
 2. Transfer only the exact candidate Setup, ZIP, checksum files and manifest.
-   Compare SHA-256 using `Get-FileHash -Algorithm SHA256 -LiteralPath <filename>`.
+   Compare SHA-256 using `Get-FileHash -Algorithm SHA256 -LiteralPath <filename>`
+   or the [offline artifact checker](../tools/studio-installer/README.md#offline-file-integrity-check)
+   generated from that exact candidate's manifest. The checker hashes only the
+   two selected release files; preserve its report and check output files separately.
    For the signed candidate, download inside the guest through the intended
    customer delivery URL, verify its publisher/signature, and record Windows
    reputation warnings. Do not bypass a warning to record a pass.

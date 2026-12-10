@@ -7,9 +7,14 @@ checks, and observed VM installation, Start launch and retained-project reopenin
 December 9 independently passed portable first launch from the pre-Studio
 baseline, synthetic edit/cancel/save/reopen, empty reopened Undo, review-note
 protection, review export/Notepad inspection and normal exit. It is not a final
-customer release. Signing, independent clean-baseline installer acceptance,
-guest hashes/updates, full workspace and Windows-scale coverage, and remaining
-manual lifecycle checks are still open.
+customer release. December 10 passed the exact candidate's manual same-version
+reinstall, Start launch, retained-project reopening and normal Windows removal.
+All four synthetic Documents files remained afterward. The original guest is now
+uninstalled; the independent portable clone remains saved. Signing, independent
+clean-baseline installer acceptance, guest hashes/updates, Start shortcut removal,
+full workspace and Windows-scale coverage, and remaining manual workflows are open.
+An offline artifact checker is prepared; guest execution awaits the owner's
+Edge first-run privacy choices. See the acceptance record for scoped evidence.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its
@@ -21,7 +26,8 @@ pending. It does not unlock or tune a real vehicle. The earlier
 [0.38.0 evidence](STUDIO-0.38.0-ACCEPTANCE.md) remains specific to that version.
 
 Studio 0.38.1 was uninstalled as part of lifecycle acceptance; its extracted
-portable copy is retained in the test VM. Studio 0.38.2 is now installed there.
+portable copy is retained in the test VM. Studio 0.38.2 was also removed normally
+on December 10 after its reinstall/retained-project acceptance checks.
 Earlier Studio 0.37.1 evidence is retained
 separately.
 Its [learning workflow acceptance](STUDIO-0.37.1-ACCEPTANCE.md) records the saved-case

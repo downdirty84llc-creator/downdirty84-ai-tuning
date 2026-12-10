@@ -45,6 +45,32 @@ changing the older function-style API used by legacy build dependencies.
 
 ## Acceptance scope
 
+### Offline file integrity check
+
+Generate a standalone HTML checker from an exact distribution manifest:
+
+```powershell
+node --test tools/studio-installer/acceptance-checks.test.mjs
+node tools/studio-installer/prepare-acceptance-checker.mjs products/dd84-desktop/dist/distribution/distribution-manifest.json products/dd84-desktop/dist/distribution/DD84-release-file-checker.html
+```
+
+The generator checks both host artifacts before writing a new file. Take this
+checker into the guest with that candidate's Setup and ZIP. Open the HTML in a
+browser supporting local Web Crypto, select both files together and save the JSON
+report. Hashing stays local; network connections are blocked by its content
+security policy. The script is pinned by a CSP hash. No runtime or development
+tools need installing in the guest. Missing, extra, duplicate, unreadable or
+changed files prevent a match. Changing the file selection clears the old result.
+
+This verifies only the selected artifact bytes against the embedded manifest.
+The checker and manifest must come through a trusted release-test channel; an
+attacker could replace both. It does not validate Authenticode, publisher identity,
+installed files, outputs or release acceptance. A signed-preview label is manifest
+metadata, not an independent signature check. CI includes a checker specific to
+its own artifact hashes; do not substitute it for a local candidate's checker.
+
+### Installer lifecycle
+
 The integration test refuses an existing Studio registration or shortcut. It
 uses a uniquely created test directory, verifies that the extracted ZIP and
 installed bytes match the same manifest, launches the

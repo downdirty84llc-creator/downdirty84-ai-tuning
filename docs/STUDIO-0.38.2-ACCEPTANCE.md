@@ -1,6 +1,6 @@
 # Studio 0.38.2 preview evidence
 
-Updated December 9, 2026. This is an unsigned Windows preview, not a final
+Updated December 10, 2026. This is an unsigned Windows preview, not a final
 customer release. It retains the Silverado ECM/TCM intake and existing local
 workflows while refreshing affected frontend and Windows packaging dependencies.
 
@@ -140,12 +140,62 @@ was established in these completed paths. Local preparation and observation JSON
 are retained under `outputs/studio-release-2026-12-09/` in the workspace parent;
 the completion record is `portable-baseline-acceptance-0.38.2.json`.
 
+## Manual reinstall and removal, December 10
+
+The original installed guest (`9d5adfcf-c1ab-40a0-b465-299455e65759`)
+started from its preserved current state, and the owner signed in to `DD84Test`.
+The independent portable baseline clone remained saved and untouched. The
+original guest's snapshot name in its window title does not establish that its
+current state is clean; no baseline restore was performed for this lifecycle test.
+
+- Host Setup/ZIP hashes matched the exact local candidate above before testing.
+- Documents contained `DD84-project.json`, `DD84-review-draft.json`,
+  `DD84-vehicle-intake-ECM.json` and `DD84-vehicle-intake-TCM.json` before reinstall.
+- The exact DVD Setup completed a same-version, current-user reinstall without
+  elevation. The branded completion page was observed and closed normally.
+- The registered Start menu shortcut launched **PREVIEW 0.38.2**. Its native
+  picker reopened the retained project. Review showed one changed value:
+  `Airflow.MAF.Curve`, 2000 Hz, **10 to 12 g/s**, originals preserved,
+  simulation only. Studio then closed normally with no new edits.
+- Windows Settings listed Studio 0.38.2 under Down Dirty 84 LLC. Normal removal
+  through that entry completed in the branded uninstaller. The app entry vanished
+  and the installed-app count decreased from 32 to 31.
+- All four saved Documents files remained visible after removal, with the same
+  displayed sizes and modification dates. This confirms file presence, not
+  complete byte equality. Guest output hashes and Start shortcut removal remain
+  separate open checks. The original guest is now **uninstalled**.
+
+No customer files, physical interfaces, development tools or Guest Additions were
+introduced. Local observations are in
+`outputs/studio-release-2026-12-10/installed-lifecycle-0.38.2.json` in the workspace
+parent. VM input delay required fresh observations; no Studio regression was
+established in the completed workflows.
+
+### Offline artifact checker
+
+The standalone checker in `tools/studio-installer/` compares locally selected
+Setup/ZIP bytes with an embedded distribution manifest and exports a scoped JSON
+report. Its generator verifies both actual host artifacts and refuses overwrite.
+Eight tests cover altered bytes, missing/duplicate/extra files, unreadable data,
+digest failure, manifest validation, CSP pinning and generation from actual files.
+The three payload tests and four signing tests also passed; Windows rejected the
+actual unsigned candidate in the signature test.
+
+The generated local HTML and a new read-only `DD84_CHECK_0382` DVD are prepared.
+The candidate Setup, ZIP and ASAR are unchanged. Windows CI now builds a checker
+for its own manifest and includes it in its distribution artifact. A checker match
+is not publisher authentication, signature verification or final release approval.
+Guest execution is pending Edge's first-run privacy choices, which the owner must
+complete. No guest hash result has been recorded yet.
+
 ## Remaining release gates
 
 Full clean-guest workspace, keyboard and Windows-scale coverage; independent
 clean-baseline installer acceptance for this candidate; guest artifact/output hashes;
-confirmed guest update completion; and manual lifecycle checks for this exact
-candidate remain open. Earlier version-specific checks are retained separately.
+confirmed guest update completion; Start shortcut removal and remaining manual
+workflows for this exact candidate remain open. Same-version reinstall, registered
+Start launch, retained-project reopening, normal removal and saved-file presence
+passed December 10. Earlier version-specific checks are retained separately.
 
 Publisher signing is not configured. A signed candidate must be built and tested
 as distinct bytes, including its fresh customer download and installation path.
