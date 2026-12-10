@@ -4,11 +4,22 @@ Updated December 10, 2026. The exact **0.38.2** candidate passed manual same-ver
 reinstall, registered Start launch, retained-project reopening and normal removal
 in the original guest. All four synthetic Documents files remained visible after
 removal. That guest is now uninstalled; the independent portable clone remains
-saved. Guest hashes, updates, Windows scales, broader workspaces, Start shortcut
-removal and independent clean-baseline installer acceptance remain open. The
-offline artifact checker is prepared on `DD84_CHECK_0382`; running it awaits the
-owner's Edge first-run privacy choices. See the
+saved. Guest saved-output hashes, updates, Windows scales, broader workspaces,
+direct Start shortcut-directory inspection and independent clean-baseline installer
+acceptance remain open. The offline checker on `DD84_CHECK_0382` passed inside
+guest Edge for both exact Setup/ZIP hashes. Its downloaded report reopened in
+Notepad with both matching results. Start search no longer showed the registered
+shortcut; the remaining executable result pointed to the older Downloads portable
+copy. The original guest session is saved with the report retained. See the
 [December 10 evidence](STUDIO-0.38.2-ACCEPTANCE.md#manual-reinstall-and-removal-december-10).
+
+For the independent first-install check, `DD84 Studio Installer Baseline 2026-12-10`
+(`37075a08-3083-4865-a7b2-0dd17c60e76f`) is a full copy of the pre-Studio snapshot,
+with an independent base VDI and exact 0.38.2 media mounted read-only. Both earlier
+VM sessions are saved. No installer acceptance is inferred from this preparation.
+The owner signed in, but Windows Explorer stalled before Studio installation.
+Save/resume preserved the session without clearing the stall; independent
+installer acceptance remains blocked by the guest environment.
 
 December 9: independent portable **0.38.2** first launch passed in
 a full clone of the pre-Studio baseline, with no prior Studio installation or

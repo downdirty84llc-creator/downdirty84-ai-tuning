@@ -11,10 +11,19 @@ customer release. December 10 passed the exact candidate's manual same-version
 reinstall, Start launch, retained-project reopening and normal Windows removal.
 All four synthetic Documents files remained afterward. The original guest is now
 uninstalled; the independent portable clone remains saved. Signing, independent
-clean-baseline installer acceptance, guest hashes/updates, Start shortcut removal,
+clean-baseline installer acceptance, guest saved-output hashes/updates, direct Start shortcut inspection,
 full workspace and Windows-scale coverage, and remaining manual workflows are open.
-An offline artifact checker is prepared; guest execution awaits the owner's
-Edge first-run privacy choices. See the acceptance record for scoped evidence.
+The offline checker passed inside guest Edge for both exact Setup/ZIP hashes;
+its saved JSON report reopened in Notepad with both matching results. Start search
+no longer showed the installed shortcut; its remaining executable result was the
+older portable copy in Downloads. The original VM session is saved with that
+report retained. See the acceptance record for scoped evidence and the guest-clock
+limitation.
+An independent installer VM, `DD84 Studio Installer Baseline 2026-12-10`, is
+prepared from the pre-Studio snapshot with the exact candidate mounted read-only.
+Its first interactive install is still pending; this preparation is not a test pass.
+After owner sign-in, Windows Explorer became unresponsive before Studio ran.
+The guest environment must recover before that test can continue.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its

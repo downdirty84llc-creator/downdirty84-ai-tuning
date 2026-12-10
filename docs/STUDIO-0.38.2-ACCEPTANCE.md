@@ -186,13 +186,62 @@ The generated local HTML and a new read-only `DD84_CHECK_0382` DVD are prepared.
 The candidate Setup, ZIP and ASAR are unchanged. Windows CI now builds a checker
 for its own manifest and includes it in its distribution artifact. A checker match
 is not publisher authentication, signature verification or final release approval.
-Guest execution is pending Edge's first-run privacy choices, which the owner must
-complete. No guest hash result has been recorded yet.
+After the owner completed Edge's first-run choices, the checker ran inside the
+original guest from `E:\DD84-release-file-checker.html`. Both exact files were
+selected together through the native picker. The browser reported **Both release
+files match the expected manifest**, and displayed these computed results:
+
+| File | Actual bytes | Actual SHA-256 |
+|---|---:|---|
+| Portable ZIP | 154945613 | `9325adced48f6bd887c9518bf8f4774d8e9f04263975fa77cdd2b22950e08557` |
+| Setup EXE | 110931430 | `580aa41b6fa13c44014bb3e11b30b7995d4ee02aa16d155b6dbf77a406f6d5d1` |
+
+**Save verification report** downloaded `DD84-release-file-check-0.38.2.json`.
+Opening it once in Notepad independently showed `DD84_RELEASE_FILE_CHECK_V1`,
+`unsigned-preview`, the expected manifest hash, `allArtifactsMatched: true`,
+both actual byte counts/hashes and both `matched` statuses. Notepad reported
+1,135 characters. The report's guest-clock `observedAt` is
+`2026-12-09T23:43:51.046Z`; the actual client observation date is December 10.
+That guest timestamp is not reliable chronology. These are artifact hash checks,
+not hashes of the saved calibration/review/intake outputs or a signature check.
+
+After removal, Start search for `dd84` no longer displayed the registered
+`DD84 Calibration Studio` shortcut. Its remaining `DD84-Calibration-Studio.exe`
+result's **Open file location** led to `Downloads\New folder`, the older portable
+copy. This distinguishes that retained executable from the removed installed
+shortcut; direct inspection of the Start shortcut directory remains unperformed.
+The original VM session was saved successfully with the report retained inside it.
+
+## Independent installer baseline preparation, December 10
+
+Created `DD84 Studio Installer Baseline 2026-12-10`
+(`37075a08-3083-4865-a7b2-0dd17c60e76f`) as a full clone of the offline
+pre-Studio snapshot `1921b3e6-b85d-4a22-b0f5-e4f1e3061d55`, using
+VirtualBox's explicit `--snapshot` and `--mode machine` options. The new disk
+reports `Parent UUID: base`, establishing an independent copy rather than a
+linked clone. The original lifecycle VM and December 9 portable clone both
+remained in `saved` state. No existing snapshot was restored or discarded.
+
+The new guest has 8 GiB RAM, three CPUs, NAT, disabled clipboard/drag-and-drop,
+no host shares or USB filters, and separate read-only synthetic-fixture and
+`DD84_CHECK_0382` DVDs. Preparation does not establish installation acceptance:
+the clean guest still needs its first interactive 0.38.2 installation and remaining
+workflows. Preparation evidence is retained under the workspace parent's
+`outputs/studio-release-2026-12-10/`. The [Oracle clone documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html)
+and installed 7.2.22 command help were checked for the full-copy procedure.
+
+The owner signed in and the new guest desktop was observed. Before any Studio
+installation or launch, Windows input was delayed and File Explorer eventually
+displayed **Not Responding**. Saving and resuming the VM preserved the signed-in
+session but did not clear the Explorer stall. This is a test-environment blocker,
+not an observed Studio failure or a passed first-install test. The prior two VM
+sessions remain preserved; no reset, security-setting change or additional
+software installation was used to bypass the blocker.
 
 ## Remaining release gates
 
 Full clean-guest workspace, keyboard and Windows-scale coverage; independent
-clean-baseline installer acceptance for this candidate; guest artifact/output hashes;
+clean-baseline installer acceptance for this candidate; guest saved-output hashes;
 confirmed guest update completion; Start shortcut removal and remaining manual
 workflows for this exact candidate remain open. Same-version reinstall, registered
 Start launch, retained-project reopening, normal removal and saved-file presence
