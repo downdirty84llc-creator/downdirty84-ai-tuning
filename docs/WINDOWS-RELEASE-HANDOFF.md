@@ -24,6 +24,8 @@ prepared from the pre-Studio snapshot with the exact candidate mounted read-only
 Its first interactive install is still pending; this preparation is not a test pass.
 After owner sign-in, Windows Explorer became unresponsive before Studio ran.
 The guest environment must recover before that test can continue.
+Its subsequent recovery restart reached Windows sign-in; installation is still
+unperformed and requires the owner to sign in again.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its

@@ -20,6 +20,8 @@ VM sessions are saved. No installer acceptance is inferred from this preparation
 The owner signed in, but Windows Explorer stalled before Studio installation.
 Save/resume preserved the session without clearing the stall; independent
 installer acceptance remains blocked by the guest environment.
+After a stalled normal shutdown request, only this disposable clone was reset.
+Windows returned to its lock screen and requires owner sign-in again.
 
 December 9: independent portable **0.38.2** first launch passed in
 a full clone of the pre-Studio baseline, with no prior Studio installation or

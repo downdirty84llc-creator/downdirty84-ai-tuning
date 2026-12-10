@@ -233,10 +233,13 @@ and installed 7.2.22 command help were checked for the full-copy procedure.
 The owner signed in and the new guest desktop was observed. Before any Studio
 installation or launch, Windows input was delayed and File Explorer eventually
 displayed **Not Responding**. Saving and resuming the VM preserved the signed-in
-session but did not clear the Explorer stall. This is a test-environment blocker,
-not an observed Studio failure or a passed first-install test. The prior two VM
-sessions remain preserved; no reset, security-setting change or additional
-software installation was used to bypass the blocker.
+session but did not clear the Explorer stall. Pause/resume and a normal ACPI
+shutdown request also failed to produce a responsive desktop or observed
+shutdown. The disposable installer clone was then reset to restart Windows and
+returned to the lock screen; owner sign-in is needed again.
+This is a test-environment blocker, not an observed Studio failure or a passed
+first-install test. The baseline and prior two VM sessions remain preserved;
+no security settings changed and no additional software was installed.
 
 ## Remaining release gates
 
