@@ -4,9 +4,10 @@ Updated December 10, 2026. The exact **0.38.2** candidate passed manual same-ver
 reinstall, registered Start launch, retained-project reopening and normal removal
 in the original guest. All four synthetic Documents files remained visible after
 removal. That guest is now uninstalled; the independent portable clone remains
-saved. Guest saved-output hashes, updates, Windows scales, broader workspaces,
-direct Start shortcut-directory inspection and remaining installer-baseline checks
-remain open. The offline checker on `DD84_CHECK_0382` passed inside
+saved. The original guest's saved-output hashes and direct shortcut-directory
+inspection remain separate from the completed installer-clone checks below.
+Broader workspaces and Windows-scale coverage remain open.
+The offline checker on `DD84_CHECK_0382` passed inside
 guest Edge for both exact Setup/ZIP hashes. Its downloaded report reopened in
 Notepad with both matching results. Start search no longer showed the registered
 shortcut; the remaining executable result pointed to the older Downloads portable
@@ -31,10 +32,18 @@ Enterprise Evaluation 26H2 build 26300.9974 x64, reopened values and disabled Un
 at Windows 100%, and the synthetic scanner CSV's numeric/missing/invalid interval
 values. The original Windows scale was 125% and was restored after testing 100%.
 Only 100%/125% were available at 1024 by 768; 150%/200% and all-workspace coverage
-remain open. KB5135566 (26300.10248) reached restart-required status; update
-completion is unverified. The new offline saved-file checker is mounted, but its
-guest baseline/comparison/export checks await owner completion of Edge setup.
-Its ten tests and all 26 distribution tests passed locally. Control-tool
+remain open. After owner restart/sign-in and Edge setup, Windows reported
+**You're up to date**, successful KB5135566/KB5137299 installation, and About
+confirmed build **26300.10248**. The offline saved-file checker recorded a
+baseline before normal uninstall. After removal, a fresh selection of the two
+Documents files matched the downloaded baseline byte-for-byte; its comparison
+report reopened in Notepad with both unchanged results. The installed-app entry
+disappeared (32 to 31 apps), and direct Explorer inspection of the complete user
+Start Menu Programs directory found no DD84 shortcut/folder. The installer clone
+is now uninstalled, with both outputs and reports retained. This does not hash
+the original guest's four outputs. All 26 local distribution tests passed.
+CI passed on `2bad3b5`; Windows passed on unchanged attempt 2 after an initial
+installed recovery-note timeout whose cause remains unconfirmed. Control-tool
 interruptions did not establish a Studio defect. See the
 [first-install evidence](STUDIO-0.38.2-ACCEPTANCE.md#independent-installer-baseline-checks-december-10).
 
@@ -206,8 +215,8 @@ Do not disable Windows protections or change firmware to force the test to pass.
 The base hypervisor and Windows installation are complete as recorded above;
 the evaluation guest's account setup and desktop have been verified, and an
 offline pre-installation baseline is saved. The installed guest build and scoped
-Studio workflows are verified above; update completion and full acceptance remain
-pending.
+Studio workflows are verified above. Update completion is now confirmed in the
+independent installer clone; full acceptance remains pending.
 
 ## Test sequence
 

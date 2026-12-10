@@ -309,11 +309,14 @@ identified five numeric MAP samples and correctly retained candidate-only status
 This checks CSV import, channel selection and interval rendering; segment export,
 log-review reopening and every other workspace remain separate manual checks.
 
-Windows Update progressed from installing to **restart required** for
-KB5135566 (26300.10248). Completion and the resulting build are not yet verified.
-The owner was asked to restart/sign in and finish Edge's first-run screens.
-The browser reached its sign-in/sync setup; no authentication or privacy choices
-were automated. Observations are retained in the workspace parent's
+Windows Update first required a restart for KB5135566. After the owner restarted,
+signed in and completed Edge setup, Settings independently showed **You're up to
+date**. Update history listed KB5135566 and the .NET Framework security update
+KB5137299 as successfully installed December 10. System > About confirmed
+**Windows 11 Enterprise Evaluation 26H2, build 26300.10248**, 64-bit OS and x64
+processor. The earlier 26300.9974 observations remain specific to their pre-update
+checks. No authentication or privacy choices were automated. Observations are
+retained in the workspace parent's
 `outputs/studio-release-2026-12-10/extended-guest-acceptance-0.38.2.json`.
 
 ### Offline saved-file preservation checker
@@ -332,17 +335,60 @@ tests, nine artifact checker tests, three payload tests and four signing tests.
 The actual generated script's download handler and controls during pending reads
 were also exercised; clearing a selection cannot download a stale report.
 The signing check rejected the actual unsigned candidate. Windows CI generates
-and uploads both offline checkers alongside its own distribution. The local saved
-checker is mounted read-only on `DD84_SAVED_QA`; guest baseline/comparison/export
-acceptance is pending completion of Edge setup. Neither checker changes the
-candidate Setup, ZIP or runtime bytes. Saved-output byte preservation is still
-an open gate until the guest comparison is actually completed.
+and uploads both offline checkers alongside its own distribution. Neither checker
+changes the candidate Setup, ZIP or runtime bytes.
+
+Inside the updated installer clone, Edge opened the checker from the read-only
+`DD84_SAVED_QA` DVD. The native picker selected both synthetic Documents files,
+and **Save report** downloaded `DD84-saved-files-baseline.json` before removal.
+Windows Settings then listed Studio 0.38.2, Down Dirty 84 LLC, 372 MB. Normal
+uninstall completed through the branded wizard; the Studio entry disappeared and
+the installed-app count decreased from 32 to 31. This clone is now uninstalled.
+
+After reloading the checker to clear the previous result and selections, the
+native picker loaded the downloaded baseline and reselected both Documents files.
+The result was **All selected files are unchanged from the baseline**:
+
+| Saved file | Bytes | SHA-256 before and after removal |
+|---|---:|---|
+| `DD84-project.json` | 2158 | `8d3c512e31b868d03445b4f89d11b9db93d36da87d41d6627ed0be887cf52ae1` |
+| `DD84-review-draft.json` | 3155 | `94d2a1d2cd1f79ec740f1582218ad39031cb84b6ff340e557671fef1643cb6a4` |
+
+The comparison was downloaded as `DD84-saved-files-comparison.json` and opened
+once in Notepad. Independent inspection showed `DD84_SAVED_FILES_V1`, phase
+`comparison`, both `unchanged` statuses, matching expected/actual sizes and hashes,
+`allFilesRead: true` and `allFilesUnchanged: true`. Its baseline-report SHA-256 was
+`e2cb60bd83b675867b358385a82ac0f5bea3713d9b96b32844f91d4f40ab9ede`.
+The reports' guest timestamps are not reliable chronology. This establishes byte
+preservation of these two synthetic outputs across this normal uninstall, not
+semantic correctness, every file type or the original guest's four outputs.
+
+Explorer directly inspected `%APPDATA%\Microsoft\Windows\Start Menu\Programs`
+after removal. Its complete ten-item listing contained no DD84 shortcut or DD84
+program folder. The Studio profile under Roaming remained, as intended; removal
+does not erase saved work. This closes the shortcut-directory inspection for
+this installer clone, separately from the original guest's Start search result.
+
+### Published checker validation
+
+Both workflows passed on checker implementation commit `2bad3b5`:
+
+- [CI](https://github.com/downdirty84llc-creator/downdirty84-ai-tuning/actions/runs/48576425495).
+- [Windows](https://github.com/downdirty84llc-creator/downdirty84-ai-tuning/actions/runs/48576428233), attempt 2, including full installer lifecycle and artifact upload.
+
+The first Windows attempt failed when the installed-app test did not observe an
+updated synthetic recovery note within five seconds. The earlier packaged native
+test in that same run passed. An unchanged rerun passed; no assertion or timeout
+was relaxed. The intermittent failure's cause remains unconfirmed and is retained
+in the evidence rather than described as a diagnosed fix.
 
 ## Remaining release gates
 
-Full clean-guest workspace, keyboard and Windows-scale coverage; guest saved-output
-hashes; confirmed guest update completion; direct Start shortcut-directory inspection and remaining manual
-workflows for this exact candidate remain open. Same-version reinstall, registered
+Full clean-guest workspace, keyboard and additional Windows-scale coverage, other
+saved-output types and remaining manual workflows for this exact candidate remain
+open. The updated installer clone now has verified update completion, unchanged
+project/review hashes across removal and direct shortcut-directory inspection.
+Same-version reinstall, registered
 Start launch, retained-project reopening, normal removal and saved-file presence
 passed December 10. Independent first-install sample editing, cancellation,
 save/reopen, review protection/export, Notepad inspection and normal exit also

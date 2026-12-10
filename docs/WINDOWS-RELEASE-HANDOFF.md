@@ -11,8 +11,8 @@ customer release. December 10 passed the exact candidate's manual same-version
 reinstall, Start launch, retained-project reopening and normal Windows removal.
 All four synthetic Documents files remained afterward. The original guest is now
 uninstalled; the independent portable clone remains saved. Signing, remaining
-installer-baseline checks, guest saved-output hashes/updates, direct Start shortcut inspection,
-full workspace and Windows-scale coverage, and remaining manual workflows are open.
+installer-baseline workspaces, other saved-output types, full keyboard and
+Windows-scale coverage, and remaining manual workflows are open.
 The offline checker passed inside guest Edge for both exact Setup/ZIP hashes;
 its saved JSON report reopened in Notepad with both matching results. Start search
 no longer showed the installed shortcut; its remaining executable result was the
@@ -29,12 +29,21 @@ Enterprise Evaluation 26H2 build 26300.9974 x64, disabled reopened Undo at Windo
 100%, and the synthetic scanner CSV's numeric/missing/invalid interval values.
 The original Windows 125% scale was restored. Only 100%/125% were available at
 1024 by 768; 150%/200% and full workspace/keyboard coverage remain open.
-KB5135566 (26300.10248) reached restart-required status; update completion is not
-verified. A new offline saved-file baseline/comparison checker is mounted, with
-guest acceptance pending owner completion of Edge setup. All 26 local
-distribution tests passed, including ten tests for this checker. No developer
-dependencies or Guest Additions were installed. Candidate runtime, Setup and ZIP
-bytes are unchanged.
+After the owner restarted, signed in and finished Edge setup, Settings reported
+up-to-date status, successful KB5135566/KB5137299 installation, and About confirmed
+build **26300.10248**. The offline saved-file checker recorded baseline hashes
+before normal removal, then compared fresh file selections with the downloaded
+baseline afterward. Both synthetic project/review files were unchanged. The
+downloaded comparison independently reopened in Notepad with matching hashes and
+both unchanged statuses. Normal removal cleared the app entry (32 to 31 apps);
+direct inspection of the complete user Start Menu Programs directory showed no
+DD84 shortcut/folder. This installer clone is now uninstalled, with both files
+and reports retained. These results do not qualify every saved-output type.
+All 26 local distribution tests passed, including ten checker tests. CI passed
+on `2bad3b5`; Windows passed on unchanged attempt 2 after an initial installed
+recovery-note timeout whose cause remains unconfirmed. No developer dependencies
+or Guest Additions were installed. Candidate runtime, Setup and ZIP bytes are
+unchanged.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its
@@ -189,12 +198,12 @@ of those exact bytes. No release was published during this review.
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
-| Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed, including edit/cancel/save/reopen, review protection/export, Notepad inspection and normal exit; installer Undo, OS details and scoped scanner CSV rendering also verified | Remaining native workspaces, update completion, exact signed artifacts, saved-output hashes and full recorded acceptance |
+| Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed; installer Undo, scoped scanner CSV, updated build 26300.10248 and unchanged project/review hashes across removal verified | Remaining native workspaces, other output types, exact signed artifacts and full recorded acceptance |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
 | Customer download delivery | Local candidates and expiring CI preview artifacts; no published GitHub release | Stable approved delivery URL, exact artifact/checksum parity, fresh download and install acceptance |
-| Installer lifecycle | Development-PC checks retained; guest 0.37.1 to 0.38.1 upgrade, same-version reinstall, Start launch, Settings removal, Documents preservation and portable project/intake reopening passed | Start shortcut removal, independent review-file inspection, signed-candidate lifecycle and each subsequent version pair |
+| Installer lifecycle | Exact 0.38.2 manual reinstall/removal and independent first-install sample passed; updated installer clone removal retained project/review hashes and removed its Start shortcut directory; earlier version-specific upgrade checks retained | Signed-candidate lifecycle, other saved-output types and each subsequent version pair |
 | Updating | Manual installer updates; no automatic updater; prior 0.37.0 to 0.37.1 record retained; 0.37.1 to 0.38.1 sample original/working values verified in guest | Other supported record types and version pairs; no unattended-update promise |
 | Controller support | Only defined simulation and supported exported-value drafts are editable | Validated controller/OS definitions, authorized format access, full round-trip/checksum tests and original preservation |
 | Physical vehicle writes | Unavailable | Controller-specific bench communication plus interrupted-write/recovery validation before vehicle use |
