@@ -255,8 +255,8 @@ The following first-install sample checks passed through the native guest UI:
   `DD84-project.json`; Studio reported **File contents verified**.
 - Reopened that file through the native picker. Original 10, working 12 and the
   20% difference persisted. Review showed one changed value in one parameter,
-  originals preserved and simulation-only status. Empty Undo was not separately
-  inspected in this clone.
+  originals preserved and simulation-only status. Empty Undo was separately
+  confirmed on reopening later that day, as recorded below.
 - Entered note `vm`. Alt+F4 displayed **Close with unsaved work?**. **Keep editing**
   returned to the project and the note remained visible.
 - Exported `Documents\DD84-review-draft.json` through the native save dialog.
@@ -273,25 +273,75 @@ VirtualBox's Soft Keyboard supplied the scoped keyboard checks because direct
 guest input was intermittent. A computer-control connection restart and blank
 guest display interrupted the review test; the display recovered on keyboard
 input with the project intact. No Studio regression was established in these
-completed paths. The subsequent OS-version inspection was interrupted by another
-control-tool error; this clone's full Windows build, display scale and update
-completion remain unverified. Do not inherit the portable clone's OS result or
-infer the full build from a desktop watermark. Guest timestamps are unreliable;
-this record uses the client observation date, December 10.
+completed paths. The initial OS-version inspection was interrupted by another
+control-tool error; the resumed check below independently verifies this clone's
+OS details. Guest timestamps are unreliable; this record uses the client
+observation date, December 10.
 
 The first-install sample workflow passed within the scope above. Full release
 acceptance remains open. The prior two VM sessions and original baseline remain
 preserved; no security settings changed, and no customer files or vehicle
 interfaces were introduced. Local observations are retained in
 `outputs/studio-release-2026-12-10/installer-baseline-acceptance-0.38.2.json`.
-The installer VM session was saved successfully with Studio closed and both
-synthetic files retained; the other two VM sessions remain saved.
+The installer VM session was initially saved successfully with Studio closed and
+both synthetic files retained, then resumed for the checks below. The other two
+VM sessions remain saved.
+
+### Resumed OS, display and scanner CSV checks
+
+Settings independently verified **Windows 11 Enterprise Evaluation 26H2,
+build 26300.9974**, 64-bit OS and x64 processor in this installer clone.
+The original Windows scale was **125%** at 1024 by 768. The scale selector
+offered only 100% and 125%, and the resolution control was disabled. At Windows
+100% with Studio view size 100%, registered Start launch and native project
+reopening passed: original 10, working 12 and the other unchanged visible MAF
+rows remained correct. **Undo was visibly disabled after reopening.**
+Windows scale was restored to 125% and verified in Settings afterward. This is
+scoped 100%/125% evidence, not complete workspace or 150%/200% scale acceptance.
+
+The native picker imported the synthetic `D:\learning-before.csv`. Selecting
+Engine RPM displayed the 0-to-4-second timeline with three numeric readings,
+one missing cell and one nonnumeric cell. Expanded interval details showed
+0 rpm, 1000 rpm with the missing duplicate-time reading retained, an interval
+with no numeric readings for the invalid entry, and 2000 rpm at the inclusive
+endpoint. No missing values were filled. The visible measurement checks also
+identified five numeric MAP samples and correctly retained candidate-only status.
+This checks CSV import, channel selection and interval rendering; segment export,
+log-review reopening and every other workspace remain separate manual checks.
+
+Windows Update progressed from installing to **restart required** for
+KB5135566 (26300.10248). Completion and the resulting build are not yet verified.
+The owner was asked to restart/sign in and finish Edge's first-run screens.
+The browser reached its sign-in/sync setup; no authentication or privacy choices
+were automated. Observations are retained in the workspace parent's
+`outputs/studio-release-2026-12-10/extended-guest-acceptance-0.38.2.json`.
+
+### Offline saved-file preservation checker
+
+`tools/studio-installer/prepare-saved-file-checker.mjs` generates a separate
+offline page for recording synthetic JSON/CSV file hashes before lifecycle tests
+and comparing the same files afterward. Reports distinguish a baseline from an
+unchanged-byte comparison and reject incomplete baselines. Missing, changed,
+renamed, unexpected, duplicate or unreadable files cannot pass. File-count and
+size limits, selection resets, read failures and CSP pinning are tested. Reports
+contain names, sizes and hashes, not file contents or full paths. Network access
+is blocked. A match does not validate calibration semantics or publisher identity.
+
+All **26/26** local distribution checks passed, including ten saved-file checker
+tests, nine artifact checker tests, three payload tests and four signing tests.
+The actual generated script's download handler and controls during pending reads
+were also exercised; clearing a selection cannot download a stale report.
+The signing check rejected the actual unsigned candidate. Windows CI generates
+and uploads both offline checkers alongside its own distribution. The local saved
+checker is mounted read-only on `DD84_SAVED_QA`; guest baseline/comparison/export
+acceptance is pending completion of Edge setup. Neither checker changes the
+candidate Setup, ZIP or runtime bytes. Saved-output byte preservation is still
+an open gate until the guest comparison is actually completed.
 
 ## Remaining release gates
 
-Full clean-guest workspace, keyboard and Windows-scale coverage; remaining
-installer-baseline checks, including reopened Undo and OS details; guest saved-output
-hashes; confirmed guest update completion; Start shortcut removal and remaining manual
+Full clean-guest workspace, keyboard and Windows-scale coverage; guest saved-output
+hashes; confirmed guest update completion; direct Start shortcut-directory inspection and remaining manual
 workflows for this exact candidate remain open. Same-version reinstall, registered
 Start launch, retained-project reopening, normal removal and saved-file presence
 passed December 10. Independent first-install sample editing, cancellation,

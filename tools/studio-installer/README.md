@@ -69,6 +69,32 @@ installed files, outputs or release acceptance. A signed-preview label is manife
 metadata, not an independent signature check. CI includes a checker specific to
 its own artifact hashes; do not substitute it for a local candidate's checker.
 
+### Saved-file preservation check
+
+Generate the standalone guest checker without modifying Studio's packaged bytes:
+
+```powershell
+node --test tools/studio-installer/saved-file-checks.test.mjs
+node tools/studio-installer/prepare-saved-file-checker.mjs <new-output-folder>/DD84-saved-file-checker.html
+```
+
+Before reinstall/removal, open it in a browser supporting local Web Crypto and
+select the disposable synthetic JSON/CSV files. Leave the previous baseline empty,
+check the files and save the baseline report separately. After the lifecycle
+operation, select that baseline and the same files, check again and save the
+comparison report. Missing, changed, renamed, unexpected, duplicate or unreadable
+files prevent an unchanged result. A failed or comparison report cannot become a
+baseline. Selections clear stale results, and controls are disabled during hashing.
+
+Reports include only filenames, sizes and SHA-256 fingerprints, not file contents
+or full paths. The page blocks network access and pins its script with CSP. It
+accepts 1–16 JSON/CSV files, up to 32 MiB each and 128 MiB total. Baseline reports
+are limited to 64 KiB. Preserve the trusted baseline and record the observation
+date independently if the guest clock is wrong. Recording a baseline alone is not
+a validation pass; comparing equal bytes does not validate calibration semantics
+or establish publisher identity or release readiness. CI ships this checker next
+to its release-file checker; neither requires installing guest development tools.
+
 ### Installer lifecycle
 
 The integration test refuses an existing Studio registration or shortcut. It

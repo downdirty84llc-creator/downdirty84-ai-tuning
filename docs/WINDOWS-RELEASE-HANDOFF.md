@@ -24,9 +24,17 @@ pre-install Explorer stall, restart and owner sign-in. The exact candidate's fir
 per-user installation and registered Start launch passed. Native synthetic
 edit/cancel/save/reopen, unsaved-note protection, review export, independent
 Notepad field inspection and normal exit also passed. The original 10 and working
-12 g/s at MAF 2000 Hz were preserved. This is scoped first-install acceptance;
-empty reopened Undo, OS details/updates, Windows scales and all-workspace coverage
-remain open. No developer dependencies or Guest Additions were installed.
+12 g/s at MAF 2000 Hz were preserved. Resumed checks independently verified
+Enterprise Evaluation 26H2 build 26300.9974 x64, disabled reopened Undo at Windows
+100%, and the synthetic scanner CSV's numeric/missing/invalid interval values.
+The original Windows 125% scale was restored. Only 100%/125% were available at
+1024 by 768; 150%/200% and full workspace/keyboard coverage remain open.
+KB5135566 (26300.10248) reached restart-required status; update completion is not
+verified. A new offline saved-file baseline/comparison checker is mounted, with
+guest acceptance pending owner completion of Edge setup. All 26 local
+distribution tests passed, including ten tests for this checker. No developer
+dependencies or Guest Additions were installed. Candidate runtime, Setup and ZIP
+bytes are unchanged.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its
@@ -181,7 +189,7 @@ of those exact bytes. No release was published during this review.
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
-| Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed, including edit/cancel/save/reopen, review protection/export, Notepad inspection and normal exit | Remaining native workspaces, installer-baseline Undo/OS details, exact signed artifacts, saved-output hashes and full recorded acceptance |
+| Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed, including edit/cancel/save/reopen, review protection/export, Notepad inspection and normal exit; installer Undo, OS details and scoped scanner CSV rendering also verified | Remaining native workspaces, update completion, exact signed artifacts, saved-output hashes and full recorded acceptance |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |

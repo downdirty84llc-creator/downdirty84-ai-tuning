@@ -26,8 +26,15 @@ save, verified save/reopen, review-note close protection, verified review export
 and normal exit passed. Notepad independently showed the exported `vm` note and
 2000 Hz 10-to-12 g/s change with simulation-only draft status. Both Documents
 files remained visible. No development tools, Guest Additions, customer files or
-physical interfaces were introduced. Empty reopened Undo, full OS build, Windows
-scale, updates and all-workspace coverage remain open for this clone. Control-tool
+physical interfaces were introduced. Resumed checks independently verified
+Enterprise Evaluation 26H2 build 26300.9974 x64, reopened values and disabled Undo
+at Windows 100%, and the synthetic scanner CSV's numeric/missing/invalid interval
+values. The original Windows scale was 125% and was restored after testing 100%.
+Only 100%/125% were available at 1024 by 768; 150%/200% and all-workspace coverage
+remain open. KB5135566 (26300.10248) reached restart-required status; update
+completion is unverified. The new offline saved-file checker is mounted, but its
+guest baseline/comparison/export checks await owner completion of Edge setup.
+Its ten tests and all 26 distribution tests passed locally. Control-tool
 interruptions did not establish a Studio defect. See the
 [first-install evidence](STUDIO-0.38.2-ACCEPTANCE.md#independent-installer-baseline-checks-december-10).
 
