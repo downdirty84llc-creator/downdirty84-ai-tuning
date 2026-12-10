@@ -1,12 +1,18 @@
 # Windows release handoff
 
-**0.38.3 is in candidate validation.** Updated-guest testing found permanent
+**0.38.3 is the current unsigned preview candidate.** Updated-guest testing found permanent
 unsaved-work warnings after log/report saves in 0.38.2. The repair separates
 full-review and segment save state and preserves protection for failed,
 canceled and superseded writes. See [0.38.3 acceptance](STUDIO-0.38.3-ACCEPTANCE.md)
-for the current scope; the 0.38.2 evidence below belongs to the earlier bytes.
+for exact hashes and scope. Packaged and installed save-state checks, native
+workflows, lifecycle tests, dependency audits and GitHub CI/Windows checks passed.
+The updated VM passed per-user installation, registered Start launch, native CSV
+review save/reopen with fingerprint verification and normal close without the
+false warning. This VM is reused, not a new clean-baseline acceptance. The owner
+chose to keep the preview unsigned on December 10; paid signing is deferred.
+The 0.38.2 evidence below belongs to the earlier bytes.
 
-Studio 0.38.2 is the latest unsigned Windows preview. Its
+Studio 0.38.2 was the preceding unsigned Windows preview. Its
 [acceptance record](STUDIO-0.38.2-ACCEPTANCE.md) records the dependency audit fixes,
 exact installer/ZIP hashes, passing local and GitHub tests, installer lifecycle
 checks, and observed VM installation, Start launch and retained-project reopening.
@@ -43,7 +49,7 @@ baseline afterward. Both synthetic project/review files were unchanged. The
 downloaded comparison independently reopened in Notepad with matching hashes and
 both unchanged statuses. Normal removal cleared the app entry (32 to 31 apps);
 direct inspection of the complete user Start Menu Programs directory showed no
-DD84 shortcut/folder. This installer clone is now uninstalled, with both files
+DD84 shortcut/folder. At that checkpoint the installer clone was uninstalled, with both files
 and reports retained. These results do not qualify every saved-output type.
 All 26 local distribution tests passed, including ten checker tests. CI passed
 on `2bad3b5`; Windows passed on unchanged attempt 2 after an initial installed
@@ -207,7 +213,7 @@ of those exact bytes. No release was published during this review.
 | Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed; installer Undo, scoped scanner CSV, updated build 26300.10248 and unchanged project/review hashes across removal verified | Remaining native workspaces, other output types, exact signed artifacts and full recorded acceptance |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
-| Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
+| Signing and distribution | Owner chose unsigned preview on December 10; [signing integration prepared](WINDOWS-SIGNING.md), no paid account created | If signing is resumed later: explicit approval, owner identity validation, public signing and acceptance of the signed bytes |
 | Customer download delivery | Local candidates and expiring CI preview artifacts; no published GitHub release | Stable approved delivery URL, exact artifact/checksum parity, fresh download and install acceptance |
 | Installer lifecycle | Exact 0.38.2 manual reinstall/removal and independent first-install sample passed; updated installer clone removal retained project/review hashes and removed its Start shortcut directory; earlier version-specific upgrade checks retained | Signed-candidate lifecycle, other saved-output types and each subsequent version pair |
 | Updating | Manual installer updates; no automatic updater; prior 0.37.0 to 0.37.1 record retained; 0.37.1 to 0.38.1 sample original/working values verified in guest | Other supported record types and version pairs; no unattended-update promise |
