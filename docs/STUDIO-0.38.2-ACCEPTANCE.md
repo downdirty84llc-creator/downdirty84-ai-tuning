@@ -384,6 +384,24 @@ in the evidence rather than described as a diagnosed fix.
 
 ## Remaining release gates
 
+Further portable testing after removal extracted the exact ZIP into a new
+`Downloads\New folder` in the updated installer clone. PREVIEW 0.38.2 launched,
+and the native picker reopened the retained project with its one MAF 2000 Hz
+10-to-12 g/s change and originals preserved. Importing the synthetic CSV,
+selecting RPM 0-to-1 seconds, saving `DD84-log-segment.json` with note `vm`,
+resetting to the full range and reopening the segment restored the range and
+note after CSV fingerprint verification and interval recalculation. The selected
+range retained two numeric readings and one missing duplicate-time cell.
+`DD84-log-inspection.json` also saved with verified contents and reopened after
+source verification and measurement recalculation.
+
+Closing then displayed **Close with unsaved work?** despite the saved/reopened
+reports. **Keep editing** retained the work. Source inspection confirmed that
+log, file-pair and difference reports never clear their unsaved flags after
+successful saves. This is a release usability defect; normal clean exit is not
+claimed for this workflow. The repair and its regression tests are tracked in
+[0.38.3 acceptance](STUDIO-0.38.3-ACCEPTANCE.md).
+
 Full clean-guest workspace, keyboard and additional Windows-scale coverage, other
 saved-output types and remaining manual workflows for this exact candidate remain
 open. The updated installer clone now has verified update completion, unchanged

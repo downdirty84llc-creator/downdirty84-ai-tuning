@@ -1,5 +1,11 @@
 # Windows release handoff
 
+**0.38.3 is in candidate validation.** Updated-guest testing found permanent
+unsaved-work warnings after log/report saves in 0.38.2. The repair separates
+full-review and segment save state and preserves protection for failed,
+canceled and superseded writes. See [0.38.3 acceptance](STUDIO-0.38.3-ACCEPTANCE.md)
+for the current scope; the 0.38.2 evidence below belongs to the earlier bytes.
+
 Studio 0.38.2 is the latest unsigned Windows preview. Its
 [acceptance record](STUDIO-0.38.2-ACCEPTANCE.md) records the dependency audit fixes,
 exact installer/ZIP hashes, passing local and GitHub tests, installer lifecycle

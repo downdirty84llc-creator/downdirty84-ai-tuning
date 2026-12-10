@@ -1,10 +1,10 @@
-# DD84 Calibration Studio — Windows preview 0.38.2
+# DD84 Calibration Studio — Windows preview 0.38.3
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
 
-Preview 0.38.2 refreshes the Windows packaging dependencies and retains the separate engine/transmission intake shortcuts introduced in 0.38.1. The isolated distribution tools install only the dependencies used by the NSIS/ZIP build; the unused Squirrel peer target is omitted. Earlier artifact hashes and manual acceptance remain specific to 0.38.1.
+Preview 0.38.3 clears unsaved-work warnings after verified file-pair, difference-report, log-review and segment saves. Full-log reviews and segment notes track their saves separately; canceled, failed, busy and superseded saves retain the warning. Reopened log reports become saved state only after their CSV fingerprint is verified. The 0.38.2 dependency refresh and separate engine/transmission intake shortcuts remain. Earlier artifact hashes and manual acceptance remain specific to their original versions.
 
 The first development target remains a reported 2020 Silverado 1500 5.3L. An optional reported transmission field and distinct ECM/TCM save filenames keep each module separate. Shortcuts never infer the installed controllers or platform. Existing V1 intakes remain readable. Current non-Global B T93 and T87A provider references explain OBD-based support without implying that a replacement or send-in purchase is required. A reported 6-speed/T93 mismatch withholds that route. See [target scope and identification gaps](../../docs/GM-2020-SILVERADO-53-TARGET.md).
 

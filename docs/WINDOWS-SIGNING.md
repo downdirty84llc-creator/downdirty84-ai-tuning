@@ -1,5 +1,10 @@
 # Studio Windows signing preparation
 
+**Owner decision, December 10, 2026:** keep the unsigned preview for now.
+Do not provision paid signing, create a subscription or submit identity on this
+authorization. The optional signing integration remains prepared for a later
+explicit decision; unsigned builds must continue to identify themselves as previews.
+
 Prepared November 21, 2026. **No signing account was provisioned, subscription
 purchased, certificate issued, identity submitted or Studio binary signed.**
 No signing certificate, Azure signing environment or signing CLI was configured
