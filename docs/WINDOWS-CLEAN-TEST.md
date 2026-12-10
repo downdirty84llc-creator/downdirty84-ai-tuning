@@ -5,8 +5,8 @@ reinstall, registered Start launch, retained-project reopening and normal remova
 in the original guest. All four synthetic Documents files remained visible after
 removal. That guest is now uninstalled; the independent portable clone remains
 saved. Guest saved-output hashes, updates, Windows scales, broader workspaces,
-direct Start shortcut-directory inspection and independent clean-baseline installer
-acceptance remain open. The offline checker on `DD84_CHECK_0382` passed inside
+direct Start shortcut-directory inspection and remaining installer-baseline checks
+remain open. The offline checker on `DD84_CHECK_0382` passed inside
 guest Edge for both exact Setup/ZIP hashes. Its downloaded report reopened in
 Notepad with both matching results. Start search no longer showed the registered
 shortcut; the remaining executable result pointed to the older Downloads portable
@@ -16,12 +16,20 @@ copy. The original guest session is saved with the report retained. See the
 For the independent first-install check, `DD84 Studio Installer Baseline 2026-12-10`
 (`37075a08-3083-4865-a7b2-0dd17c60e76f`) is a full copy of the pre-Studio snapshot,
 with an independent base VDI and exact 0.38.2 media mounted read-only. Both earlier
-VM sessions are saved. No installer acceptance is inferred from this preparation.
-The owner signed in, but Windows Explorer stalled before Studio installation.
-Save/resume preserved the session without clearing the stall; independent
-installer acceptance remains blocked by the guest environment.
-After a stalled normal shutdown request, only this disposable clone was reset.
-Windows returned to its lock screen and requires owner sign-in again.
+VM sessions are saved. Explorer initially stalled before Studio installation;
+save/resume and pause/resume did not clear it. After a stalled normal shutdown
+request, only this disposable clone was reset. The owner signed in again and
+Explorer responded. The exact Setup then completed its first per-user installation
+without observed elevation. Its registered Start shortcut launched the branded
+**PREVIEW 0.38.2** home. Synthetic edit (10 to 12, original preserved), canceled
+save, verified save/reopen, review-note close protection, verified review export
+and normal exit passed. Notepad independently showed the exported `vm` note and
+2000 Hz 10-to-12 g/s change with simulation-only draft status. Both Documents
+files remained visible. No development tools, Guest Additions, customer files or
+physical interfaces were introduced. Empty reopened Undo, full OS build, Windows
+scale, updates and all-workspace coverage remain open for this clone. Control-tool
+interruptions did not establish a Studio defect. See the
+[first-install evidence](STUDIO-0.38.2-ACCEPTANCE.md#independent-installer-baseline-checks-december-10).
 
 December 9: independent portable **0.38.2** first launch passed in
 a full clone of the pre-Studio baseline, with no prior Studio installation or

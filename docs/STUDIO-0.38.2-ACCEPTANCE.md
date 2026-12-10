@@ -212,7 +212,7 @@ copy. This distinguishes that retained executable from the removed installed
 shortcut; direct inspection of the Start shortcut directory remains unperformed.
 The original VM session was saved successfully with the report retained inside it.
 
-## Independent installer baseline preparation, December 10
+## Independent installer baseline checks, December 10
 
 Created `DD84 Studio Installer Baseline 2026-12-10`
 (`37075a08-3083-4865-a7b2-0dd17c60e76f`) as a full clone of the offline
@@ -224,9 +224,7 @@ remained in `saved` state. No existing snapshot was restored or discarded.
 
 The new guest has 8 GiB RAM, three CPUs, NAT, disabled clipboard/drag-and-drop,
 no host shares or USB filters, and separate read-only synthetic-fixture and
-`DD84_CHECK_0382` DVDs. Preparation does not establish installation acceptance:
-the clean guest still needs its first interactive 0.38.2 installation and remaining
-workflows. Preparation evidence is retained under the workspace parent's
+`DD84_CHECK_0382` DVDs. Preparation evidence is retained under the workspace parent's
 `outputs/studio-release-2026-12-10/`. The [Oracle clone documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html)
 and installed 7.2.22 command help were checked for the full-copy procedure.
 
@@ -236,18 +234,68 @@ displayed **Not Responding**. Saving and resuming the VM preserved the signed-in
 session but did not clear the Explorer stall. Pause/resume and a normal ACPI
 shutdown request also failed to produce a responsive desktop or observed
 shutdown. The disposable installer clone was then reset to restart Windows and
-returned to the lock screen; owner sign-in is needed again.
-This is a test-environment blocker, not an observed Studio failure or a passed
-first-install test. The baseline and prior two VM sessions remain preserved;
-no security settings changed and no additional software was installed.
+returned to the lock screen. These stalls occurred before Studio installation;
+they do not establish a Studio failure. The owner then signed in again, Explorer
+responded, and testing resumed without development tools or Guest Additions.
+
+The exact Setup from `E:\` (`DD84_CHECK_0382`) completed its first interactive
+installation in this clone. The default **Only for me (DD84Test)** scope was
+retained; no elevation prompt was observed. The green DD84 branded completion
+page confirmed installation and closed normally. Start search displayed the
+registered **DD84 Calibration Studio** app, which launched the branded home
+showing **PREVIEW 0.38.2**, with Studio view size 100%.
+
+The following first-install sample checks passed through the native guest UI:
+
+- Created the six-parameter synthetic sample and edited MAF 2000 Hz from 10 to
+  12 g/s. Original 10, working 12 and +2 (20.00%) were visible; other visible MAF
+  rows remained unchanged.
+- Canceled the native project save. Studio explicitly reported **Save canceled.
+  No file was written; your work is still open.** Retried into Documents as
+  `DD84-project.json`; Studio reported **File contents verified**.
+- Reopened that file through the native picker. Original 10, working 12 and the
+  20% difference persisted. Review showed one changed value in one parameter,
+  originals preserved and simulation-only status. Empty Undo was not separately
+  inspected in this clone.
+- Entered note `vm`. Alt+F4 displayed **Close with unsaved work?**. **Keep editing**
+  returned to the project and the note remained visible.
+- Exported `Documents\DD84-review-draft.json` through the native save dialog.
+  Studio reported verified contents and then exited normally with Alt+F4, without
+  an unsaved-work warning. Explorer showed both saved JSON files afterward.
+- Opened the new review using Explorer's **Edit in Notepad**. Visible fields
+  included `DD84_STUDIO_REVIEW_V2`, `SIMULATION_ONLY`, `LOCAL_DRAFT_NOT_RELEASED`,
+  `SIM-ECM-01`, `DD84_SIM_DEFINITIONS_V1`, note `vm`, `Airflow.MAF.Curve`, index 0,
+  coordinate 2000, before 10, after 12 and unit g/s. Notepad reported 3,155
+  characters, UTF-8 and LF. This is independent visual field inspection, not a
+  full saved-output hash validation.
+
+VirtualBox's Soft Keyboard supplied the scoped keyboard checks because direct
+guest input was intermittent. A computer-control connection restart and blank
+guest display interrupted the review test; the display recovered on keyboard
+input with the project intact. No Studio regression was established in these
+completed paths. The subsequent OS-version inspection was interrupted by another
+control-tool error; this clone's full Windows build, display scale and update
+completion remain unverified. Do not inherit the portable clone's OS result or
+infer the full build from a desktop watermark. Guest timestamps are unreliable;
+this record uses the client observation date, December 10.
+
+The first-install sample workflow passed within the scope above. Full release
+acceptance remains open. The prior two VM sessions and original baseline remain
+preserved; no security settings changed, and no customer files or vehicle
+interfaces were introduced. Local observations are retained in
+`outputs/studio-release-2026-12-10/installer-baseline-acceptance-0.38.2.json`.
+The installer VM session was saved successfully with Studio closed and both
+synthetic files retained; the other two VM sessions remain saved.
 
 ## Remaining release gates
 
-Full clean-guest workspace, keyboard and Windows-scale coverage; independent
-clean-baseline installer acceptance for this candidate; guest saved-output hashes;
-confirmed guest update completion; Start shortcut removal and remaining manual
+Full clean-guest workspace, keyboard and Windows-scale coverage; remaining
+installer-baseline checks, including reopened Undo and OS details; guest saved-output
+hashes; confirmed guest update completion; Start shortcut removal and remaining manual
 workflows for this exact candidate remain open. Same-version reinstall, registered
 Start launch, retained-project reopening, normal removal and saved-file presence
+passed December 10. Independent first-install sample editing, cancellation,
+save/reopen, review protection/export, Notepad inspection and normal exit also
 passed December 10. Earlier version-specific checks are retained separately.
 
 Publisher signing is not configured. A signed candidate must be built and tested

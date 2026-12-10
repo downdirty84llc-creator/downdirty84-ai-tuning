@@ -10,8 +10,8 @@ protection, review export/Notepad inspection and normal exit. It is not a final
 customer release. December 10 passed the exact candidate's manual same-version
 reinstall, Start launch, retained-project reopening and normal Windows removal.
 All four synthetic Documents files remained afterward. The original guest is now
-uninstalled; the independent portable clone remains saved. Signing, independent
-clean-baseline installer acceptance, guest saved-output hashes/updates, direct Start shortcut inspection,
+uninstalled; the independent portable clone remains saved. Signing, remaining
+installer-baseline checks, guest saved-output hashes/updates, direct Start shortcut inspection,
 full workspace and Windows-scale coverage, and remaining manual workflows are open.
 The offline checker passed inside guest Edge for both exact Setup/ZIP hashes;
 its saved JSON report reopened in Notepad with both matching results. Start search
@@ -19,13 +19,14 @@ no longer showed the installed shortcut; its remaining executable result was the
 older portable copy in Downloads. The original VM session is saved with that
 report retained. See the acceptance record for scoped evidence and the guest-clock
 limitation.
-An independent installer VM, `DD84 Studio Installer Baseline 2026-12-10`, is
-prepared from the pre-Studio snapshot with the exact candidate mounted read-only.
-Its first interactive install is still pending; this preparation is not a test pass.
-After owner sign-in, Windows Explorer became unresponsive before Studio ran.
-The guest environment must recover before that test can continue.
-Its subsequent recovery restart reached Windows sign-in; installation is still
-unperformed and requires the owner to sign in again.
+The independent `DD84 Studio Installer Baseline 2026-12-10` recovered after its
+pre-install Explorer stall, restart and owner sign-in. The exact candidate's first
+per-user installation and registered Start launch passed. Native synthetic
+edit/cancel/save/reopen, unsaved-note protection, review export, independent
+Notepad field inspection and normal exit also passed. The original 10 and working
+12 g/s at MAF 2000 Hz were preserved. This is scoped first-install acceptance;
+empty reopened Undo, OS details/updates, Windows scales and all-workspace coverage
+remain open. No developer dependencies or Guest Additions were installed.
 
 Studio 0.38.1 added separate Silverado
 engine/transmission intake starters and current provider guidance. Its
@@ -180,7 +181,7 @@ of those exact bytes. No release was published during this review.
 |---|---|---|
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
-| Clean-machine first launch and workflow | 0.37.1 initial install/sample passed; 0.38.1 upgrade, values, ECM/TCM intake, review export, reinstall/removal and portable project/intake reopening after removal passed in the same isolated guest | Independent portable first launch from baseline, remaining native workspaces, exact signed artifacts, guest hashes and full recorded acceptance |
+| Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed, including edit/cancel/save/reopen, review protection/export, Notepad inspection and normal exit | Remaining native workspaces, installer-baseline Undo/OS details, exact signed artifacts, saved-output hashes and full recorded acceptance |
 | Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Unsigned installer plus ZIP; explicit [signing integration prepared](WINDOWS-SIGNING.md), no account/certificate yet | Recurring-cost approval, owner identity validation, actual public signing and signed-candidate acceptance |
