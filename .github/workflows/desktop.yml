@@ -38,6 +38,20 @@ jobs:
             ${{ runner.temp }}/dd84-native-*/native-workflow-*.json
           if-no-files-found: error
           retention-days: 14
+      - name: Check keyboard navigation and focus at 100–200% zoom
+        run: node scripts/test-native-accessibility.mjs products/dd84-desktop/dist/DD84-Calibration-Studio-win32-x64/DD84-Calibration-Studio.exe
+        working-directory: .
+        env:
+          DD84_NATIVE_OUTPUT: ${{ runner.temp }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DD84-keyboard-acceptance
+          path: |
+            ${{ runner.temp }}/dd84-accessibility-*/accessibility.json
+            ${{ runner.temp }}/dd84-accessibility-*/*.png
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify learning saves and CSV comparison reopening
         run: node scripts/test-native-learning.mjs products/dd84-desktop/dist/DD84-Calibration-Studio-win32-x64/DD84-Calibration-Studio.exe
         working-directory: .
@@ -116,5 +130,6 @@ jobs:
             ${{ runner.temp }}/dd84-installer-*/dd84-native-*/native-workflow-*.json
             ${{ runner.temp }}/dd84-installer-*/dd84-learning-*/learning-*.json
             ${{ runner.temp }}/dd84-installer-*/dd84-save-state-*/save-state-*.json
+            ${{ runner.temp }}/dd84-installer-*/dd84-accessibility-*/accessibility.json
           if-no-files-found: error
           retention-days: 14

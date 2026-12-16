@@ -1,8 +1,10 @@
-# DD84 Calibration Studio — Windows preview 0.38.3
+# DD84 Calibration Studio — Windows preview 0.38.4
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
+
+Preview 0.38.4 keeps keyboard focus in view when a message appears or the window changes size. Use **Tab** and **Shift+Tab** to move between fields. In a calibration table, Tab commits the current value and moves to the next cell. Use **Ctrl+Plus** or **Ctrl+Minus** to adjust the view, and **Ctrl+0** to reset it.
 
 Preview 0.38.3 clears unsaved-work warnings after verified file-pair, difference-report, log-review and segment saves. Full-log reviews and segment notes track their saves separately; canceled, failed, busy and superseded saves retain the warning. Reopened log reports become saved state only after their CSV fingerprint is verified. The 0.38.2 dependency refresh and separate engine/transmission intake shortcuts remain. Earlier artifact hashes and manual acceptance remain specific to their original versions.
 
@@ -34,8 +36,8 @@ Preview 0.29 adds **Troubleshooting → Compare measured differences and record 
 
 The Windows preview is prepared in two forms: an installer and a portable ZIP.
 
-- **Installer:** use the verified `DD84-Calibration-Studio-0.37.1-Windows-x64-preview-Setup.exe`, install for your current Windows account, then open **DD84 Calibration Studio** from the Start menu.
-- **Portable ZIP:** extract `DD84-Calibration-Studio-0.37.1-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
+- For a Start menu shortcut, run `DD84-Calibration-Studio-0.38.4-Windows-x64-preview-Setup.exe` for your current Windows account. Open **DD84 Calibration Studio** from Start.
+- For portable use, extract `DD84-Calibration-Studio-0.38.4-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
 
 Check the filename and SHA-256 against the supplied distribution manifest before
 launching. Neither form requires Node on the target computer. Both are **unsigned
@@ -52,7 +54,7 @@ Use the workflow below that matches your task. Each panel stores a separate kind
 
 Save actions open a Windows dialog, then show **Saved**, **Save canceled** or **Save failed** in the pinned status area. A successful save flushes and checks the complete JSON contents before replacing the destination. Cancellation writes nothing; a write or verification failure leaves an existing destination intact. A changed destination detected during preparation is rejected. The bridge accepts bounded DD84 JSON records only and refuses native tune extensions. Choose a different name to keep an older JSON copy.
 
-Only one save can run at a time, and normal closing is blocked while its dialog or disk write is pending. Wait for the result, then close again. Saving captures a copy of that panel at the time of the request; later edits and other panels need separate saves. Panel unsaved-work warnings remain conservative, including after a successful save. If inputs change while a report is being prepared, its existing validation may cancel that export; finish your edits and save again.
+Wait for the current save to finish before closing Studio or starting another save. A verified save covers that record as it was when you chose Save. Later edits and work in other panels still need separate saves. If validation cancels a report because its inputs changed, finish your edits and save again.
 
 These safeguards are not crash recovery, autosave or a power-loss guarantee. A force-quit or disconnected drive can leave a temporary file; keep your source files and backups. Browser development previews retain an explicitly unconfirmed download fallback.
 
