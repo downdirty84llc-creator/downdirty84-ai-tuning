@@ -1,8 +1,18 @@
-# DD84 Calibration Studio — Windows preview 0.37.1
+# DD84 Calibration Studio — Windows preview 0.38.5
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
+
+Preview 0.38.5 keeps the editor heading below the status message when you click **New sample project** or open a saved project. Studio also keeps keyboard focus in view when a message appears or the window changes size. Use **Tab** and **Shift+Tab** to move between fields. In a calibration table, Tab commits the current value and moves to the next cell. Use **Ctrl+Plus** or **Ctrl+Minus** to adjust the view, and **Ctrl+0** to reset it.
+
+Preview 0.38.3 clears unsaved-work warnings after verified file-pair, difference-report, log-review and segment saves. Full-log reviews and segment notes track their saves separately; canceled, failed, busy and superseded saves retain the warning. Reopened log reports become saved state only after their CSV fingerprint is verified. The 0.38.2 dependency refresh and separate engine/transmission intake shortcuts remain. Earlier artifact hashes and manual acceptance remain specific to their original versions.
+
+The first development target remains a reported 2020 Silverado 1500 5.3L. An optional reported transmission field and distinct ECM/TCM save filenames keep each module separate. Shortcuts never infer the installed controllers or platform. Existing V1 intakes remain readable. Current non-Global B T93 and T87A provider references explain OBD-based support without implying that a replacement or send-in purchase is required. A reported 6-speed/T93 mismatch withholds that route. See [target scope and identification gaps](../../docs/GM-2020-SILVERADO-53-TARGET.md).
+
+Preview 0.38 adds **Device & vehicle setup**. Prepare a separate GM intake for each engine or transmission controller, identify Global A/Global B and the exact part/software IDs, and see a candidate external service reference. Model year, a reported service or completed checklist never enables DD84 vehicle access. Save/reopen the intake locally, or save a support summary containing only fixed selections (no typed text, identifiers or source files). Imported claims are recalculated. USB board failures now show scoped troubleshooting steps. See the [research and hardware release plan](../../docs/DEVICE-CUSTOMER-RESEARCH-2026-12-02.md).
+
+The new source needs its own packaged/native acceptance. The separate 0.37.1 clean-machine campaign does not qualify this revision. Real GM unlocking, native HPT/Holley writing and ECU flashing remain unavailable.
 
 Preview 0.37 adds **Calibration project recovery** above the workspaces. Enable it on a suitable computer to keep one local copy of committed project values and the project review note. After reopening, choose **Restore recovered project** or **Discard stored recovery copy**; current work is never replaced automatically. Restored projects require normal saving and source rechecks. Recovery is off by default, is not uploaded and does not include native source files, other workspaces, comparison notes, undo history or uncommitted cell text. The Windows app flushes and verifies the copy in its own application data folder. A failed update stays visible; the previous valid copy is retained. Use **Turn off recovery and delete its copy** to clear those stored contents. Keep ordinary project and review files as backups.
 
@@ -24,13 +34,27 @@ Preview 0.30 adds **Recheck earlier/later source** inside saved measured reviews
 
 Preview 0.29 adds **Troubleshooting → Compare measured differences and record the outcome**. Select earlier/later HP Tuners or Holley CSV exports, choose time windows and optional channel filters, fingerprint the corresponding tunes, and document the changes and reported result. Build the review, then save the troubleshooting case. The same JSON opens on the web and can be attached to its matching job. See [the measured-review guide](../../docs/MEASURED-REVIEWS.md) for supported exports, calculations and limitations.
 
-Extract the entire `DD84-Calibration-Studio-win32-x64` folder and run `DD84-Calibration-Studio.exe` inside it. Keep supporting files together. Node is not required on the target computer. This is an unsigned portable development preview, not a signed installer; do not bypass Windows security warnings.
+The Windows preview is prepared in two forms: an installer and a portable ZIP.
+
+- For a Start menu shortcut, run `DD84-Calibration-Studio-0.38.5-Windows-x64-preview-Setup.exe` for your current Windows account. Open **DD84 Calibration Studio** from Start.
+- For portable use, extract `DD84-Calibration-Studio-0.38.5-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
+
+Check the filename and SHA-256 against the supplied distribution manifest before
+launching. Neither form requires Node on the target computer. Both are **unsigned
+development previews**; if Windows blocks one, record the message and stop rather
+than bypassing the warning. Clean-Windows acceptance and public signing are still
+pending. Use the [Windows release handoff](../../docs/WINDOWS-RELEASE-HANDOFF.md)
+for the exact candidate and remaining tests.
+
+Keep saved projects, reports and original tune/log files in a separate documents
+folder. Installer updates are manual: close Studio before installing an approved
+new version. The app does not automatically download or install updates.
 
 Use the workflow below that matches your task. Each panel stores a separate kind of record; saving one panel does not save the others. Retain source HPT, HPL and CSV files separately. Evidence reports contain fingerprints and notes, not backups of those source files.
 
 Save actions open a Windows dialog, then show **Saved**, **Save canceled** or **Save failed** in the pinned status area. A successful save flushes and checks the complete JSON contents before replacing the destination. Cancellation writes nothing; a write or verification failure leaves an existing destination intact. A changed destination detected during preparation is rejected. The bridge accepts bounded DD84 JSON records only and refuses native tune extensions. Choose a different name to keep an older JSON copy.
 
-Only one save can run at a time, and normal closing is blocked while its dialog or disk write is pending. Wait for the result, then close again. Saving captures a copy of that panel at the time of the request; later edits and other panels need separate saves. Panel unsaved-work warnings remain conservative, including after a successful save. If inputs change while a report is being prepared, its existing validation may cancel that export; finish your edits and save again.
+Wait for the current save to finish before closing Studio or starting another save. A verified save covers that record as it was when you chose Save. Later edits and work in other panels still need separate saves. If validation cancels a report because its inputs changed, finish your edits and save again.
 
 These safeguards are not crash recovery, autosave or a power-loss guarantee. A force-quit or disconnected drive can leave a temporary file; keep your source files and backups. Browser development previews retain an explicitly unconfirmed download fallback.
 

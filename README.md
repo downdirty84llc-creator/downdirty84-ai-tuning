@@ -2,15 +2,18 @@
 
 Customers can now explicitly attach saved troubleshooting cases to their jobs, and the shop can review immutable snapshots alongside internal notes. See the [case-sharing workflow and verification](docs/JOB-TROUBLESHOOTING.md). Windows Studio 0.28 case files are compatible.
 
-Windows Studio **0.37** is an unsigned development preview. Its local project recovery and native save/reopen acceptance are recorded in [the exact-candidate results](docs/STUDIO-0.37-ACCEPTANCE.md). Use the [Windows release handoff](docs/WINDOWS-RELEASE-HANDOFF.md) to complete the remaining clean-machine and distribution checks. Native HPT/Holley writing and vehicle flashing are not available.
+**DD84 Calibration Studio 0.38.5** is an unsigned Windows x64 preview. Follow the
+[Windows quick-start guide](docs/STUDIO-PREVIEW-QUICKSTART.md) to choose a
+per-user installer with a Start menu shortcut or the portable ZIP, check the
+files locally and try the sample project. The preview supports local evidence
+review and defined calibration drafts. Native HPT/Holley writing, HPL sample
+decoding and vehicle flashing remain unavailable.
 
-The [November 20 measured-case acceptance](docs/STUDIO-0.37-MEASURED-ACCEPTANCE.md) verifies native source rechecks, case revisions, comparison exports and byte-identical reopening on that same preview. Windows CI now repeats the packaged measured-case workflow.
-
-Studio now has a per-user **Windows installer with a Start menu shortcut**, plus
-the portable ZIP. The [distribution acceptance](docs/STUDIO-0.37-INSTALLER-ACCEPTANCE.md)
-records the exact artifacts and install/reinstall/removal checks. Both remain
-unsigned previews. [Build instructions](tools/studio-installer/README.md).
-Customers can follow the [Windows quick-start guide](docs/STUDIO-PREVIEW-QUICKSTART.md).
+The [0.38.5 test record](docs/STUDIO-0.38.5-ACCEPTANCE.md) lists the exact
+package hashes, mouse and keyboard checks, and saved-file tests.
+See the [Windows release handoff](docs/WINDOWS-RELEASE-HANDOFF.md) for remaining
+clean-machine and delivery checks and the [build instructions](tools/studio-installer/README.md)
+to create a new package.
 
 > **Status: implementation available; deployment verification required.** With
 > payment credentials, account verification and delivery checks completed, payment creates a job,

@@ -29,7 +29,9 @@ export async function testNativeWorkflows({app,page,output,saveTo}){
   await page.locator('#original-file').setInputFiles(originalFile);await page.locator('#final-file').setInputFiles(finalFile);
   await page.locator('#pair-save:enabled').waitFor();
   const pairFile=await saved('native-workflow-pair.json','#pair-save',pair);
-  accept();await page.locator('#pair-open').setInputFiles(pairFile);await page.locator('#pair-status').filter({hasText:'Case opened'}).waitFor();assert(await page.locator('#pair-save').isDisabled());
+  // A confirmed save is clean: no discard dialog is expected on reopening.
+  // Do not leave a one-shot handler attached to consume a later log dialog.
+  await page.locator('#pair-open').setInputFiles(pairFile);await page.locator('#pair-status').filter({hasText:'Case opened'}).waitFor();assert(await page.locator('#pair-save').isDisabled());
   await page.locator('#original-file').setInputFiles(originalFile);await page.locator('#final-file').setInputFiles(finalFile);await page.locator('#pair-save:enabled').waitFor();
   await saved('native-workflow-pair-reopened.json','#pair-save',pair);
   const differences='"Synthetic table","Synthetic description"\n"deg","0","0","rpm"\n"0","2","0"\n"0","-3","1"\n"load"\n';

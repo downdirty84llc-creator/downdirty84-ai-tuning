@@ -1,5 +1,6 @@
 // Headless, local-only regression checks. API requests are synthetic route mocks.
 import assert from 'node:assert/strict';
+import {testVehicleReadiness} from './test-vehicle-readiness.mjs';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -37,6 +38,33 @@ const visible=async locator=>assert(await locator.isVisible());
 const text=async(locator,pattern)=>{await locator.filter({hasText:pattern}).first().waitFor({state:'visible'});};
 const noOverflow=async page=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Viewport overflows');
 try{
+  // At 125% Windows scaling, a 1024 x 768 guest left this much room for Studio.
+  // Start each path without a project so both sticky bars grow after activation.
+  const clipped=[];
+  for (const action of ['new','open']) {
+    const pointer=await browser.newPage({viewport:{width:806,height:530},deviceScaleFactor:1.25});
+    await pointer.goto(origin+'/studio/');
+    await pointer.locator('#nav-open').click();
+    if (action==='new') await pointer.locator('#new').click();
+    else {
+      const chooser=pointer.waitForEvent('filechooser');
+      await pointer.locator('#open').click();
+      await (await chooser).setFiles({name:'DD84-project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sample()))});
+    }
+    await pointer.locator('#message-row').waitFor();
+    // Observe after ResizeObserver and the focus adjustment, without triggering another scroll.
+    await pointer.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+    const bounds=await pointer.locator('#edit-title').evaluate(heading=>{
+      const {top,bottom}=heading.getBoundingClientRect();
+      return {focused:document.activeElement===heading,top,bottom,
+        barBottom:document.querySelector('#message-row').getBoundingClientRect().bottom,height:innerHeight};
+    });
+    if (!bounds.focused || bounds.top<bounds.barBottom || bounds.bottom>bounds.height) clipped.push({action,...bounds});
+    await pointer.close();
+  }
+  assert.deepEqual(clipped,[],'Pointer navigation must reveal the full edit heading below the status bar');
+  ok('New and Open reveal the edit heading after a pointer click on a small display');
+
   const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/studio/');await page.locator('[data-workspace=home] h1').waitFor();
   assert.equal(await page.locator('[data-workspace]:visible').count(),1);
@@ -65,6 +93,7 @@ try{
   await page.locator('#trouble-open').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"format":"unknown"}')});await text(page.locator('.troubleshooting [role=status]'),/Could not open/);assert.equal(await page.locator('#trouble-vehicle').inputValue(),expected.context.vehicle);ok('troubleshooting save/reopen, mismatch, replacement cancellation and invalid-file preservation');
   await page.locator('#trouble-open').setInputFiles({name:'forged.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...blankCase(),assessment:{status:'READY_FOR_HUMAN_REVIEW'},sources:[{url:'javascript:alert(1)'}]}))});await text(page.locator('.trouble-status'),/More evidence needed/);assert.equal(await page.locator('.troubleshooting a[href^="javascript"]').count(),0);ok('saved claims cannot replace the recalculated evidence assessment');
   await page.setViewportSize({width:700,height:550});await noOverflow(page);await page.locator('#workspace-navigation [data-page=home]').click();await page.screenshot({path:path.join(output,'studio-small.png'),fullPage:true});assert.deepEqual(errors,[]);ok('desktop minimum window and all workspace modules load without runtime errors');
+  await testVehicleReadiness(page,ok);
   await page.close();
 
   const web=await browser.newPage({viewport:{width:1280,height:900}}),webErrors=[];web.on('pageerror',e=>webErrors.push(e.message));

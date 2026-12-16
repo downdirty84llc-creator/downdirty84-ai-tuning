@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 export const workspaceNames = Object.freeze({home:'Home',projects:'Calibration projects',logs:'Recorded logs',
-  comparisons:'Tune comparisons',learning:'Learning evidence',device:'Device bench',help:'Help & file guide',troubleshoot:'Troubleshooting'});
+  comparisons:'Tune comparisons',learning:'Learning evidence',device:'Device & vehicle setup',help:'Help & file guide',troubleshoot:'Troubleshooting'});
 
 // Switching a workspace only changes presentation. Loaded files, edits and save
 // guards remain owned by their existing modules, including while hidden.

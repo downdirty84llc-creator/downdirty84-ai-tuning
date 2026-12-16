@@ -9,7 +9,7 @@ export const runtimeFiles = [
   'projectRecovery.mjs', 'projectRecoveryUI.mjs', 'projectRecovery.cjs',
   'INDEPENDENT_SYSTEM.md', 'PARAMETER_PROJECT.md', 'README.md',
   'REAL_PARAMETER_DRAFTS.md', 'RELEASE_CHECKLIST.md',
-  'bench.mjs', 'benchUI.mjs', 'benchWorker.mjs', 'board.cjs', 'boardUI.mjs',
+  'vehicleReadiness.mjs', 'vehicleReadinessUI.mjs', 'bench.mjs', 'benchUI.mjs', 'benchWorker.mjs', 'board.cjs', 'boardUI.mjs',
   'closeGuard.cjs', 'differences.mjs', 'differencesUI.mjs',
   'filePair.mjs', 'filePairUI.mjs', 'index.html', 'learning.mjs', 'learningUI.mjs', 'learningMeasurements.mjs',
   'learningComparison.mjs', 'learningComparisonUI.mjs',

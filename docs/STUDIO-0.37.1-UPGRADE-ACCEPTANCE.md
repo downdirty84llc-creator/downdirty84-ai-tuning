@@ -49,6 +49,38 @@ This was a native input/dialog test using both mouse and keyboard. It did not
 manually repeat CSV rechecking or log-window comparison export; those remain
 covered by the separately identified automated Windows harness.
 
+### Follow-up: native CSV rechecks and comparison export
+
+Later November 30, reopened the saved case in the same exact 0.37.1 runtime,
+using another isolated test profile. Rechecked both original synthetic CSVs
+through real Windows Open dialogs. The source fingerprints matched, and the
+displayed counts were recomputed. Selected the before/final stages, RPM and
+independent full-recording windows (0-4 seconds and 10-14 seconds).
+
+Built the comparison with an explicit synthetic-test note, saved it through the
+native Save dialog and reopened it through Open. Studio reported that the case
+and checked CSVs matched and all summaries were recomputed; the note remained.
+The application then closed normally without a false unsaved-work warning.
+
+| RPM summary | Before | After |
+|---|---|---|
+| Rows / numeric / missing / nonnumeric | 5 / 3 / 1 / 1 | 4 / 3 / 1 / 0 |
+| Minimum / maximum | 0 / 2000 | 1100 / 2200 |
+| Duplicate timestamps | 1 | 0 |
+
+Independent Node verification compared the complete saved JSON with a comparison
+rebuilt from the case and both source CSVs, and separately asserted the counts,
+extrema and duplicate timestamps. All passed with exit 0. The 18,758-byte
+`manual-csv-comparison.json` SHA-256 is
+`e297860928a02f4fb241bdcb0756323d284e39f4b56e188eb0b9fcf257bda933`.
+The case and runtime hashes above remain unchanged.
+
+This closes the scoped development-PC native CSV recheck/comparison save/reopen
+path. It does not establish matched vehicle conditions, a performance gain,
+automatic learning, full keyboard accessibility or clean-Windows acceptance.
+`learningReady`, `automaticApplication` and `operatingConditionsMatched` remained
+false.
+
 ## Actual 0.37.0 to 0.37.1 upgrade
 
 Added `scripts/test-studio-upgrade.mjs`. It refuses an existing Studio
@@ -104,6 +136,8 @@ Local proof and synthetic files are under
 
 - `keyboard-proof.json`, `keyboard-project.json`, `keyboard-review.json`.
 - `manual-learning-proof.json`, `manual-learning-case.json`.
+- `manual-csv-proof.json`, `manual-csv-comparison.json`, `manual-csv-reopen.png`
+  and the independent `verify-native-csv.mjs` verification script.
 - `dd84-upgrade-NfFJum/upgrade-proof.json` and its baseline/recovered records.
 
 All test Studio windows exited. The test installation and Start menu registration

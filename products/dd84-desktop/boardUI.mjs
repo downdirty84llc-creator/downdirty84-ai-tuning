@@ -1,4 +1,5 @@
 import {saveJson} from './saveFileUI.mjs';
+import {boardFailureHelp} from './vehicleReadiness.mjs';
 const section = document.createElement('section');
 section.id = 'board-workspace';
 section.innerHTML = '<h2>DD84 test board</h2><p>USB bench connection · No vehicle access</p><button id="board-refresh">Find board</button> <select id="board-port" aria-label="DD84 serial port"></select> <button id="board-probe" disabled>Test DD84 board</button><p id="board-result" role="status">Connect the FRDM-A-S32K344 by USB.</p>';
@@ -25,8 +26,8 @@ refresh.onclick = async () => {
     for (const port of await window.dd84Board.list()) {
       const option = document.createElement('option'); option.value = option.textContent = port; ports.append(option);
     }
-    result.textContent = ports.length ? 'Select the board port, then test its connection.' : 'No NXP OpenSDA board detected.';
-  } catch (e) { result.textContent = e.message; }
+    result.textContent = ports.length ? 'Select the board port, then test its connection.' : 'No NXP OpenSDA board detected. '+boardFailureHelp();
+  } catch (e) { result.textContent = `${e.message} ${boardFailureHelp(e.message)}`; }
   finally { refresh.disabled = false; probe.disabled = !ports.length; }
 };
 probe.onclick = async () => {
@@ -37,7 +38,7 @@ probe.onclick = async () => {
     const identity = await window.dd84Board.probe(ports.value);
     if(identity.capabilities.includes('can-loopback')){testedPort=ports.value;loop.disabled=false;}
     result.textContent = `Handshake passed: ${identity.board} · Firmware ${identity.firmware} · ${identity.protocol}. Bench only; this is a compatibility check, not device authentication.`;
-  } catch (e) { result.textContent = e.message; }
+  } catch (e) { result.textContent = `${e.message} ${boardFailureHelp(e.message)}`; }
   finally { refresh.disabled = ports.disabled = false; probe.disabled = !ports.length; }
 };
 loop.onclick = async () => {
@@ -51,7 +52,7 @@ loop.onclick = async () => {
     detail.textContent='INTERNAL LOOPBACK TEST DATA — not vehicle data\nDoes not validate CAN wiring or the transceiver.\nTimes are software observation times since test start.\n\nSequence | CAN ID | Time (ms) | Payload\n'+
       report.frames.map(f=>`${f.sequence} | 0x${f.id.toString(16)} | ${(f.timestampTicks/report.tickHz*1000).toFixed(3)} | ${f.data}`).join('\n');
     save.disabled=false;
-  }catch(e){result.textContent=e.message;}
+  }catch(e){result.textContent=`${e.message} ${boardFailureHelp(e.message)}`;}
   finally{refresh.disabled=probe.disabled=ports.disabled=false;loop.disabled=testedPort!==ports.value;}
 };
 save.onclick = () => {
