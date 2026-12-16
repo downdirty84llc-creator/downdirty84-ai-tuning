@@ -66,6 +66,6 @@ To repeat the scale checks, run `node scripts/test-native-accessibility.mjs <pat
 
 ## Remaining acceptance
 
-The [clean Windows test](WINDOWS-CLEAN-TEST.md) needs owner sign-in. A fresh linked clone has the verified disc `DD84_CHECK_0384` and the synthetic test disc. No clean-machine result is claimed for these bytes. Repeat the native dialogs, Start launch and removal on a clean guest and the portable workflow on a separate clean baseline. Older manual results remain specific to [0.38.3](STUDIO-0.38.3-ACCEPTANCE.md) and earlier builds.
+The [clean Windows test](WINDOWS-CLEAN-TEST.md) reached the desktop after owner sign-in. Explorer showed `DD84_SYNTHETIC` on D and `DD84_CHECK_0384` on E. Opening the verified Setup file displayed the green DD84 wizard for **0.38.4 Preview**. Reaching the wizard is recorded separately from installing, launching via Start and checking native dialogs and removal. A second powered-off clone has the same read-only media for an independent first portable launch. Older manual results remain specific to [0.38.3](STUDIO-0.38.3-ACCEPTANCE.md) and earlier builds.
 
 Remaining work includes full assistive-technology and physical display coverage, public signing if approved, a stable delivery channel and fresh customer-download checks. This is offline software testing only. Native HPT/Holley writing, native HPL sample decoding, automatic tuning, controller unlocks and ECU flashing remain unavailable. No customer files or physical devices were used.

@@ -14,7 +14,12 @@ the parameter table and verify both the focus outline and the original values.
 Try the comparison notes at 175% zoom. At 200% in a small window, return to
 Home and navigate the Help table in both directions. Check native file
 selection, save, cancel, reopen and normal close using only synthetic data.
-Use a separate fresh baseline for a first portable launch.
+For the first portable launch, use the separate linked clone
+`DD84 Studio Portable 0.38.4 Clean 2026-12-16` from the same pre-install
+snapshot. At preparation it was powered off, with clipboard sharing and
+drag and drop disabled. The synthetic and 0.38.4 discs were attached.
+Extract the ZIP to a new folder in the guest and open the extracted app
+without running Setup first. Record the two guests' outcomes separately.
 
 ## December 10, 2026
 
