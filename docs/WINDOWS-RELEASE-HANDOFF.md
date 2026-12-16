@@ -1,6 +1,6 @@
 # Windows release handoff
 
-**0.38.5 is the current unsigned preview candidate.** On a small Windows
+**[0.38.5](STUDIO-0.38.5-ACCEPTANCE.md) is the current unsigned preview candidate.** On a small Windows
 desktop the 0.38.4 status message covered the edit heading after a mouse click.
 Studio now checks the position of a programmatically focused heading when
 the navigation or message bar changes height. The regression test starts

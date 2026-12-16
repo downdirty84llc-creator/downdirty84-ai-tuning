@@ -64,8 +64,18 @@ node scripts/test-studio-upgrade.mjs $previous $current --saved-logs
 
 To repeat the scale checks, run `node scripts/test-native-accessibility.mjs <path-to-Studio.exe>` at the real display scale. To simulate another display scale for this process, set `DD84_TEST_SCALE` to 1, 1.25, 1.5, 1.75 or 2. Each run writes the actual frame and viewport measurements, renderer pixel ratios, focus checks and application hash to an isolated evidence folder.
 
-## Remaining acceptance
+## Clean Windows installer test
 
-The [clean Windows test](WINDOWS-CLEAN-TEST.md) reached the desktop after owner sign-in. Explorer showed `DD84_SYNTHETIC` on D and `DD84_CHECK_0384` on E. Opening the verified Setup file displayed the green DD84 wizard for **0.38.4 Preview**. Reaching the wizard is recorded separately from installing, launching via Start and checking native dialogs and removal. A second powered-off clone has the same read-only media for an independent first portable launch. Older manual results remain specific to [0.38.3](STUDIO-0.38.3-ACCEPTANCE.md) and earlier builds.
+On December 16, the independent Windows 11 installer guest ran the exact 0.38.4 preview from the read-only DD84_CHECK_0384 disc. The virtual machine's name still includes 0.38.3, which was current when the clone was created. The Setup wizard, running app badge and Installed apps entry all identified 0.38.4.
+
+- Setup completed for DD84Test only. The branded shortcut appeared in Start under Recently added and opened Studio twice.
+- With recovery off, all six synthetic parameters opened. At 2000 Hz, the MAF control changed the working value from 10 to 12 g/s. The original stayed at 10, and the difference showed +2 (20.00%). The VM did not reliably deliver simulated typing, so this manual edit used the number control.
+- Canceling the native save kept the work open and left the Documents picker empty. Closing prompted for unsaved work. Keep editing returned to the project. Saving DD84-project.json then produced a file verification message and Studio closed normally.
+- A new Start launch and the native file picker reopened the project from Documents. The original 10, edited 12 and 20% change survived. A pre-removal copy went into the guest's empty Downloads folder.
+- Normal removal in Windows Settings completed. Studio disappeared from the alphabetical Installed apps list, and the count dropped from 32 to 31. Both copies still showed 2.10 KB. Notepad opened the Documents original after removal and showed 2,158 characters, DD84_STUDIO_V2, SIMULATION_ONLY, SIM-ECM-01, Airflow.MAF.Curve, the 2000 Hz first point, original 10 and working 12. This is a field check. The guest browser was still in first-run setup, so no before-and-after hash comparison was made in this VM.
+
+**Display regression found.** At 1024 × 768 and 100% Studio zoom, the message and navigation bars partly obscured the edit heading after clicking New or opening the saved project. The earlier keyboard tests did not exercise these pointer paths. The [0.38.5 fix and tests](STUDIO-0.38.5-ACCEPTANCE.md) are separate from this build. Independent portable first launch was deferred in favor of testing the corrected version.
+
+## Remaining acceptance
 
 Remaining work includes full assistive-technology and physical display coverage, public signing if approved, a stable delivery channel and fresh customer-download checks. This is offline software testing only. Native HPT/Holley writing, native HPL sample decoding, automatic tuning, controller unlocks and ECU flashing remain unavailable. No customer files or physical devices were used.

@@ -2,8 +2,32 @@
 
 ## December 16, 2026
 
-Use the [0.38.4 candidate hashes and test scope](STUDIO-0.38.4-ACCEPTANCE.md).
-The new isolated Windows 11 guest is a linked clone of the powered-off
+### Current 0.38.5 preview
+
+Check the [0.38.5 local hashes](STUDIO-0.38.5-ACCEPTANCE.md) before launch.
+The portable guest's title includes **Portable 0.38.4 Clean 2026-12-16**
+because the VM was prepared for the previous build. Its second optical drive
+now contains **DD84_CHECK_0385**. The synthetic disc remains attached.
+The guest was started with clipboard sharing and drag and drop disabled.
+
+1. Without installing Studio, extract the complete ZIP into an empty folder.
+   Launch the extracted EXE and confirm **PREVIEW 0.38.5**.
+2. Use the mouse to create a sample on the small display. Check that the full edit
+   heading and project name are visible below the message. Tab to Project name.
+3. Change the first synthetic MAF cell from 10 to 12. Cancel Save and test Keep
+   editing, then save. Exit and reopen the saved project from a fresh start.
+   Check the heading again and verify the original 10, working 12 and +20%.
+4. For an independent first install, use a separate fresh pre-install clone.
+   Run the matching Setup, check Start launch and repeat the workflow. Compare
+   saved files before and after normal removal. Keep the older guest intact.
+
+### Earlier 0.38.4 installer
+
+The [0.38.4 guest record](STUDIO-0.38.4-ACCEPTANCE.md#clean-windows-installer-test)
+documents successful installation, Start launches, native cancellation,
+close protection, save, restart, reopen and removal. The retained JSON was
+inspected in Notepad. This test also exposed the pointer navigation defect.
+The installer session was saved after removal. This guest is a linked clone of the powered-off
 `Pre-Studio-post-update-2026-12-02` snapshot. Its window title includes
 `0.38.3 Clean 2026-12-16` because that version was current at clone creation.
 Verify the mounted volume, installer name and in-app version before testing.
@@ -14,12 +38,8 @@ the parameter table and verify both the focus outline and the original values.
 Try the comparison notes at 175% zoom. At 200% in a small window, return to
 Home and navigate the Help table in both directions. Check native file
 selection, save, cancel, reopen and normal close using only synthetic data.
-For the first portable launch, use the separate linked clone
-`DD84 Studio Portable 0.38.4 Clean 2026-12-16` from the same pre-install
-snapshot. At preparation it was powered off, with clipboard sharing and
-drag and drop disabled. The synthetic and 0.38.4 discs were attached.
-Extract the ZIP to a new folder in the guest and open the extracted app
-without running Setup first. Record the two guests' outcomes separately.
+The independent 0.38.4 ZIP guest test was deferred when the heading defect
+was found. The same untouched portable baseline was selected for 0.38.5.
 
 ## December 10, 2026
 

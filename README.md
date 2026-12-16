@@ -9,8 +9,8 @@ files locally and try the sample project. The preview supports local evidence
 review and defined calibration drafts. Native HPT/Holley writing, HPL sample
 decoding and vehicle flashing remain unavailable.
 
-The [previous 0.38.4 test record](docs/STUDIO-0.38.4-ACCEPTANCE.md) lists the exact
-package hashes, keyboard checks, saved-file tests and upgrade results.
+The [0.38.5 test record](docs/STUDIO-0.38.5-ACCEPTANCE.md) lists the exact
+package hashes, mouse and keyboard checks, and saved-file tests.
 See the [Windows release handoff](docs/WINDOWS-RELEASE-HANDOFF.md) for remaining
 clean-machine and delivery checks and the [build instructions](tools/studio-installer/README.md)
 to create a new package.
