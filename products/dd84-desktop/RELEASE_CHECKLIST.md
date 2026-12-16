@@ -1,8 +1,8 @@
 # Windows preview release acceptance
 
-**0.38.4 unsigned Windows preview** · December 16, 2026. Final acceptance remains open.
+**0.38.5 unsigned Windows preview** · December 16, 2026. Final acceptance remains open.
 
-For 0.38.4, open a sample project and confirm the status message leaves the edit heading visible. In Tune comparisons, tab from the vehicle field into the build notes at 175% zoom. Return to Home in the smallest window at 200%. Confirm that each focused item stays visible and that Tab and Shift+Tab still preserve edited values. Repeat against the installer and the extracted ZIP. Use synthetic projects only.
+For 0.38.5, use the mouse to open a sample, then open a saved project in a fresh session. At 1024 × 768, confirm the entire edit heading appears below the status message on both paths. Repeat with keyboard navigation. In Tune comparisons, tab from the vehicle field into the build notes at 175% zoom. Return to Home in the smallest window at 200%. Confirm that each focused item stays visible and that Tab and Shift+Tab still preserve edited values. Repeat against the installer and the extracted ZIP. Use synthetic projects only.
 
 0.37.1 clears the learning-case unsaved warning only after a verified save with no newer edits or pending attachment note. Unsaved comparison notes and setup evidence remain protected when replacing a case. Exact-candidate Windows acceptance is recorded separately.
 

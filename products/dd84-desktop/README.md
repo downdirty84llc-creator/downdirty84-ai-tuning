@@ -1,10 +1,10 @@
-# DD84 Calibration Studio — Windows preview 0.38.4
+# DD84 Calibration Studio — Windows preview 0.38.5
 
 An offline Windows x64 workbench for local calibration evidence, simulation editing and real exported-value drafts. Captured complete Sierra MAF/spark/cooling and VE zone boundaries are editable in separate DD84 drafts. VE coefficients remain read-only with named mode rows while their physical units and scaling are unverified. Captured controller identity can be attached to the exact source fingerprint. Native HPT/Holley files remain read only; this preview has no validated native decoder or writer. Readable VCM Scanner CSV exports can be inspected, reviewed and saved; native HPL measurements are not decoded. Learning and real ECU writes remain disabled.
 
 ## Start here
 
-Preview 0.38.4 keeps keyboard focus in view when a message appears or the window changes size. Use **Tab** and **Shift+Tab** to move between fields. In a calibration table, Tab commits the current value and moves to the next cell. Use **Ctrl+Plus** or **Ctrl+Minus** to adjust the view, and **Ctrl+0** to reset it.
+Preview 0.38.5 keeps the editor heading below the status message when you click **New sample project** or open a saved project. Studio also keeps keyboard focus in view when a message appears or the window changes size. Use **Tab** and **Shift+Tab** to move between fields. In a calibration table, Tab commits the current value and moves to the next cell. Use **Ctrl+Plus** or **Ctrl+Minus** to adjust the view, and **Ctrl+0** to reset it.
 
 Preview 0.38.3 clears unsaved-work warnings after verified file-pair, difference-report, log-review and segment saves. Full-log reviews and segment notes track their saves separately; canceled, failed, busy and superseded saves retain the warning. Reopened log reports become saved state only after their CSV fingerprint is verified. The 0.38.2 dependency refresh and separate engine/transmission intake shortcuts remain. Earlier artifact hashes and manual acceptance remain specific to their original versions.
 
@@ -36,8 +36,8 @@ Preview 0.29 adds **Troubleshooting → Compare measured differences and record 
 
 The Windows preview is prepared in two forms: an installer and a portable ZIP.
 
-- For a Start menu shortcut, run `DD84-Calibration-Studio-0.38.4-Windows-x64-preview-Setup.exe` for your current Windows account. Open **DD84 Calibration Studio** from Start.
-- For portable use, extract `DD84-Calibration-Studio-0.38.4-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
+- For a Start menu shortcut, run `DD84-Calibration-Studio-0.38.5-Windows-x64-preview-Setup.exe` for your current Windows account. Open **DD84 Calibration Studio** from Start.
+- For portable use, extract `DD84-Calibration-Studio-0.38.5-Windows-x64-preview.zip` completely to a new folder. Open `DD84-Calibration-Studio.exe` inside the extracted app folder and keep its supporting files together. Do not run the app directly inside the ZIP.
 
 Check the filename and SHA-256 against the supplied distribution manifest before
 launching. Neither form requires Node on the target computer. Both are **unsigned

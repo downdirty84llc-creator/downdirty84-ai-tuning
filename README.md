@@ -2,14 +2,14 @@
 
 Customers can now explicitly attach saved troubleshooting cases to their jobs, and the shop can review immutable snapshots alongside internal notes. See the [case-sharing workflow and verification](docs/JOB-TROUBLESHOOTING.md). Windows Studio 0.28 case files are compatible.
 
-**DD84 Calibration Studio 0.38.4** is an unsigned Windows x64 preview. Follow the
+**DD84 Calibration Studio 0.38.5** is an unsigned Windows x64 preview. Follow the
 [Windows quick-start guide](docs/STUDIO-PREVIEW-QUICKSTART.md) to choose a
 per-user installer with a Start menu shortcut or the portable ZIP, check the
 files locally and try the sample project. The preview supports local evidence
 review and defined calibration drafts. Native HPT/Holley writing, HPL sample
 decoding and vehicle flashing remain unavailable.
 
-The [0.38.4 test record](docs/STUDIO-0.38.4-ACCEPTANCE.md) lists the exact
+The [previous 0.38.4 test record](docs/STUDIO-0.38.4-ACCEPTANCE.md) lists the exact
 package hashes, keyboard checks, saved-file tests and upgrade results.
 See the [Windows release handoff](docs/WINDOWS-RELEASE-HANDOFF.md) for remaining
 clean-machine and delivery checks and the [build instructions](tools/studio-installer/README.md)

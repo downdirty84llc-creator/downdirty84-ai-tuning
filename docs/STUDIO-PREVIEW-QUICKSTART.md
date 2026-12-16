@@ -1,6 +1,6 @@
 # DD84 Calibration Studio for Windows
 
-**0.38.4 unsigned preview · Windows 11 x64**
+**0.38.5 unsigned preview · Windows 11 x64**
 
 Choose the **installer** for a Start menu shortcut or the **portable ZIP** to
 run Studio from an extracted folder. Both contain the same program files.
@@ -8,20 +8,20 @@ You can use either without Node.js or developer tools.
 
 If you have both files, open the supplied `DD84-release-file-checker.html`.
 Select the Setup EXE and ZIP together. The check runs locally. If either
-file fails, stop and check that both filenames include **0.38.4** and came
+file fails, stop and check that both filenames include **0.38.5** and came
 from the same build as the checker. Keep the accompanying SHA-256 files.
 A match confirms the file contents only. The preview is unsigned.
 
 ## Install with a Start menu shortcut
 
 1. Save your work and close all Studio windows.
-2. Open `DD84-Calibration-Studio-0.38.4-Windows-x64-preview-Setup.exe` and follow the setup wizard.
+2. Open `DD84-Calibration-Studio-0.38.5-Windows-x64-preview-Setup.exe` and follow the setup wizard.
    It installs for your Windows account without requesting administrator access.
-3. Open **DD84 Calibration Studio** from Start and confirm **PREVIEW 0.38.4**.
+3. Open **DD84 Calibration Studio** from Start and confirm **PREVIEW 0.38.5**.
 
 To update this preview later, close Studio and run the newer installer. There is
 no automatic updater. Setup refuses to replace a newer installed version or close
-a running Studio. The [Windows test record](STUDIO-0.38.4-ACCEPTANCE.md)
+a running Studio. The [Windows release handoff](WINDOWS-RELEASE-HANDOFF.md)
 lists the upgrade paths tested with sample files.
 
 To remove Studio, use Windows **Settings → Apps → Installed apps**. Saved work
@@ -30,7 +30,7 @@ Documents folder and keep backups.
 
 ## Use the portable ZIP
 
-1. Right-click `DD84-Calibration-Studio-0.38.4-Windows-x64-preview.zip` and choose **Extract All** into a new folder.
+1. Right-click `DD84-Calibration-Studio-0.38.5-Windows-x64-preview.zip` and choose **Extract All** into a new folder.
 2. Open **DD84-Calibration-Studio.exe** from that extracted folder.
 3. Keep all companion files together. Do not run the app from inside the ZIP.
 

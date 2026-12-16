@@ -59,7 +59,10 @@ export function setupNavigation() {
     requestAnimationFrame(() => {
       pending = false;
       const target = document.activeElement;
-      if (!main.contains(target) || feedback.contains(target) || !target.matches(':focus-visible')) return;
+      // A pointer can navigate to a heading before the sticky bars resize.
+      // Its programmatic focus need not match :focus-visible.
+      if (!main.contains(target) || feedback.contains(target) ||
+          !target.matches(':focus-visible, h1[tabindex="-1"], h2[tabindex="-1"]')) return;
       const rect = target.getBoundingClientRect();
       const scroller = target.parentElement.closest('.scroll');
       if (scroller && rect.width <= scroller.clientWidth - 16) {

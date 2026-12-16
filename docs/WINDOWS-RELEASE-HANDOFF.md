@@ -1,12 +1,20 @@
 # Windows release handoff
 
-**0.38.4 is the current unsigned preview.** Start with the
-[December 16 acceptance record](STUDIO-0.38.4-ACCEPTANCE.md) for the exact
-installer, ZIP, keyboard checks and Windows migration scope. This patch makes
-keyboard focus visible under the status banner and in horizontally scrolling
-tables. The owner deferred paid signing. Public release remains on hold.
+**0.38.5 is the current unsigned preview candidate.** On a small Windows
+desktop the 0.38.4 status message covered the edit heading after a mouse click.
+Studio now checks the position of a programmatically focused heading when
+the navigation or message bar changes height. The regression test starts
+separate fresh sessions for New and Open and checks the entire heading at
+806 × 530 CSS pixels with 125% scaling. Run both paths again on the installed
+and portable builds. Paid signing remains deferred and public release is on hold.
 
 ## Previous builds
+
+**0.38.4** is covered by the
+[December 16 acceptance record](STUDIO-0.38.4-ACCEPTANCE.md) for the exact
+installer, ZIP, keyboard checks and Windows migration scope. This patch
+improved keyboard focus visibility under the status banner and in
+horizontally scrolling tables.
 
 **0.38.3** corrected the save warnings. Updated-guest testing found permanent
 unsaved-work warnings after log/report saves in 0.38.2. The repair separates
