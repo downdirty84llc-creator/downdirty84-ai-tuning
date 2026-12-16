@@ -1,6 +1,24 @@
 # Clean Windows acceptance on one computer
 
-Updated December 10, 2026. The exact **0.38.2** candidate passed manual same-version
+## December 16, 2026
+
+Use the [0.38.4 candidate hashes and test scope](STUDIO-0.38.4-ACCEPTANCE.md).
+The new isolated Windows 11 guest is a linked clone of the powered-off
+`Pre-Studio-post-update-2026-12-02` snapshot. Its window title includes
+`0.38.3 Clean 2026-12-16` because that version was current at clone creation.
+Verify the mounted volume, installer name and in-app version before testing.
+No previous Studio installation or user data should be needed.
+
+Check native keyboard operation after first launch. Open a sample, tab through
+the parameter table and verify both the focus outline and the original values.
+Try the comparison notes at 175% zoom. At 200% in a small window, return to
+Home and navigate the Help table in both directions. Check native file
+selection, save, cancel, reopen and normal close using only synthetic data.
+Use a separate fresh baseline for a first portable launch.
+
+## December 10, 2026
+
+The exact **0.38.2** candidate passed manual same-version
 reinstall, registered Start launch, retained-project reopening and normal removal
 in the original guest. All four synthetic Documents files remained visible after
 removal. That guest is now uninstalled; the independent portable clone remains

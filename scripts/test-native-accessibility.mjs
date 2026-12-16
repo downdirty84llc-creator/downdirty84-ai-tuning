@@ -209,8 +209,12 @@ try {
       win.setSize(w,h);
       return win.getSize();
     }, [width,height]);
-    // Windows rounds the non-client frame at fractional scale (700x552 at 125%).
-    assert(Math.abs(size[0]-width) <= 2 && Math.abs(size[1]-height) <= 2, 'Unexpected window size '+size);
+    // Windows rounds the non-client frame at fractional scale. The requested
+    // 700x550 minimum measures 700x552 at 125% and 703x552 at 175%. Keep the
+    // actual size in each case and test visibility in the real client area.
+    const tolerance = !Number.isInteger(baseDpr) ? 3 : 1;
+    assert(Math.abs(size[0]-width) <= tolerance && Math.abs(size[1]-height) <= tolerance,
+      'Unexpected window size '+size);
     for (const zoom of [100,125,150,175,200]) {
       await page.keyboard.press(zoom === 100 ? 'Control+0' : 'Control+Equal');
       await settle();

@@ -1,6 +1,14 @@
 # Windows release handoff
 
-**0.38.3 is the current unsigned preview candidate.** Updated-guest testing found permanent
+**0.38.4 is the current unsigned preview.** Start with the
+[December 16 acceptance record](STUDIO-0.38.4-ACCEPTANCE.md) for the exact
+installer, ZIP, keyboard checks and Windows migration scope. This patch makes
+keyboard focus visible under the status banner and in horizontally scrolling
+tables. The owner deferred paid signing. Public release remains on hold.
+
+## Previous builds
+
+**0.38.3** corrected the save warnings. Updated-guest testing found permanent
 unsaved-work warnings after log/report saves in 0.38.2. The repair separates
 full-review and segment save state and preserves protection for failed,
 canceled and superseded writes. See [0.38.3 acceptance](STUDIO-0.38.3-ACCEPTANCE.md)
@@ -139,8 +147,7 @@ restart was followed by owner sign-in. A powered-off pre-installation baseline
 is saved; 0.37.1 installation/first launch and the later 0.38.1 upgrade/launch
 passed. Guest edition/build and additional 0.38.1 lifecycle/workflow checks are
 recorded above; update completion and remaining workflow acceptance are pending.
-Repeat affected checks on 0.38.2; do not carry forward an older
-artifact's pass.
+Repeat the checks on the exact 0.38.4 files. Keep all earlier results tied to their original packages.
 Do not install Node or other development tools to make the test pass.
 Manual observations now cover the development PC's Windows 11 Home build 26300
 and the isolated Enterprise Evaluation 26H2 build 26300.9974 guest, within their
@@ -157,7 +164,7 @@ recorded workflows. Broader supported-OS claims remain pending.
 3. If Windows blocks launch, stop and record the exact message. Do not disable
    protections or bypass a warning to mark the launch test as passed. Signing is
    a separate unresolved distribution gate.
-4. Confirm the DD84 logo, green theme and preview version 0.38.2. Open
+4. Confirm the DD84 logo, green theme and preview version 0.38.4. Open
    **Calibration projects → New sample project**. Change the first MAF value
    from 10 to 12, then Tab away; verify the original remains 10.
 5. Choose **Save → Save project copy**, select a new disposable filename, then
@@ -211,12 +218,12 @@ of those exact bytes. No release was published during this review.
 | Calibration sample native file workflow | Passed on the identified development-PC candidate | Retain its exact hashes; rerun affected paths after application changes |
 | Measured-case native file workflow | Scoped source rechecks, note editing, case/comparison saves and byte-identical reopening passed | Retain candidate and output hashes; automated Windows coverage now repeats these paths |
 | Clean-machine first launch and workflow | Exact 0.38.2 independent installer and portable baseline sample workflows passed; installer Undo, scoped scanner CSV, updated build 26300.10248 and unchanged project/review hashes across removal verified | Remaining native workspaces, other output types, exact signed artifacts and full recorded acceptance |
-| Accessibility and display coverage | 0.37.1 keyboard-only sample edit/cancel/save/review/keep-editing/reopen passed; host scale 200%, app zoom 100%; existing automated zoom checks passed | Full keyboard-only workflows and additional Windows display configurations |
+| Accessibility and display coverage | 0.38.4 adds keyboard checks in eight workspaces at five app zoom levels and two window sizes | Finish manual Windows dialogs, physical display checks and assistive technology testing |
 | Every workspace on the final candidate | Expanded automated learning measurements, comparison reopening and independent unsaved-work protection; 0.37.1 native learning-case and CSV recheck/comparison save/reopen passed | Remaining native-dialog/full keyboard paths and clean-environment checks |
 | Signing and distribution | Owner chose unsigned preview on December 10; [signing integration prepared](WINDOWS-SIGNING.md), no paid account created | If signing is resumed later: explicit approval, owner identity validation, public signing and acceptance of the signed bytes |
 | Customer download delivery | Local candidates and expiring CI preview artifacts; no published GitHub release | Stable approved delivery URL, exact artifact/checksum parity, fresh download and install acceptance |
 | Installer lifecycle | Exact 0.38.2 manual reinstall/removal and independent first-install sample passed; updated installer clone removal retained project/review hashes and removed its Start shortcut directory; earlier version-specific upgrade checks retained | Signed-candidate lifecycle, other saved-output types and each subsequent version pair |
-| Updating | Manual installer updates; no automatic updater; prior 0.37.0 to 0.37.1 record retained; 0.37.1 to 0.38.1 sample original/working values verified in guest | Other supported record types and version pairs; no unattended-update promise |
+| Updating | Manual installer updates. The 0.38.2 to 0.38.3 Windows upgrade preserved saved work, recovery and CSV reports. See the current acceptance record for the next pair | Check each version pair and remaining record types. No automatic updater |
 | Controller support | Only defined simulation and supported exported-value drafts are editable | Validated controller/OS definitions, authorized format access, full round-trip/checksum tests and original preservation |
 | Physical vehicle writes | Unavailable | Controller-specific bench communication plus interrupted-write/recovery validation before vehicle use |
 
